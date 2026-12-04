@@ -120,24 +120,28 @@ def fig_pipeline():
 
 # ----------------------------------------------------------------- results
 def fig_results():
-    data = json.loads((ROOT / "Documentation" / "EVALUATION_RESULTS.json").read_text())
+    # Rescored on the fixed 96-item suite with the DRAFT human corrections applied
+    # (scripts/rescore_corrected.py -> runs/human-review/rescored-96-corrected.json).
+    data = json.loads((ROOT / "runs/human-review/rescored-96-corrected.json").read_text())
     base = data["models"]["base"]
     tuned = data["models"]["repaired_step200"]
-    metrics = [
-        ("Valid\nclaim JSON", "claim_strict_schema"),
-        ("No-claim\naccuracy", "no_claim_accuracy"),
-        ("Query keeps\nnumbers", "target_number_preservation"),
-        ("Evidence\nexact copy", "evidence_copy_rate"),
-        ("Evidence\nstance", "evidence_stance_accuracy"),
-        ("Verdict\naccuracy", "verdict_accuracy"),
+    D = chr(8224)  # dagger: labels not yet human-checked
+    metrics = [  # (label, task, key, n text)
+        ("Valid\nJSON", "claim_extraction", "strict_schema_rate", "n=24"),
+        ("No-claim\naccuracy" + D, "claim_extraction", "no_claim_accuracy", "n=9"),
+        ("Numbers\nin query", "search_planning", "target_number_preservation_rate", "n=24"),
+        ("Exact\ncopy", "evidence_selection", "evidence_copy_rate", "n=32/30"),
+        ("Evidence\nstance", "evidence_selection", "stance_accuracy", "n=20/30"),
+        ("Verdict\naccuracy", "claim_evaluation", "label_accuracy", "n=24"),
+        ("Citation\nF1","claim_evaluation", "mean_source_id_f1", "n=24"),
     ]
     W, H = 14.5, 8.5
     fig = plt.figure(figsize=(W, H), facecolor=WHITE)
-    ax = fig.add_axes([0.085, 0.235, 0.9, 0.57])
+    ax = fig.add_axes([0.085, 0.285, 0.9, 0.52])
     n = len(metrics)
     width = 0.38
-    for i, (label, key) in enumerate(metrics):
-        b, t = base[key] * 100, tuned[key] * 100
+    for i, (label, task, key, _) in enumerate(metrics):
+        b, t = base[task][key] * 100, tuned[task][key] * 100
         ax.bar(i - width / 2, b, width, color=GRAY, zorder=2)
         ax.bar(i + width / 2, t, width, color=GREEN, zorder=2)
         ax.text(i - width / 2, b + 2, f"{b:.0f}", ha="center", va="bottom",
@@ -145,7 +149,7 @@ def fig_results():
         ax.text(i + width / 2, t + 2, f"{t:.0f}", ha="center", va="bottom",
                 fontsize=27, color=GREEN, weight="bold")
     ax.set_xticks(range(n))
-    ax.set_xticklabels([m[0] for m in metrics], fontsize=27, linespacing=1.05)
+    ax.set_xticklabels([f"{m[0]}\n{m[3]}" for m in metrics], fontsize=26, linespacing=1.05)
     ax.set_ylim(0, 100)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=26)
@@ -168,7 +172,7 @@ def fig_results():
                                       boxstyle="square,pad=0", color=GREEN))
     fig.text(lx2 + 0.03, ly, "LoRA step 200", fontsize=30, va="center",
              color=GREEN, weight="bold")
-    fig.text(0.985, 0.035, "Preliminary: labels under human review · 96-item suite",
+    fig.text(0.985, 0.035, "Scored on 96 test items: 73 labels human-checked, " + D + " not yet checked",
              fontsize=26, ha="right", va="bottom", color=TEXT, style="italic")
     fig.savefig(OUT / "fig_results.png", dpi=DPI, facecolor=WHITE)
     plt.close(fig)
