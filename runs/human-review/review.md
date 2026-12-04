@@ -2061,9 +2061,9 @@ Use only the evidence printed here. Supported needs evidence for the whole claim
 
 ## 73. ragtruth-test-1965-s0-claim_evaluation
 
-Mark:
+Mark: yes
 
-Reason: Needs your review. The source describes backlash and a posted photo, but it says she "allegedly" shot the cat. Decide whether that supports "a cat she killed."
+Reason: s1 reports the backlash and the photo. It says she "allegedly" shot the cat but quotes her own post, "My first bow kill," so the source backs the whole claim.
 
 **Claim**
 
@@ -2290,9 +2290,9 @@ The supplied Wikipedia texts disagree, so they do not settle the claim.
 
 ## 80. averitec-dev-226-claim_evaluation
 
-Mark:
+Mark: no
 
-Reason: Needs your review. One source says mail-ballot fraud is not a widespread problem, while another describes ballots sent from an old tenant list. Decide whether that directly contradicts the causal claim.
+Reason: The evidence describes signature checks and says mail-ballot fraud is not widespread nationally, but nothing directly conflicts with the claim about ballots sent to previous DC tenants. s4 is about Washington State, not DC. It should be Insufficient Evidence.
 
 **Claim**
 
@@ -2719,9 +2719,9 @@ The supplied evidence directly conflicts with the claim. s1 states: "Unable to r
 
 ## 93. vitaminc-test-5ebe6f2fc9e77c000840810e_3-claim_evaluation
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The evidence says Hooligans will guard the dragons' secret, while the claim says Berkians. Decide whether that is a direct conflict or a different name the evidence does not address.
+Reason: The Hooligans are the tribe of Berk, so naming them instead of Berkians is not a direct conflict. The evidence never mentions Berkians, so it should be Insufficient Evidence.
 
 **Claim**
 
@@ -2817,9 +2817,9 @@ These claims were refuted by the police departments after arrests were made
 
 ## 96. scifact-dev-743-claim_evaluation
 
-Mark:
+Mark: unsure
 
-Reason: Needs your review. "No effect was found" means this study did not show protection. Decide whether that contradicts "macrolides protect" or is Insufficient Evidence.
+Reason: s9 does not name the outcome it measured (myocardial infarction), and "no effect was found" is not proof that macrolides do not protect. Contradicted depends on context outside the excerpt.
 
 **Claim**
 
