@@ -99,6 +99,15 @@ def fig_pipeline():
     ax.text(cx - 0.25, (y1 + y2 + bh) / 2, "Web search\n+ page fetch", fontsize=28,
             weight="bold", color=GOLD, ha="right", va="center", linespacing=1.1)
 
+    # Refinement loop 3 -> 2 (pipeline.py: needs_refinement, max_refinements=1)
+    ax.add_patch(FancyArrowPatch((xs[2] - g, y2 + bh * 0.72), (xs[2] - g, y1 + bh * 0.22),
+                                 connectionstyle="arc3,rad=-0.45", arrowstyle="-|>",
+                                 mutation_scale=48, color=GREEN, lw=4.5, linestyle=(0, (4, 2)),
+                                 shrinkA=0, shrinkB=0))
+    ax.text(8.55, (y1 + y2 + bh) / 2,
+            "Not enough evidence?\nWrite a new query\n(up to 1 retry)",
+            fontsize=26, color=GREEN, ha="right", va="center", linespacing=1.15)
+
     # One adapter serves stages 1-4
     ax.text(xs[0] + 0.1, (y1 + y2 + bh) / 2,
             "One LoRA adapter on\nQwen3.5-4B runs 1–4",
@@ -170,10 +179,12 @@ def fig_example():
     W, H = 14.5, 9.0
     fig, ax = canvas(W, H)
     # Row 1: Input -> Claim -> Search ; Row 2: Evidence -> Verdict
+    # Run facts: PROJECT_PROGRESS.md (live run 2026-11-10). Evidence quote: the
+    # English Wikipedia "Eiffel Tower" article, checked 2026-12-03.
     cards_top = [
-        (0.45, "INPUT", "3 sentences on\nthe Eiffel Tower;\none is false"),
+        (0.45, "INPUT", "3 statements on\nthe Eiffel Tower,\nsplit into 4 claims"),
         (5.3, "CLAIM", "“The Eiffel Tower\nis 500 metres tall.”"),
-        (10.15, "SEARCH", "1 web query,\nno refinement\nneeded"),
+        (10.15, "SEARCH", "1 web search,\nno retry needed"),
     ]
     cw, ch, y1 = 3.9, 2.9, 5.6
     for x, tag, body in cards_top:
@@ -186,26 +197,29 @@ def fig_example():
     for x0, x1 in [(0.45 + cw, 5.3), (5.3 + cw, 10.15)]:
         arrow(ax, (x0 + g, y1 + ch / 2), (x1 - g, y1 + ch / 2))
 
-    y2, ch2 = 0.5, 2.9
-    ex, ew = 2.2, 5.6
+    y2, ch2 = 0.5, 3.1
+    ex, ew = 0.45, 6.9
     box(ax, ex, y2, ew, ch2)
-    ax.text(ex + 0.35, y2 + ch2 - 0.4, "EVIDENCE", fontsize=27, weight="bold",
-            color=GOLD, va="center")
+    ax.text(ex + 0.35, y2 + ch2 - 0.4, "EVIDENCE · Wikipedia", fontsize=27,
+            weight="bold", color=GOLD, va="center")
     ax.text(ex + 0.35, y2 + ch2 - 0.85,
-            "Retrieved pages give\nabout 324–330 m",
+            "“The tower is 330 metres\n(1,083 ft) tall”",
             fontsize=30, color=TEXT, va="top", linespacing=1.2)
-    ax.text(ex + 0.35, y2 + 0.45, "Source links kept", fontsize=26,
-            color=TEXT, va="center", style="italic")
+    box(ax, ex + 0.35, y2 + 0.3, 3.95, 0.62, fill=WHITE, edge=GOLD, lw=3, r=0.1)
+    ax.text(ex + 0.35 + 3.95 / 2, y2 + 0.61, "contradicts the claim", fontsize=26,
+            color=TEXT, weight="bold", ha="center", va="center")
 
-    vx, vw = 9.0, 4.9
+    vx, vw = 8.3, 5.75
     box(ax, vx, y2, vw, ch2, fill=GREEN)
     ax.text(vx + 0.35, y2 + ch2 - 0.4, "VERDICT", fontsize=27, weight="bold",
             color=GOLD, va="center")
-    ax.text(vx + vw / 2, y2 + ch2 / 2 - 0.25, "Contradicted", fontsize=40,
-            weight="bold", color=WHITE, ha="center", va="center")
+    ax.text(vx + 0.35, y2 + ch2 - 0.85, "Contradicted", fontsize=40,
+            weight="bold", color=WHITE, va="top")
+    ax.text(vx + 0.35, y2 + 0.35, "Sources say about\n330 m, not 500 m", fontsize=28,
+            color=WHITE, va="bottom", linespacing=1.15)
 
     # Search (top right) down-left to Evidence, Evidence -> Verdict
-    arrow(ax, (12.1, y1 - g), (ex + ew - 0.6, y2 + ch2 + g))
+    arrow(ax, (12.1, y1 - g), (ex + ew - 0.8, y2 + ch2 + g))
     arrow(ax, (ex + ew + g, y2 + ch2 / 2), (vx - g, y2 + ch2 / 2))
     save(fig, "fig_example.png")
 
