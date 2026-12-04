@@ -1,0 +1,160 @@
+root:687 [INFO] Command line invocation: 'scripts\train_tinker_sft.py' --execute
+tinker_cookbook.utils.ml_log:625 [INFO] Logging to: D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558
+tinker_cookbook.supervised.train:350 [INFO] Tinker session display name: background-checkers-smoke-20261109-011558
+tinker.lib.public_interfaces.service_client:162 [INFO] ServiceClient initialized for session 025f612e-7bd8-5fdf-900c-7052a74c08b0
+tinker.lib.public_interfaces.service_client:294 [INFO] TrainingClient initialized for model 025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0
+tinker_cookbook.supervised.common:339 [INFO] Weight reduction: 'mean' (token-mean loss)
+tinker_cookbook.supervised.train:420 [INFO] Training for 625 batches x 1 epochs = 625 steps
+tinker_cookbook.supervised.train:577 [INFO] Starting epoch 0
+tinker_cookbook.supervised.train:449 [INFO] <|im_start|>system
+Evaluate the claim using only the supplied evidence. Use exactly one label: Supported, Contradicted, or Insufficient Evidence. Supported requires the complete claim to be supported. Contradicted requires reliable direct conflict. Otherwise use Insufficient Evidence. Return valid JSON only.<|im_end|>
+<|im_start|>user
+{"claim": {"claim_id": "c1", "claim_text": "Fabio Borini can also play as a right-back .", "context": "Wikipedia page: Fabio Borini."}, "evidence": [{"source_id": "s1", "excerpt": "Fabio Borini ( born 29 March 1991 ) is an Italian professional footballer who plays as a forward for Milan on loan from Sunderland .", "quality": "high"}]}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"claim_id": "c1", "label": "Insufficient Evidence", "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"Fabio Borini ( born 29 March 1991 ) is an Italian professional footballer who plays as a forward for Milan on loan from Sunderland .\"", "source_ids": ["s1"]}<|im_end|>
+tinker_cookbook.supervised.train:449 [INFO] <|im_start|>system
+Extract independently checkable factual claims. Exclude opinions, predictions, commands, and conversational filler. Split distinct assertions when they can be checked separately. Preserve necessary context. Return valid JSON only.<|im_end|>
+<|im_start|>user
+Guilty Across the Board: Dzhokhar Tsarnaev Faces Death Penalty
+Dzhokhar Tsarnaev was found guilty on 30 counts of terrorism in the Boston Marathon bombing. Seventeen of these charges are capital offenses, making him eligible for the death penalty. Jurors must now decide if Tsarnaev will receive the death sentence, which involves weighing his heinous actions against any mitigating factors, like his young age and family history. His lawyer, Judy Clarke, has been successful in getting other hateful criminals off death row. However, since there was evidence linking Tsarnaev's older brother, who died during the investigation, to the marathon bombing, Clarke may struggle to convince the jury that her client deserves leniency. Reactions among survivors include one man asking if the verdict will bring justice to those affected by the bombing.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"claims": [{"claim_id": "c1", "claim_text": "Guilty Across the Board: Dzhokhar Tsarnaev Faces Death Penalty\nDzhokhar Tsarnaev was found guilty on 30 counts of terrorism in the Boston Marathon bombing.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}, {"claim_id": "c2", "claim_text": "Seventeen of these charges are capital offenses, making him eligible for the death penalty.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}, {"claim_id": "c3", "claim_text": "Jurors must now decide if Tsarnaev will receive the death sentence, which involves weighing his heinous actions against any mitigating factors, like his young age and family history.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}, {"claim_id": "c4", "claim_text": "His lawyer, Judy Clarke, has been successful in getting other hateful criminals off death row.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}, {"claim_id": "c5", "claim_text": "However, since there was evidence linking Tsarnaev's older brother, who died during the investigation, to the marathon bombing, Clarke may struggle to convince the jury that her client deserves leniency.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}, {"claim_id": "c6", "claim_text": "Reactions among survivors include one man asking if the verdict will bring justice to those affected by the bombing.", "context": "Summarize the following news within 94 words: Boston (CNN)Guilty across the board. But will he face death? After deliberating for 11½ hours, jurors found Dzhokhar Tsarnaev guilty on Wednesday of all 30 counts he faced in the Boston..."}]}<|im_end|>
+tinker_cookbook.utils.ml_log:206 [INFO] Wrote metrics to D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558/metrics.jsonl
+tinker_cookbook.utils.ml_log:279 [INFO] 
+               Step 0               
++----------------------------------+
+| Metric               | Value     |
+|----------------------+-----------|
+| epoch                | 0         |
+| learning_rate        | 0.000100  |
+| num_loss_tokens      | 16.000000 |
+| num_sequences        | 16        |
+| num_tokens           | 9117      |
+| progress             | 0.200000  |
+| test/bpb             | 0.239442  |
+| test/nll             | 1.237305  |
+| time/evals           | 11.494528 |
+| time/finish_batch    | 4.507907  |
+| time/get_batch       | 0.032459  |
+| time/run_evaluator   | 11.494423 |
+| time/step            | 4.479077  |
+| time/submit_batch    | 11.533021 |
+| train_mean_bpb       | 0.138767  |
+| train_mean_nll       | 0.890746  |
++----------------------------------+
+tinker_cookbook.supervised.train:449 [INFO] <|im_start|>system
+Evaluate the claim using only the supplied evidence. Use exactly one label: Supported, Contradicted, or Insufficient Evidence. Supported requires the complete claim to be supported. Contradicted requires reliable direct conflict. Otherwise use Insufficient Evidence. Return valid JSON only.<|im_end|>
+<|im_start|>user
+{"claim": {"claim_id": "c1", "claim_text": "He produced the song Feedback for Janet Jackson .", "context": "Wikipedia page: Rodney Jerkins."}, "evidence": [{"source_id": "s1", "excerpt": "`` Amongst his most successful productions are `` '' The Boy Is Mine '' '' for Brandy and Monica , `` '' You Rock My World '' '' for Michael Jackson , `` '' Holler '' '' for the Spice Girls , `` '' It 's Not Right but It 's Okay '' '' for Whitney Houston , `` '' Say My Name '' '' for Destiny 's Child , `` '' If You Had My Love '' '' for Jennifer Lopez , `` '' D�j� Vu '' '' for Beyonc� , `` '' He Was n't Man Enough '' '' for Toni Braxton and `` '' Telephone '' '' for Lady Gaga. ''", "quality": "high"}]}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"claim_id": "c1", "label": "Insufficient Evidence", "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"`` Amongst his most successful productions are `` '' The Boy Is Mine '' '' for Brandy and Monica , `` '' You Rock My World '' '' for Michael Jackson , `` '' Holler '' '' for the Spice Girls , `` '' It 's Not Right but...\"", "source_ids": ["s1"]}<|im_end|>
+tinker_cookbook.utils.ml_log:206 [INFO] Wrote metrics to D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558/metrics.jsonl
+tinker_cookbook.utils.ml_log:279 [INFO] 
+               Step 1               
++----------------------------------+
+| Metric               | Value     |
+|----------------------+-----------|
+| epoch                | 0         |
+| learning_rate        | 0.000080  |
+| num_loss_tokens      | 16.000000 |
+| num_sequences        | 16        |
+| num_tokens           | 7425      |
+| progress             | 0.400000  |
+| time/finish_batch    | 2.069642  |
+| time/get_batch       | 0.034298  |
+| time/step            | 2.050576  |
+| time/submit_batch    | 0.035204  |
+| train_mean_bpb       | 0.127651  |
+| train_mean_nll       | 0.638882  |
++----------------------------------+
+tinker_cookbook.supervised.train:449 [INFO] <|im_start|>system
+Create one concise web-search tool call for the supplied claim. Preserve names, dates, places, quantities, and attribution needed to verify the claim. Do not answer the claim. Return valid JSON only.<|im_end|>
+<|im_start|>user
+{"claim_id": "c1", "claim_text": "HMCS Sudbury was a corvette that served the Royal Canadian Navy during the Second World War that had a length of 205 feet and a speed of 16 knots.", "context": "Search query typed by a FEVEROUS annotator while checking the claim against Wikipedia."}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"claim_id": "c1", "tool": "web_search", "arguments": {"query": "HMCS Sudbury"}}<|im_end|>
+tinker_cookbook.utils.ml_log:206 [INFO] Wrote metrics to D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558/metrics.jsonl
+tinker_cookbook.utils.ml_log:279 [INFO] 
+               Step 2               
++----------------------------------+
+| Metric               | Value     |
+|----------------------+-----------|
+| epoch                | 0         |
+| learning_rate        | 0.000060  |
+| num_loss_tokens      | 16.000000 |
+| num_sequences        | 16        |
+| num_tokens           | 5620      |
+| progress             | 0.600000  |
+| time/finish_batch    | 1.314768  |
+| time/get_batch       | 0.034514  |
+| time/step            | 1.298407  |
+| time/submit_batch    | 0.035330  |
+| train_mean_bpb       | 0.137129  |
+| train_mean_nll       | 0.540194  |
++----------------------------------+
+tinker_cookbook.supervised.train:449 [INFO] <|im_start|>system
+Evaluate the claim using only the supplied evidence. Use exactly one label: Supported, Contradicted, or Insufficient Evidence. Supported requires the complete claim to be supported. Contradicted requires reliable direct conflict. Otherwise use Insufficient Evidence. Return valid JSON only.<|im_end|>
+<|im_start|>user
+{"claim": {"claim_id": "c1", "claim_text": "Jennifer Garner does not work as an activist.", "context": "Claim checked against English Wikipedia."}, "evidence": [{"source_id": "s1", "excerpt": "Garner works frequently as an activist for early childhood education and is a board member of Save the Children . Save the Children Save the Children", "quality": "high"}]}<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"claim_id": "c1", "label": "Contradicted", "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Garner works frequently as an activist for early childhood education and is a board member of Save the Children . Save the Children Save the Children\"", "source_ids": ["s1"]}<|im_end|>
+tinker_cookbook.utils.ml_log:206 [INFO] Wrote metrics to D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558/metrics.jsonl
+tinker_cookbook.utils.ml_log:279 [INFO] 
+               Step 3               
++----------------------------------+
+| Metric               | Value     |
+|----------------------+-----------|
+| epoch                | 0         |
+| learning_rate        | 0.000040  |
+| num_loss_tokens      | 16.000000 |
+| num_sequences        | 16        |
+| num_tokens           | 5919      |
+| progress             | 0.800000  |
+| time/finish_batch    | 1.802257  |
+| time/get_batch       | 0.029337  |
+| time/step            | 1.781991  |
+| time/submit_batch    | 0.029870  |
+| train_mean_bpb       | 0.093074  |
+| train_mean_nll       | 0.264225  |
++----------------------------------+
+tinker_cookbook.utils.ml_log:206 [INFO] Wrote metrics to D:\Fact-Checking-Language-Model\runs\qwen35-4b-smoke-20261109-011558/metrics.jsonl
+tinker_cookbook.utils.ml_log:279 [INFO] 
+               Step 4               
++----------------------------------+
+| Metric               | Value     |
+|----------------------+-----------|
+| epoch                | 0         |
+| learning_rate        | 0.000020  |
+| num_loss_tokens      | 16.000000 |
+| num_sequences        | 16        |
+| num_tokens           | 4604      |
+| progress             | 1.000000  |
+| time/finish_batch    | 1.884743  |
+| time/get_batch       | 0.022823  |
+| time/step            | 1.870431  |
+| time/submit_batch    | 0.023304  |
+| train_mean_bpb       | 0.127860  |
+| train_mean_nll       | 0.468492  |
++----------------------------------+
+tinker_cookbook.checkpoint_utils:467 [INFO] Saved checkpoints: {'state_path': 'tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/weights/final', 'sampler_path': 'tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final'}
+tinker_cookbook.supervised.train:618 [INFO] Training completed successfully

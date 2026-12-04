@@ -1,0 +1,62 @@
+### repo: D:\Fact-Checking-Language-Model @ df334e8f98d880d334ab0332ae8dca6a95b05614
+modules: tinker_cookbook
+-- repo-wide (vs HEAD, staged+unstaged) --
+diff --git a/.gitignore b/.gitignore
+index 934a32d..8b6da30 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,5 +1,9 @@
+ data/raw/
+ data/processed/**/*.jsonl
++data/tinker/
++runs/
+ __pycache__/
+ *.pyc
+ .cache/
++.venv/
++TinkerAPI.txt
+diff --git a/Documentation/DATA_BUILD.txt b/Documentation/DATA_BUILD.txt
+index e0f0ccd..570a63b 100644
+--- a/Documentation/DATA_BUILD.txt
++++ b/Documentation/DATA_BUILD.txt
+@@ -121,9 +121,9 @@ Notes
+ -----
+ LLM-AggreFact was not downloaded because the Hugging Face dataset is gated.
+ ClaimBuster was not downloaded because Zenodo returned HTTP 403 and the checked GitHub paths do not host the CSV.
+-AVeriTeC's test file has 2215 claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted. One training claim was empty and was skipped.
++AVeriTeC's test file has 2215 claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted.
+ ClaimDecomp's public spreadsheet exposed 100 claims. The authors ask to be emailed for the rest, so the remaining annotated claims were not included.
+-FEVER evidence sentences missing from the Wikipedia dump: 2258. Those sentences were left out of any evidence set that needed them.
++FEVER evidence sentences missing from the Wikipedia dump: 2258. Those sentences were left out.
+ 
+ Rebuild
+ -------
+diff --git a/data/processed/stats.json b/data/processed/stats.json
+index 0f392b9..e7b10a4 100644
+--- a/data/processed/stats.json
++++ b/data/processed/stats.json
+@@ -49,8 +49,8 @@
+   "notes": [
+     "LLM-AggreFact was not downloaded because the Hugging Face dataset is gated.",
+     "ClaimBuster was not downloaded because Zenodo returned HTTP 403 and the checked GitHub paths do not host the CSV.",
+-    "AVeriTeC's test file has 2215 claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted. One training claim was empty and was skipped.",
++    "AVeriTeC's test file has 2215 claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted.",
+     "ClaimDecomp's public spreadsheet exposed 100 claims. The authors ask to be emailed for the rest, so the remaining annotated claims were not included.",
+-    "FEVER evidence sentences missing from the Wikipedia dump: 2258. Those sentences were left out of any evidence set that needed them."
++    "FEVER evidence sentences missing from the Wikipedia dump: 2258. Those sentences were left out."
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/scripts/download_raw.py b/scripts/download_raw.py
+index d4ac145..7cd7413 100644
+--- a/scripts/download_raw.py
++++ b/scripts/download_raw.py
+@@ -26,6 +26,7 @@ URLS = {
+     "averitec/train.json": "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data/train.json",
+     "averitec/dev.json": "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data/dev.json",
+     "averitec/test.json": "https://huggingface.co/chenxwh/AVeriTeC/resolve/main/data/test.json",
++    "factscore/data.zip": "https://drive.google.com/uc?export=download&id=155exEdKs7R21gZF4G-x54-XN3qswBcPo",
+     "claimbuster/all_sentences.csv": "https://zenodo.org/records/3609356/files/all_sentences.csv?download=1",
+     "ragtruth/response.jsonl": "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/main/dataset/response.jsonl",
+     "ragtruth/source_info.jsonl": "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/main/dataset/source_info.jsonl",
