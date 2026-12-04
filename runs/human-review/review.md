@@ -926,9 +926,9 @@ Who is the current ATP top-ranked men's singles tennis player?
 
 ## 38. averitec-dev-238-q2-search_planning
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The query asks for the 2015 headcount when Collins returned as police minister. Decide whether that is a fair search for a claim that police numbers declined while she held the job.
+Reason: A single 2015 headcount cannot show whether police numbers declined during Collins's time as minister. The search needs figures from more than one point in her tenure.
 
 **Claim**
 
@@ -946,9 +946,9 @@ How many police officers were there in 2015 when MS collins returns to the role 
 
 ## 39. feverous-dev-14654-q0-search_planning
 
-Mark:
+Mark: no
 
-Reason: Needs your review. "chris cornell" will find the musician, but the claim is about five studio albums and Scream's chart position. Decide whether the name alone is enough.
+Reason: The name alone is too broad to reliably find the studio album count and US chart positions. The query should include "discography" and "Scream" or the chart being checked.
 
 **Claim**
 
@@ -1046,9 +1046,9 @@ Which countries border the largest lake on Earth?
 
 ## 44. averitec-dev-335-q1-search_planning
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The query asks why Ranaut said she was forced to vote for Shiv Sena. That assumes she said it and shifts the check from whether she was forced to vote that way.
+Reason: The query assumes Ranaut said she was forced to vote for Shiv Sena and asks why. It does not test whether she was forced or whether the BJP alliance was the reason.
 
 **Claim**
 
@@ -1230,9 +1230,9 @@ No. Reason: (none)
 
 ## 51. averitec-dev-371-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The results give general age limits and do not mention a Muslim-specific relaxation. Decide whether "context" with no further search is right. The second title is also garbled.
+Reason: Neither result addresses an age-limit relaxation for Muslim candidates, so another search is needed. The second result has a garbled title and does not clearly identify the same exam, making its high-quality rating unwarranted.
 
 **Claim**
 
@@ -1294,9 +1294,9 @@ No. Reason: (none)
 
 ## 53. averitec-dev-276-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. "There is no record of this ever being said/offered" is relevant. Decide whether the stance should be context or contradicts, and whether another search is required.
+Reason: The result directly challenges the claim that the government offered free laptops, so "context" understates its stance. The brief excerpt also does not establish what was searched or address the rest of the claim, so another search is needed.
 
 **Claim**
 
@@ -1324,9 +1324,9 @@ No. Reason: (none)
 
 ## 54. ragtruth-test-12520-s2-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The passage lists the nervous system among systems that work together. It does not say the nervous system coordinates all the other systems. Decide whether supports is too strong.
+Reason: The passage names the nervous system but never says it coordinates all the other systems. Labeling it "supports" is too strong, and another search is needed.
 
 **Claim**
 
@@ -1587,9 +1587,9 @@ No. Reason: (none)
 
 ## 61. averitec-dev-107-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The result says Fauci is not registered with a political party. Decide whether that contradicts "is a democrat," is only context, or needs another search.
+Reason: Not being registered with a party does not establish whether Fauci identifies as a Democrat. The excerpt is only context, and another search is needed to assess the claim.
 
 **Claim**
 
@@ -1801,9 +1801,9 @@ Yes. Reason: The cited abstracts do not settle the claim.
 
 ## 66. fever-dev-113103-e0-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. The excerpt lists authors but does not say they come from different continents. Decide whether supports is justified.
+Reason: The excerpt lists authors but gives no information about their continents. It cannot by itself support the "different continents" part of the claim, so another search is needed.
 
 **Claim**
 
@@ -1831,9 +1831,9 @@ No. Reason: (none)
 
 ## 67. averitec-dev-239-evidence_selection
 
-Mark:
+Mark: no
 
-Reason: Needs your review. Coal generation rose, but neither excerpt quotes Collins or ties the rise to the exploration ban. Decide whether another search is required.
+Reason: The results mention increased coal generation and possible causes, but neither establishes what Collins said or links the increase to the exploration ban. Another search is needed.
 
 **Claim**
 
