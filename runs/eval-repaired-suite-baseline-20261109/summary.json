@@ -1,0 +1,156 @@
+{
+  "records": 192,
+  "suite_by_task": {
+    "claim_extraction": 24,
+    "search_planning": 24,
+    "evidence_selection": 24,
+    "claim_evaluation": 24
+  },
+  "suite_by_stratum": {
+    "claim_evaluation:averitec|Contradicted": 2,
+    "claim_evaluation:averitec|Insufficient Evidence": 2,
+    "claim_evaluation:averitec|Supported": 1,
+    "claim_evaluation:fever|Contradicted": 2,
+    "claim_evaluation:fever|Insufficient Evidence": 2,
+    "claim_evaluation:fever|Supported": 1,
+    "claim_evaluation:ragtruth|Insufficient Evidence": 1,
+    "claim_evaluation:ragtruth|Supported": 2,
+    "claim_evaluation:scifact|Contradicted": 2,
+    "claim_evaluation:scifact|Insufficient Evidence": 1,
+    "claim_evaluation:scifact|Supported": 1,
+    "claim_evaluation:vitaminc|Contradicted": 2,
+    "claim_evaluation:vitaminc|Insufficient Evidence": 2,
+    "claim_evaluation:vitaminc|Supported": 1,
+    "claim_evaluation:wice|Insufficient Evidence": 1,
+    "claim_evaluation:wice|Supported": 1,
+    "claim_extraction:claimbuster|claims": 5,
+    "claim_extraction:claimbuster|empty": 4,
+    "claim_extraction:factcheck_bench|claims": 5,
+    "claim_extraction:factcheck_bench|empty": 5,
+    "claim_extraction:wice|claims": 5,
+    "evidence_selection:averitec|multi": 3,
+    "evidence_selection:averitec|single": 3,
+    "evidence_selection:fever|single": 3,
+    "evidence_selection:ragtruth|single": 3,
+    "evidence_selection:scifact|multi": 3,
+    "evidence_selection:vitaminc|multi": 3,
+    "evidence_selection:vitaminc|single": 3,
+    "evidence_selection:wice|multi": 3,
+    "search_planning:averitec|numeric": 4,
+    "search_planning:averitec|text": 4,
+    "search_planning:feverous|numeric": 4,
+    "search_planning:feverous|text": 4,
+    "search_planning:freshqa|numeric": 4,
+    "search_planning:freshqa|text": 4
+  },
+  "models": {
+    "base": {
+      "claim_extraction": {
+        "records": 24,
+        "valid_json_rate": 0.7083,
+        "strict_schema_rate": 0.0417,
+        "exact_json_rate": 0.0417,
+        "claim_micro_f1": 0.0,
+        "no_claim_examples": 9,
+        "no_claim_false_positive_rate": 0,
+        "no_claim_accuracy": 0.3333
+      },
+      "search_planning": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 0,
+        "exact_json_rate": 0,
+        "mean_query_token_f1": 0.0,
+        "target_number_preservation_rate": 0.6667,
+        "all_claim_number_preservation_rate": 0.5
+      },
+      "evidence_selection": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 0,
+        "exact_json_rate": 0,
+        "evidence_micro_f1": 0.7547,
+        "evidence_copy_rate": 0.5938,
+        "stance_accuracy": 0.1,
+        "quality_accuracy": 0.4,
+        "refinement_accuracy": 0
+      },
+      "claim_evaluation": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 0,
+        "exact_json_rate": 0,
+        "label_accuracy": 0.7917,
+        "label_macro_f1": 0.7955,
+        "label_recall": {
+          "Supported": 0.8571,
+          "Contradicted": 0.875,
+          "Insufficient Evidence": 0.6667
+        },
+        "label_confusion": {
+          "Contradicted -> Contradicted": 7,
+          "Contradicted -> Insufficient Evidence": 1,
+          "Insufficient Evidence -> Contradicted": 2,
+          "Insufficient Evidence -> Insufficient Evidence": 6,
+          "Insufficient Evidence -> Supported": 1,
+          "Supported -> Insufficient Evidence": 1,
+          "Supported -> Supported": 6
+        },
+        "mean_source_id_f1": 0.1667
+      }
+    },
+    "first_pilot": {
+      "claim_extraction": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 1,
+        "exact_json_rate": 0.0417,
+        "claim_micro_f1": 0.46,
+        "no_claim_examples": 9,
+        "no_claim_false_positive_rate": 1,
+        "no_claim_accuracy": 0
+      },
+      "search_planning": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 1,
+        "exact_json_rate": 0.4583,
+        "mean_query_token_f1": 0.6158,
+        "target_number_preservation_rate": 0.7917,
+        "all_claim_number_preservation_rate": 0.6667
+      },
+      "evidence_selection": {
+        "records": 24,
+        "valid_json_rate": 0.9583,
+        "strict_schema_rate": 0.9583,
+        "exact_json_rate": 0.5417,
+        "evidence_micro_f1": 0.7595,
+        "evidence_copy_rate": 0.9592,
+        "stance_accuracy": 0.9333,
+        "quality_accuracy": 0.8667,
+        "refinement_accuracy": 0.875
+      },
+      "claim_evaluation": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 1,
+        "exact_json_rate": 0.625,
+        "label_accuracy": 0.875,
+        "label_macro_f1": 0.8773,
+        "label_recall": {
+          "Supported": 1.0,
+          "Contradicted": 0.875,
+          "Insufficient Evidence": 0.7778
+        },
+        "label_confusion": {
+          "Contradicted -> Contradicted": 7,
+          "Contradicted -> Supported": 1,
+          "Insufficient Evidence -> Insufficient Evidence": 7,
+          "Insufficient Evidence -> Supported": 2,
+          "Supported -> Supported": 7
+        },
+        "mean_source_id_f1": 1.0
+      }
+    }
+  }
+}
