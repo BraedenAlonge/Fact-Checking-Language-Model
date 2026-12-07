@@ -51,7 +51,7 @@ Measured on the 96-example frozen suite:
 - evidence source-ID F1: `0.9655`, with `100%` exact source copying; and
 - verdict accuracy: `75.0%` with macro-F1 `0.7488`.
 
-The next model iteration should not reuse the frozen evaluation cases for training or checkpoint selection. The highest-value next work is to collect new, non-evaluation examples with exhaustive claim boundaries and partial/scope-mismatched evidence, then retrain and evaluate exactly once on a separately versioned suite. Product work can proceed independently by adding a local API/UI and stronger retrieval safety around the existing CLI pipeline.
+The next model iteration must not reuse the frozen evaluation cases for training or checkpoint selection. A claim-extraction repair candidate is now prepared from new, non-frozen targets and documented in `Documentation/CLAIM_EXTRACTION_REPAIR_PLAN.md`. It replaces paraphrased FActScore atoms with source-preserving sentence claims, adds long-form RAGTruth summary examples, and introduces stable long-form development holdouts. A paid rerun has not yet been launched. Product work can proceed independently by adding a local API/UI and stronger retrieval safety around the existing CLI pipeline.
 
 ## Current status
 
@@ -361,6 +361,8 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Run structural and task-level evaluation against the base and existing tuned checkpoint.
 - [x] Run the repaired pilot with `--save-every 100`.
 - [x] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
+- [x] Prepare a non-frozen claim-extraction repair candidate with source-preserving long-form targets and dedicated development holdouts.
+- [ ] Train and select a claim-extraction-repair checkpoint after explicit paid-run approval.
 - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
 - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
 - [ ] Decide whether to set checkpoint TTLs or delete obsolete smoke artifacts.

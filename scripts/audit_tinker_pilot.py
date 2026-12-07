@@ -94,6 +94,9 @@ def main() -> None:
                         metrics[task]["contexts_with_source_instruction"] += (
                             "summarize the following" in context.lower()
                         )
+                        metrics[task]["exact_input_spans"] += (
+                            text.casefold() in user.casefold()
+                        )
 
                 elif task == "evidence_selection":
                     results = user.get("search_results", [])
@@ -163,6 +166,9 @@ def main() -> None:
                 "instruction_context_rate": ratio(
                     extraction["contexts_with_source_instruction"],
                     extraction["claims_total"],
+                ),
+                "exact_input_span_rate": ratio(
+                    extraction["exact_input_spans"], extraction["claims_total"]
                 ),
             },
             "evidence_selection": {

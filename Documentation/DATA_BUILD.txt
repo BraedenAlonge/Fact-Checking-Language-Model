@@ -13,16 +13,17 @@ data/processed/eval/{claim_extraction,search_planning,evidence_selection,claim_e
 Each line is one chat-style example. Fields outside messages record the
 source dataset, the original split, the original id, and the license.
 Training files use source training splits. Eval files use development
-and test splits, plus FEVER 2.0, Factcheck-Bench, and FreshQA.
+and test splits, plus FEVER 2.0, Factcheck-Bench, FreshQA, and stable
+10 percent extraction holdouts for sources without a suitable split.
 
 Counts
 ------
 eval/claim_evaluation                    200994
-eval/claim_extraction                    7259
+eval/claim_extraction                    7816
 eval/evidence_selection                  200494
 eval/search_planning                     8990
 train/claim_evaluation                   810221
-train/claim_extraction                   21723
+train/claim_extraction                   25979
 train/evidence_selection                 807154
 train/search_planning                    74458
 
@@ -67,14 +68,15 @@ train/wice/Supported                             460
 Schema adaptations
 -------------------
 The four tasks and the three verdicts match GOLD_SET_SCHEMA.txt.
-Search planning stays one web_search tool call. When a source has
-several real questions, each question becomes its own example.
+Search planning stays one web_search tool call. AVeriTeC, FEVEROUS,
+FreshQA, and ClaimDecomp use one complete claim-preserving query
+per example after review found material omissions in annotations.
 Evidence excerpts are copied from the source. They are shortened
 only when the source text is longer than the stored excerpt, and the
 shortened text is what both the input and the output contain.
 Stance is supports, contradicts, or context. Context is used when
-the source did not label that individual excerpt. AVeriTeC answers
-are context because only the whole claim has a verdict.
+the source did not label that individual excerpt. AVeriTeC is
+omitted from evidence selection because it labels only whole claims.
 Quality is high for Wikipedia, scientific abstracts, government and
 education domains, and RAGTruth news summaries. Other sources are
 medium. The source datasets do not label quality, so this is a
@@ -92,15 +94,18 @@ WiCE not_supported and partially_supported map to Insufficient
 Evidence. Missing support is not labeled Contradicted.
 RAGTruth Evident Conflict maps to Contradicted. Baseless info and
 subtle conflicts map to Insufficient Evidence. Data-to-text
-responses are left out. RAGTruth is not used for claim extraction
-because it does not label factual claim boundaries.
+responses are left out. Train-split RAGTruth summaries also provide
+source-preserving sentence-level extraction targets, with a stable
+10 percent local extraction holdout.
 FELM math, reasoning, and writing recommendations are left out of
 claim extraction. False world-knowledge and science segments
 are verdict examples only when the annotator wrote a correction.
-FActScore human atomic facts are claim-extraction examples. Their
-Supported and Not-supported labels are not turned into verdicts,
-because the Wikipedia sentences are not in this download.
-FEVEROUS is used for the annotators' search queries. Its evidence
+FActScore biographies provide source-preserving sentence-level
+extraction targets rather than paraphrased human atomic facts. A
+stable 10 percent biography holdout is used for extraction eval.
+FActScore labels are not turned into verdicts because the cited
+Wikipedia sentences are not in this download.
+FEVEROUS is used for claim-preserving search targets. Its evidence
 fields are Wikipedia element ids without the sentence or cell text,
 so they are not used as verdicts.
 Factcheck-Bench prompts are removed from the FELM training rows so

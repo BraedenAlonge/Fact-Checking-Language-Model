@@ -33,10 +33,13 @@ LABELS = ("Supported", "Contradicted", "Insufficient Evidence")
 
 PROMPTS = {
     "claim_extraction": (
-        "Extract independently checkable factual claims. Exclude opinions, "
-        "predictions, commands, and conversational filler. Split distinct "
-        "assertions when they can be checked separately. Preserve necessary "
-        "context. Return valid JSON only."
+        "Extract every independently checkable factual assertion from the entire "
+        "input. Exclude opinions, predictions, questions, commands, instructions, "
+        "advice, list markers, fragments, and conversational filler. Use an exact "
+        "contiguous span from the input for each claim_text whenever possible; do "
+        "not paraphrase. Split assertions only when they could receive different "
+        "truth labels, and keep tightly coupled details together. Preserve only the "
+        "context needed to resolve references. Return valid JSON only."
     ),
     "search_planning": (
         "Create one concise web-search tool call for the supplied claim. "
@@ -88,6 +91,11 @@ def clip(text: str, limit: int) -> str:
 def claim_preserving_query(claim_text: str) -> str:
     """Use the complete claim as a conservative, high-recall search target."""
     return re.sub(r"\s+", " ", (claim_text or "")).strip()
+
+
+def stable_hash_eval(text: str, threshold: int = 26) -> bool:
+    """Reserve about ten percent of a source without splitting duplicates."""
+    return hashlib.sha256(text.encode("utf-8")).digest()[0] < threshold
 
 
 def detok(text: str) -> str:
@@ -861,7 +869,7 @@ def convert_scifact(store: Store) -> None:
                 )
 
 
-def sentence_spans(text: str) -> list[tuple[int, int, str]]:
+def sentence_spans(text: str, min_words: int = 6) -> list[tuple[int, int, str]]:
     spans = []
     position = 0
     for part in re.split(r"(?<=[.!?])\s+", text):
@@ -871,10 +879,37 @@ def sentence_spans(text: str) -> list[tuple[int, int, str]]:
         if found < 0:
             found = position
         clean = re.sub(r"\s+", " ", part).strip()
-        if len(clean.split()) >= 6:
+        if len(clean.split()) >= min_words:
             spans.append((found, found + len(part), clean))
         position = found + len(part)
     return spans
+
+
+def source_preserving_claims(
+    text: str, context: str, *, min_words: int = 4
+) -> list[dict[str, str]]:
+    """Create exhaustive sentence-level targets without inventing boundaries.
+
+    This is intentionally less atomic than FActScore's rewritten fact labels.
+    The extraction contract values source-faithful boundaries, while the old
+    labels split one sentence into many paraphrases that could never receive an
+    exact-text match.
+    """
+
+    claims = []
+    parts = re.split(r"(?<!\.\.)(?<=[.!?])\s+(?=[\"'A-Z0-9])", text)
+    for part in parts:
+        sentence = re.sub(r"\s+", " ", part).strip()
+        if len(sentence.split()) < min_words:
+            continue
+        claims.append(
+            {
+                "claim_id": f"c{len(claims) + 1}",
+                "claim_text": sentence,
+                "context": context,
+            }
+        )
+    return claims
 
 
 def rag_label_for(span: tuple[int, int], annotations: list[dict]) -> str:
@@ -910,6 +945,25 @@ def convert_ragtruth(store: Store) -> None:
         passage = clip(str(source.get("source_info") or ""), 1600)
         if not passage:
             continue
+        if split == "train" and source.get("task_type") == "Summary":
+            extraction_claims = source_preserving_claims(
+                response,
+                "Model-generated news summary.",
+            )
+            if extraction_claims:
+                extraction_eval = stable_hash_eval(response)
+                record(
+                    store,
+                    bucket="eval" if extraction_eval else "train",
+                    task="claim_extraction",
+                    dataset="ragtruth_summary",
+                    split="train_hash_eval" if extraction_eval else "train_hash_train",
+                    source_id=str(row.get("id")),
+                    license_name=license_name,
+                    user=response,
+                    assistant={"claims": extraction_claims},
+                    tags=["ragtruth", "summary", "source_preserving"],
+                )
         quality = "high" if source.get("task_type") == "Summary" else "medium"
         for index, (start, end, text) in enumerate(spans):
             label = rag_label_for((start, end), row.get("labels") or [])
@@ -1022,35 +1076,24 @@ def convert_factscore(store: Store) -> None:
                     topic = (row.get("topic") or "").strip()
                     if not biography:
                         continue
-                    claims = []
-                    for annotation in row.get("annotations") or []:
-                        if annotation.get("is-relevant") is False:
-                            continue
-                        for fact in annotation.get("human-atomic-facts") or []:
-                            text = (fact.get("text") or "").strip()
-                            label = (fact.get("label") or "").upper()
-                            if not text or label.startswith("I"):
-                                continue
-                            claims.append(
-                                {
-                                    "claim_id": f"c{len(claims) + 1}",
-                                    "claim_text": text,
-                                    "context": f"Biography of {topic}." if topic else "Generated biography.",
-                                }
-                            )
+                    claims = source_preserving_claims(
+                        biography,
+                        f"Biography of {topic}." if topic else "Generated biography.",
+                    )
                     if not claims:
                         continue
+                    extraction_eval = stable_hash_eval(biography)
                     record(
                         store,
-                        bucket="train",
+                        bucket="eval" if extraction_eval else "train",
                         task="claim_extraction",
                         dataset="factscore",
-                        split="labeled",
+                        split="labeled_hash_eval" if extraction_eval else "labeled_hash_train",
                         source_id=f"{model}-{line_index}",
                         license_name=license_name,
                         user=biography,
                         assistant={"claims": claims},
-                        tags=["factscore", model],
+                        tags=["factscore", model, "source_preserving"],
                     )
 
 
@@ -1083,7 +1126,7 @@ def convert_claimbuster(store: Store) -> None:
         label = row.get("checkworthiness")
         if not text or label not in (0, 1, 2):
             continue
-        held_out = hashlib.sha256(text.encode("utf-8")).digest()[0] < 26
+        held_out = stable_hash_eval(text)
         bucket = "eval" if held_out else "train"
         split = "hash_eval" if held_out else "hash_train"
         label_name = {
@@ -1299,7 +1342,8 @@ def write_report(store: Store) -> None:
         "Each line is one chat-style example. Fields outside messages record the",
         "source dataset, the original split, the original id, and the license.",
         "Training files use source training splits. Eval files use development",
-        "and test splits, plus FEVER 2.0, Factcheck-Bench, and FreshQA.",
+        "and test splits, plus FEVER 2.0, Factcheck-Bench, FreshQA, and stable",
+        "10 percent extraction holdouts for sources without a suitable split.",
         "",
         "Counts",
         "------",
@@ -1341,14 +1385,17 @@ def write_report(store: Store) -> None:
             "Evidence. Missing support is not labeled Contradicted.",
             "RAGTruth Evident Conflict maps to Contradicted. Baseless info and",
             "subtle conflicts map to Insufficient Evidence. Data-to-text",
-            "responses are left out. RAGTruth is not used for claim extraction",
-            "because it does not label factual claim boundaries.",
+            "responses are left out. Train-split RAGTruth summaries also provide",
+            "source-preserving sentence-level extraction targets, with a stable",
+            "10 percent local extraction holdout.",
             "FELM math, reasoning, and writing recommendations are left out of",
             "claim extraction. False world-knowledge and science segments",
             "are verdict examples only when the annotator wrote a correction.",
-            "FActScore human atomic facts are claim-extraction examples. Their",
-            "Supported and Not-supported labels are not turned into verdicts,",
-            "because the Wikipedia sentences are not in this download.",
+            "FActScore biographies provide source-preserving sentence-level",
+            "extraction targets rather than paraphrased human atomic facts. A",
+            "stable 10 percent biography holdout is used for extraction eval.",
+            "FActScore labels are not turned into verdicts because the cited",
+            "Wikipedia sentences are not in this download.",
             "FEVEROUS is used for claim-preserving search targets. Its evidence",
             "fields are Wikipedia element ids without the sentence or cell text,",
             "so they are not used as verdicts.",

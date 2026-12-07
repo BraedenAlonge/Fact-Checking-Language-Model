@@ -1,11 +1,11 @@
 {
   "counts": {
     "eval/claim_evaluation": 200994,
-    "eval/claim_extraction": 7259,
+    "eval/claim_extraction": 7816,
     "eval/evidence_selection": 200494,
     "eval/search_planning": 8990,
     "train/claim_evaluation": 810221,
-    "train/claim_extraction": 21723,
+    "train/claim_extraction": 25979,
     "train/evidence_selection": 807154,
     "train/search_planning": 74458
   },
