@@ -1,0 +1,37 @@
+{
+  "by_task": {
+    "claim_evaluation": {
+      "accepted": 18,
+      "adjudication_required": 1,
+      "change_required": 5,
+      "reviewed": 24
+    },
+    "claim_extraction": {
+      "accepted": 16,
+      "adjudication_required": 1,
+      "change_required": 7,
+      "reviewed": 24
+    },
+    "evidence_selection": {
+      "accepted": 16,
+      "change_required": 8,
+      "reviewed": 24
+    },
+    "search_planning": {
+      "accepted": 8,
+      "change_required": 16,
+      "reviewed": 24
+    }
+  },
+  "counts": {
+    "accepted": 58,
+    "adjudication_required": 2,
+    "change_required": 36
+  },
+  "evaluated_model": "repaired_step200",
+  "missing_prediction_records": 23,
+  "prepopulated_prediction_records": 73,
+  "ready_to_freeze": false,
+  "remaining_adjudication": 38,
+  "reviewed_examples": 96
+}

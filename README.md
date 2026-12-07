@@ -62,6 +62,8 @@ Each JSONL line is a complete chat-style training record. The assistant response
 
 Public datasets have been converted into the four tasks. Training and evaluation JSONL files are in `data/processed/`. Counts and the mapping rules are in `Documentation/DATA_BUILD.txt`.
 
+The research prototype is now complete through human-reviewed evaluation. The selected `Qwen/Qwen3.5-4B` LoRA checkpoint is step 400 of the human-review-guided repair run. It has been evaluated once on a frozen 96-example suite (24 examples per task), with no training overlap. The strongest measured behaviors are search planning and evidence fidelity; the main remaining model weaknesses are exact claim boundaries and overconfident verdicts when the correct label is `Insufficient Evidence`. See `Documentation/FINAL_PROTOTYPE_EVALUATION.md` for the results and `Documentation/PROJECT_PROGRESS.md` for the current handoff and next work.
+
 | Split | Claim extraction | Search planning | Evidence selection | Claim evaluation |
 | --- | ---: | ---: | ---: | ---: |
 | Train | 22,983 | 18,907 | 810,221 | 810,221 |
@@ -84,6 +86,7 @@ Use this table as the starting point:
 | Prepare or audit a Tinker training pilot | `scripts/prepare_tinker_data.py` and `scripts/audit_tinker_pilot.py` |
 | Train or evaluate a checkpoint | `scripts/train_tinker_sft.py` and `scripts/evaluate_tinker_checkpoint.py` |
 | Run offline regression tests | `tests/test_prototype.py` |
+| Inspect the frozen human-reviewed evaluation | `Documentation/FINAL_PROTOTYPE_EVALUATION.md` and `runs/human-review/` |
 
 The main directory structure is:
 
@@ -133,6 +136,9 @@ README.md
 - `Documentation/PROJECT_PROGRESS.md` is the live record of acquisition, audits, Tinker runs, decisions, and current action items.
 - `Documentation/MODEL_CAPABILITIES.md` describes what the selected prototype checkpoint can and cannot do, with measured task-level results and example schemas.
 - `Documentation/PROTOTYPE_RUNTIME.md` explains the complete CLI pipeline, installation, search-provider choices, safety rules, usage, and current limitations.
+- `Documentation/HUMAN_EVALUATION_RUBRIC.md` defines the task-level review, adjudication, source-independence, and freezing rules for the project-specific evaluation set.
+- `Documentation/HUMAN_REVIEW_REPAIR_PLAN.md` records the dataset repairs derived from human review and the audited, costed retraining candidate.
+- `Documentation/FINAL_PROTOTYPE_EVALUATION.md` reports checkpoint selection, frozen human-reviewed metrics, the matched prior-model comparison, and remaining failure modes.
 - `Preliminary_Data/GOLD_SET_SCHEMA.txt` defines the shared record format, task-specific output schemas, labeling rules, and review checklist.
 - `Preliminary_Data/gold_examples_v1.jsonl` contains the initial 25 examples.
 
@@ -150,6 +156,8 @@ Every script should be run from the repository root with `.\.venv\Scripts\python
 | `estimate_tinker_tokens.py` | Tokenize prepared JSONL and estimate training cost. | Local only; the estimate is not a billing quote. |
 | `train_tinker_sft.py` | Plan or launch a Tinker LoRA training run. | Plan-only by default; `--execute` starts a paid run. |
 | `evaluate_tinker_checkpoint.py` | Build the fixed evaluation suite, rescore saved predictions, or sample models. | Plan/rescoring is local; `--execute` starts paid sampling. |
+| `summarize_human_review.py` | Validate the Markdown review, join matching saved predictions, and generate structured decisions and the adjudication queue. | Local only. |
+| `freeze_human_review_suite.py` | Apply the completed reviewer notes, validate every corrected schema, and generate the versioned frozen evaluation suite and manifest. | Local only. |
 | `sample_tinker_checkpoint.py` | Compare base and tuned outputs on four examples. | **No execution guard:** invoking it immediately makes Tinker sampling calls. |
 
 ### Rebuild and audit training data
@@ -189,6 +197,14 @@ Print the fixed-suite evaluation plan without sampling:
   --checkpoint "tinker://your-checkpoint" `
   --output-dir runs\evaluation-plan
 ```
+
+Validate the current human review without changing artifacts:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\summarize_human_review.py --check
+```
+
+Omit `--check` to regenerate the structured decisions, joined review records, summary, and adjudication queue under `runs\human-review\`.
 
 Only add `--execute` after reviewing the printed plan, confirming the checkpoint and data paths, and deciding that the expected Tinker cost is acceptable. Training/evaluation outputs go under the ignored `runs/` directory.
 

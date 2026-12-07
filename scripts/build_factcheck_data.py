@@ -85,6 +85,11 @@ def clip(text: str, limit: int) -> str:
     return (cut or text[:limit]).rstrip() + "..."
 
 
+def claim_preserving_query(claim_text: str) -> str:
+    """Use the complete claim as a conservative, high-recall search target."""
+    return re.sub(r"\s+", " ", (claim_text or "")).strip()
+
+
 def detok(text: str) -> str:
     return (
         text.replace("-LRB-", "(")
@@ -242,25 +247,27 @@ def emit_verification(
     needs_refinement: bool,
     refinement_reason: str | None,
     tags: list[str],
+    emit_evidence_selection: bool = True,
 ) -> None:
     claim = {"claim_id": "c1", "claim_text": claim_text, "context": context}
-    record(
-        store,
-        bucket=bucket,
-        task="evidence_selection",
-        dataset=dataset,
-        split=split,
-        source_id=source_id,
-        license_name=license_name,
-        user={"claim": claim, "search_results": results},
-        assistant={
-            "claim_id": "c1",
-            "evidence": selected,
-            "needs_refinement": needs_refinement,
-            "refinement_reason": refinement_reason,
-        },
-        tags=tags,
-    )
+    if emit_evidence_selection:
+        record(
+            store,
+            bucket=bucket,
+            task="evidence_selection",
+            dataset=dataset,
+            split=split,
+            source_id=source_id,
+            license_name=license_name,
+            user={"claim": claim, "search_results": results},
+            assistant={
+                "claim_id": "c1",
+                "evidence": selected,
+                "needs_refinement": needs_refinement,
+                "refinement_reason": refinement_reason,
+            },
+            tags=tags,
+        )
     record(
         store,
         bucket=bucket,
@@ -343,28 +350,22 @@ def convert_averitec(store: Store) -> None:
                 if bit
             ]
             context = ". ".join(context_bits) or "Real-world claim checked against web sources."
-            questions = []
-            for question in row.get("questions") or []:
-                text = (question.get("question") or "").strip()
-                if text:
-                    questions.append(text)
-            for q_index, query in enumerate(dict.fromkeys(questions)):
-                record(
-                    store,
-                    bucket=bucket,
-                    task="search_planning",
-                    dataset="averitec",
-                    split=split,
-                    source_id=f"{index}-q{q_index}",
-                    license_name=license_name,
-                    user={"claim_id": "c1", "claim_text": claim_text, "context": context},
-                    assistant={
-                        "claim_id": "c1",
-                        "tool": "web_search",
-                        "arguments": {"query": query},
-                    },
-                    tags=["averitec", "annotated_question"],
-                )
+            record(
+                store,
+                bucket=bucket,
+                task="search_planning",
+                dataset="averitec",
+                split=split,
+                source_id=str(index),
+                license_name=license_name,
+                user={"claim_id": "c1", "claim_text": claim_text, "context": context},
+                assistant={
+                    "claim_id": "c1",
+                    "tool": "web_search",
+                    "arguments": {"query": claim_preserving_query(claim_text)},
+                },
+                tags=["averitec", "claim_preserving_query"],
+            )
             results = []
             seen_urls = set()
             for question in row.get("questions") or []:
@@ -412,12 +413,21 @@ def convert_averitec(store: Store) -> None:
                 needs_refinement=refine,
                 refinement_reason=reason,
                 tags=["averitec", label.lower().replace(" ", "_")],
+                emit_evidence_selection=False,
             )
     if skipped_unlabeled:
         NOTES.append(
             "AVeriTeC's test file has "
             f"{skipped_unlabeled} claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted."
         )
+    NOTES.append(
+        "AVeriTeC annotated questions were replaced with one complete, "
+        "claim-preserving search query per example after all eight reviewed query "
+        "targets lost material entities or scope. AVeriTeC evidence-selection "
+        "examples were excluded because their answer snippets were uniformly marked "
+        "as context even when they supported or contradicted the claim; claim-evaluation "
+        "examples were retained."
+    )
 
 
 def fever_evidence_sets(evidence) -> list[list[tuple[str, int]]]:
@@ -716,14 +726,6 @@ def convert_wice(store: Store) -> None:
     license_name = "ODC-BY"
     buckets = {"train": "train", "dev": "eval", "test": "eval"}
     for split, bucket in buckets.items():
-        subclaims = defaultdict(list)
-        for row in iter_jsonl(RAW / "wice" / "subclaim" / f"{split}.jsonl"):
-            meta = row.get("meta") or {}
-            parent = str(meta.get("id") or "").rsplit("-", 1)[0]
-            text = (row.get("claim") or "").strip()
-            if parent and text:
-                suffix = str(meta.get("id") or "").rsplit("-", 1)[-1]
-                subclaims[parent].append((int(suffix) if suffix.isdigit() else 0, text, meta))
         for row in iter_jsonl(RAW / "wice" / "claim" / f"{split}.jsonl"):
             meta = row.get("meta") or {}
             parent = str(meta.get("id") or "")
@@ -733,30 +735,6 @@ def convert_wice(store: Store) -> None:
             context_text = (meta.get("claim_context") or "").strip()
             title = meta.get("claim_title") or "Wikipedia"
             section = meta.get("claim_section") or ""
-            passage = f"{context_text}\n{claim_text}".strip() if context_text else claim_text
-            parts = sorted(subclaims.get(parent, []))
-            claims = [
-                {
-                    "claim_id": f"c{index + 1}",
-                    "claim_text": text,
-                    "context": f"{title}. {section}".strip(),
-                }
-                for index, (_order, text, _meta) in enumerate(parts)
-            ]
-            if not claims:
-                claims = [{"claim_id": "c1", "claim_text": claim_text, "context": f"{title}. {section}".strip()}]
-            record(
-                store,
-                bucket=bucket,
-                task="claim_extraction",
-                dataset="wice",
-                split=split,
-                source_id=parent or claim_text[:40],
-                license_name=license_name,
-                user=passage,
-                assistant={"claims": claims},
-                tags=["wice", "claim_splitting"],
-            )
             label = verdict_of(row.get("label") or "")
             if label is None:
                 continue
@@ -793,6 +771,11 @@ def convert_wice(store: Store) -> None:
                 refinement_reason=reason,
                 tags=["wice", row.get("label") or "wice"],
             )
+    NOTES.append(
+        "WiCE was excluded from claim extraction because its subclaims annotate the "
+        "target claim rather than exhaustively labeling every checkable assertion in "
+        "the supplied passage. WiCE verification examples were retained."
+    )
 
 
 def convert_scifact(store: Store) -> None:
@@ -1206,8 +1189,17 @@ def convert_freshqa(store: Store) -> None:
             source_id=str(row.get("id") or question[:40]),
             license_name="see FreshQA repository",
             user={"claim_id": "c1", "claim_text": claim_text, "context": context},
-            assistant={"claim_id": "c1", "tool": "web_search", "arguments": {"query": question}},
-            tags=["freshqa", "false_premise" if false_premise else "dated_fact", "freshqa_2026-04-21"],
+            assistant={
+                "claim_id": "c1",
+                "tool": "web_search",
+                "arguments": {"query": claim_preserving_query(claim_text)},
+            },
+            tags=[
+                "freshqa",
+                "false_premise" if false_premise else "dated_fact",
+                "claim_preserving_query",
+                "freshqa_2026-04-21",
+            ],
         )
 
 
@@ -1218,28 +1210,25 @@ def convert_claimdecomp(store: Store) -> None:
         claim = (row.get("claim") or "").strip().strip('"')
         if not claim:
             continue
-        literal = row.get("questions-literal") or ""
-        questions = []
-        for question in re.split(r"[\r\n]+", literal):
-            question = question.strip()
-            if question and question.lower() != "n/a":
-                questions.append(question)
         context = " ".join(
             bit for bit in ((row.get("who") or "").strip(), (row.get("when_where") or "").strip()) if bit
         )
-        for q_index, question in enumerate(dict.fromkeys(questions)):
-            record(
-                store,
-                bucket="train",
-                task="search_planning",
-                dataset="claimdecomp",
-                split="public_sheet",
-                source_id=f"{index}-q{q_index}",
-                license_name="see ClaimDecomp spreadsheet",
-                user={"claim_id": "c1", "claim_text": claim, "context": context or "Complex public claim."},
-                assistant={"claim_id": "c1", "tool": "web_search", "arguments": {"query": question}},
-                tags=["claimdecomp", "literal_question"],
-            )
+        record(
+            store,
+            bucket="train",
+            task="search_planning",
+            dataset="claimdecomp",
+            split="public_sheet",
+            source_id=str(index),
+            license_name="see ClaimDecomp spreadsheet",
+            user={"claim_id": "c1", "claim_text": claim, "context": context or "Complex public claim."},
+            assistant={
+                "claim_id": "c1",
+                "tool": "web_search",
+                "arguments": {"query": claim_preserving_query(claim)},
+            },
+            tags=["claimdecomp", "claim_preserving_query"],
+        )
     NOTES.append(
         "ClaimDecomp's public spreadsheet exposed 100 claims. The authors ask to be emailed for the rest, so the remaining annotated claims were not included."
     )
@@ -1248,8 +1237,6 @@ def convert_claimdecomp(store: Store) -> None:
 def convert_feverous(store: Store) -> None:
     license_name = "CC BY-SA 3.0"
     kept = 0
-    dropped_short = 0
-    dropped_numbers = 0
     files = {
         "train": (RAW / "feverous" / "feverous_train_challenges.jsonl", "train"),
         "dev": (RAW / "feverous" / "feverous_dev_challenges.jsonl", "eval"),
@@ -1259,42 +1246,30 @@ def convert_feverous(store: Store) -> None:
             claim = (row.get("claim") or "").strip()
             if not claim:
                 continue
-            queries = []
-            for operation in row.get("annotator_operations") or []:
-                if (operation.get("operation") or "").lower() != "search":
-                    continue
-                query = re.sub(r"\s+", " ", (operation.get("value") or "")).strip()
-                if query.startswith("?") or len(re.findall(r"\b\w+\b", query)) < 4:
-                    dropped_short += 1
-                    continue
-                claim_numbers = set(re.findall(r"\b\d[\d,.]*\b", claim))
-                query_numbers = set(re.findall(r"\b\d[\d,.]*\b", query))
-                if claim_numbers and not claim_numbers.issubset(query_numbers):
-                    dropped_numbers += 1
-                    continue
-                queries.append(query)
-            for q_index, query in enumerate(dict.fromkeys(queries)):
-                kept += 1
-                record(
-                    store,
-                    bucket=bucket,
-                    task="search_planning",
-                    dataset="feverous",
-                    split=split,
-                    source_id=f"{row.get('id')}-q{q_index}",
-                    license_name=license_name,
-                    user={
-                        "claim_id": "c1",
-                        "claim_text": claim,
-                        "context": "Search query typed by a FEVEROUS annotator while checking the claim against Wikipedia.",
-                    },
-                    assistant={"claim_id": "c1", "tool": "web_search", "arguments": {"query": query}},
-                    tags=["feverous", "annotator_query"],
-                )
+            kept += 1
+            record(
+                store,
+                bucket=bucket,
+                task="search_planning",
+                dataset="feverous",
+                split=split,
+                source_id=str(row.get("id") or kept),
+                license_name=license_name,
+                user={
+                    "claim_id": "c1",
+                    "claim_text": claim,
+                    "context": "Claim checked against Wikipedia evidence.",
+                },
+                assistant={
+                    "claim_id": "c1",
+                    "tool": "web_search",
+                    "arguments": {"query": claim_preserving_query(claim)},
+                },
+                tags=["feverous", "claim_preserving_query"],
+            )
     NOTES.append(
-        "FEVEROUS search targets were filtered to at least four word tokens and, "
-        "when the claim contains numbers, to queries retaining every number: "
-        f"kept={kept}; dropped_short={dropped_short}; dropped_numbers={dropped_numbers}."
+        "FEVEROUS annotator-operation queries were replaced with one complete, "
+        f"claim-preserving query per example after human review found frequent entity and scope loss: kept={kept}."
     )
 
 
@@ -1340,14 +1315,15 @@ def write_report(store: Store) -> None:
             "Schema adaptations",
             "-------------------",
             "The four tasks and the three verdicts match GOLD_SET_SCHEMA.txt.",
-            "Search planning stays one web_search tool call. When a source has",
-            "several real questions, each question becomes its own example.",
+            "Search planning stays one web_search tool call. AVeriTeC, FEVEROUS,",
+            "FreshQA, and ClaimDecomp use one complete claim-preserving query",
+            "per example after review found material omissions in annotations.",
             "Evidence excerpts are copied from the source. They are shortened",
             "only when the source text is longer than the stored excerpt, and the",
             "shortened text is what both the input and the output contain.",
             "Stance is supports, contradicts, or context. Context is used when",
-            "the source did not label that individual excerpt. AVeriTeC answers",
-            "are context because only the whole claim has a verdict.",
+            "the source did not label that individual excerpt. AVeriTeC is",
+            "omitted from evidence selection because it labels only whole claims.",
             "Quality is high for Wikipedia, scientific abstracts, government and",
             "education domains, and RAGTruth news summaries. Other sources are",
             "medium. The source datasets do not label quality, so this is a",
@@ -1373,7 +1349,7 @@ def write_report(store: Store) -> None:
             "FActScore human atomic facts are claim-extraction examples. Their",
             "Supported and Not-supported labels are not turned into verdicts,",
             "because the Wikipedia sentences are not in this download.",
-            "FEVEROUS is used for the annotators' search queries. Its evidence",
+            "FEVEROUS is used for claim-preserving search targets. Its evidence",
             "fields are Wikipedia element ids without the sentence or cell text,",
             "so they are not used as verdicts.",
             "Factcheck-Bench prompts are removed from the FELM training rows so",

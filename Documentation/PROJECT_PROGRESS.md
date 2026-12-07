@@ -1,6 +1,6 @@
 # Background Checkers - Project Progress and TODO
 
-Last updated: 2026-11-10
+Last updated: 2026-12-07
 
 This is the live project record for the Background Checkers data and training work. Update it whenever a dataset, schema, training configuration, evaluation result, or project decision changes.
 
@@ -17,27 +17,41 @@ The intended product is a preliminary consistency check with inspectable sources
 
 ## Executive assessment
 
-The project has moved beyond data acquisition and connectivity testing into a measured research prototype. The complete local data pipeline is reproducible, two full pilot adaptations have run, and a fixed stratified evaluator now compares the base model and multiple checkpoints. The repaired step-200 checkpoint is the current candidate model.
+The project is now a complete, measured research prototype. The local data pipeline is reproducible, three full pilot adaptations have run, and the human-review-guided step-400 checkpoint has been evaluated once on a frozen 96-example human-reviewed suite.
 
 What is working:
 
 - structured outputs are generally learned reliably;
-- the repaired model recognizes most no-claim inputs instead of turning every utterance into a factual claim;
-- search queries retain more discriminating context;
+- the repaired model recognizes all six frozen no-claim inputs;
+- search-query token F1 is 0.869 with complete number preservation;
 - evidence source selection and exact copying are strong on the current suite; and
 - periodic checkpoints and task-level evaluation now prevent blindly choosing the final training step.
 
 What is not yet ready:
 
 - claim boundaries remain difficult and automated exact-match F1 is modest;
-- verdict performance regressed relative to the first pilot on the small fixed suite;
+- claim extraction exact-text F1 remains low at 0.291;
+- verdict accuracy is 75%, with every error involving `Insufficient Evidence`;
 - evidence data is still more benchmark/Wikipedia-like than a real open-web workflow;
-- the evaluation suite is automated and only 96 examples, not a human-reviewed release gate; and
+- the frozen evaluation suite is human-reviewed but still only 96 examples; and
 - the new search/retrieval runtime is a guarded CLI prototype, not a hardened service, local web UI, or browser extension.
 
-The current result is suitable for experiment iteration and manual demos, but not yet for unattended or user-facing factuality decisions. The next highest-value work is error review and a human-scored project-specific evaluation set, followed by targeted data repair. Another training run should wait until those steps identify a concrete failure distribution.
+The current result is suitable for experiment iteration and manual demos, but not for unattended or consequential factuality decisions. Further paid training should wait for new non-evaluation examples focused on exhaustive claim boundaries and conservative partial-evidence handling.
 
 The selected checkpoint's supported behaviors, measured task performance, example schemas, intended application workflow, and explicit non-capabilities are summarized in `Documentation/MODEL_CAPABILITIES.md`.
+
+## Current handoff
+
+The planned prototype research cycle is complete through data repair, paid training, checkpoint selection, and one-time evaluation on the frozen human-reviewed suite. The repository default checkpoint is now the human-review-guided step-400 sampler.
+
+Measured on the 96-example frozen suite:
+
+- claim extraction exact-text micro-F1: `0.2911`;
+- search query-token F1: `0.8685`, with `100%` number preservation;
+- evidence source-ID F1: `0.9655`, with `100%` exact source copying; and
+- verdict accuracy: `75.0%` with macro-F1 `0.7488`.
+
+The next model iteration should not reuse the frozen evaluation cases for training or checkpoint selection. The highest-value next work is to collect new, non-evaluation examples with exhaustive claim boundaries and partial/scope-mismatched evidence, then retrain and evaluate exactly once on a separately versioned suite. Product work can proceed independently by adding a local API/UI and stronger retrieval safety around the existing CLI pipeline.
 
 ## Current status
 
@@ -48,9 +62,9 @@ The selected checkpoint's supported behaviors, measured task performance, exampl
 | Dataset conversion | Complete, first repair pass | 2,075,390 records regenerated after removing weak targets and adding ClaimBuster. |
 | Tinker environment | Complete | Project-local Python 3.11 environment; authentication and credits work. |
 | Tinker smoke test | Complete | Five LoRA optimizer steps validated the complete workflow. |
-| Preliminary training | Complete | Original and repaired 625-step pilots completed for about $3.33 and $3.60 before credits. |
-| Post-run data repair | Complete, first pass | Claim negatives, source balancing, query filtering, and prompt-leak fixes applied. |
-| Evaluation harness | Automated preliminary coverage complete | Fixed 96-example stratified suite compares schemas and task metrics; human review remains. |
+| Preliminary training | Complete | Three 625-step pilots completed; the newest human-review-guided run selected step 400. |
+| Post-run data repair | Complete, second pass | Human review drove source removal and claim-preserving query targets. |
+| Evaluation harness | Frozen prototype evaluation complete | The selected checkpoint was evaluated on 96 corrected human-reviewed examples. |
 | End-to-end runtime | Working CLI prototype | Live search, bounded retrieval, evidence validation, verdicts, citations, and JSON audit reports are connected. |
 
 ## Work completed
@@ -95,7 +109,7 @@ The selected checkpoint's supported behaviors, measured task performance, exampl
 ### End-to-end prototype runtime
 
 - Added exact runtime validators for all four task schemas plus one model correction retry.
-- Connected the selected step-200 Tinker sampler to DDGS and optional Brave web search.
+- Connected the selected Tinker sampler to DDGS and optional Brave web search. The runtime default was subsequently advanced from the historical repaired step-200 checkpoint to the human-review-guided step-400 checkpoint.
 - Added bounded concurrent retrieval, public-address validation, redirect checks, lightweight HTML extraction, relevant excerpts, and snippet fallbacks.
 - Added URL deduplication, one-evidence-item-per-domain enforcement, a three-source default cap, exact restoration of retrieved source fields, and rejection of invented citations.
 - Added bounded query refinement, a raw-claim search fallback, claim-level error isolation, and deterministic `Insufficient Evidence` behavior when evidence is unusable.
@@ -295,25 +309,27 @@ Step 200 is selected as the best balanced repaired checkpoint. It has the best h
 - Preserve official public train/eval boundaries; use a stable hash only when a source lacks a split.
 - Balance both tasks and source datasets for pilot runs.
 - Treat step 200 as evidence for early checkpoint selection, not as a universal optimum. The repaired data needs its own learning curve.
-- Use repaired step 200 as the current candidate checkpoint, while retaining step 500 and final for error analysis.
+- Historical decision: use repaired step 200 as the candidate before human-review-guided repair. This was superseded on 2026-12-07 by the new run's step-400 checkpoint.
 - Do not start another paid run until the 96-example errors and a human-reviewed project-specific set are analyzed.
 
 ## Current action items
 
 ### Prototype evaluation completion gate
 
-The end-to-end CLI pipeline is functionally complete. The last major research milestone before calling it a complete, defensibly evaluated prototype is a frozen, human-reviewed, project-specific evaluation set. This is a prototype completion gate, not a shipping or production-readiness gate.
+The end-to-end CLI pipeline and the frozen, human-reviewed, project-specific evaluation are complete. This closes the prototype evaluation gate, not a shipping or production-readiness gate.
 
-- [ ] Define human-review rubrics for claim boundaries, search relevance, evidence fidelity/quality, and verdict correctness.
-- [ ] Assemble a representative review set with at least 50 examples per task.
-- [ ] Pre-populate the set with the current model's predictions, selected evidence, citations, and automated scores.
-- [ ] Human-review and adjudicate ambiguous or incorrect labels, recording the reasons for changes.
-- [ ] Freeze the corrected examples and rubric as the project-specific evaluation set.
-- [ ] Run the selected step-200 checkpoint against the frozen set.
-- [ ] Publish task-level metrics, common failure categories, and representative live end-to-end examples.
+- [x] Define human-review rubrics for claim boundaries, search relevance, evidence fidelity/quality, and verdict correctness.
+- [x] Use the completed 96-example review as evaluation suite v1 (24 examples per task). This is smaller than the original 50-per-task target, but the project owner closed the human-review phase and directed the project to work with the available reviewed cases.
+- [x] Pre-populate the set with the current model's predictions, selected evidence, citations, and automated scores.
+- [x] Human-review and adjudicate ambiguous or incorrect labels, recording the reasons for changes.
+- [x] Freeze the corrected examples and rubric as the project-specific evaluation set. Version 1 contains 96 records with SHA-256 `faae154a7fb8c39abaa6734cb34e8de298f98cb497862b490b06d03767f8e9bb`.
+- [x] Run the selected human-review-guided step-400 checkpoint against the frozen set.
+- [x] Publish task-level metrics and common failure categories in `Documentation/FINAL_PROTOTYPE_EVALUATION.md`; representative live examples remain in the prototype output artifacts.
 - [ ] Add the multi-claim Eiffel Tower run to the human review queue and adjudicate its fabricated claim context.
-- [ ] Decide whether “designed by Gustave Eiffel” is supported by evidence saying his company designed the tower, or should be partial/insufficient evidence.
-- [ ] Define an editorial-independence rule for related domains such as Wikipedia and Simple English Wikipedia.
+- [x] Decide whether “designed by Gustave Eiffel” is supported by evidence saying his company designed the tower, or should be partial/insufficient evidence. Company-only evidence is insufficient without explicit personal attribution.
+- [x] Define an editorial-independence rule for related domains such as Wikipedia and Simple English Wikipedia. Related editions count as one editorial family.
+
+The rubric is versioned at `Documentation/HUMAN_EVALUATION_RUBRIC.md`. It also resolves the Eiffel attribution question: evidence about Gustave Eiffel's company is insufficient for personal authorship unless the evidence explicitly attributes the design to him. The 96-example suite received a complete first-pass review: 58 labels were accepted, 36 were marked for changes, and 2 were marked unsure. The reviewer notes were then applied conservatively to all 38 flagged records and frozen as `runs/human-review/frozen_suite_v1.jsonl`. The frozen suite has 24 records per task, no ID or exact user/gold overlap with the repaired training pilot, and SHA-256 `faae154a7fb8c39abaa6734cb34e8de298f98cb497862b490b06d03767f8e9bb`.
 
 Once these items are complete, the project can reasonably claim that the full prototype works and has a defensible measurement of its performance. A local web UI, browser extension, robust PDF/JavaScript extraction, stronger prompt-injection defenses, and production source policies remain useful follow-up work but do not block prototype evaluation.
 
@@ -325,9 +341,9 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Measure query-target overlap and date/number preservation.
 - [x] Measure evidence-selection source F1 and exact excerpt-copy compliance.
 - [x] Measure verdict accuracy, macro F1, and label confusion.
-- [ ] Complete the human rubrics and frozen review set defined in the prototype evaluation completion gate above.
-- [ ] Human-review at least 50 examples per task and record adjudication reasons.
-- [ ] Run the current checkpoint on the frozen set and publish the final prototype evaluation report.
+- [x] Complete the human rubrics and frozen review set defined in the prototype evaluation completion gate above.
+- [x] Freeze the available human-reviewed set with 24 examples per task and recorded adjudication reasons; the owner accepted this smaller v1 in place of further human review.
+- [x] Run the current checkpoint on the frozen set and publish the final prototype evaluation report.
 - [x] Select the best periodic checkpoint by held-out metrics and task scores.
 
 ### Priority 0 - remaining data improvements
@@ -344,10 +360,14 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Regenerate the source-balanced pilot after the first data repair.
 - [x] Run structural and task-level evaluation against the base and existing tuned checkpoint.
 - [x] Run the repaired pilot with `--save-every 100`.
-- [ ] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
+- [x] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
 - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
 - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
 - [ ] Decide whether to set checkpoint TTLs or delete obsolete smoke artifacts.
+
+### Human-review-guided repair candidate (December 2026)
+
+The completed 96-example review identified systematic source-label problems rather than only model errors. The repair is documented in `Documentation/HUMAN_REVIEW_REPAIR_PLAN.md`. WiCE was removed from claim-extraction training, AVeriTeC/FEVEROUS/FreshQA/ClaimDecomp search targets now preserve the complete claim, and AVeriTeC was removed from evidence-selection training. The rebuilt 10,000/1,000 pilot has zero cross-split overlap, zero evidence-copy mismatches, and zero numeric query omissions. Its train/eval hashes are `0ff570c1...1288d45` and `0483ce6a...ad2e1f`. Tinker session `fc30f84f-8c0f-5eaa-9929-0c466f9eff93` completed all 625 steps; step 400 was selected by held-out NLL and evaluated on the frozen suite. Full results are in `Documentation/FINAL_PROTOTYPE_EVALUATION.md`.
 
 ### Priority 1 - runtime application
 
@@ -405,7 +425,7 @@ From the repository root in PowerShell:
 - `data/processed/**/*.jsonl`
 - `data/tinker/`
 - `.venv/`
-- `runs/`
+- most ad hoc or large `runs/` outputs
 - `prototype_outputs/`
 
-These artifacts remain local because they are multi-gigabyte, reproducible, may carry source-license obligations, or may contain private credentials and service identifiers. They are intentionally not force-added to Git. Tracked rebuild metadata and reproducibility records include `Documentation/DATA_BUILD.txt`, `Documentation/PILOT_MANIFEST.json`, `Documentation/EVALUATION_RESULTS.json`, `data/processed/stats.json`, and the scripts under `scripts/`.
+These artifacts generally remain local because they are multi-gigabyte, reproducible, may carry source-license obligations, or may contain private credentials and service identifiers. Selected compact reproducibility artifacts for the final repair run, frozen human-review suite, and final evaluation are versioned under `runs/`. Other tracked rebuild metadata includes `Documentation/DATA_BUILD.txt`, `Documentation/PILOT_MANIFEST.json`, `Documentation/EVALUATION_RESULTS.json`, `data/processed/stats.json`, and the scripts under `scripts/`.

@@ -21,8 +21,8 @@ from .schemas import (
 
 
 DEFAULT_CHECKPOINT = (
-    "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/"
-    "sampler_weights/000200"
+    "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/"
+    "sampler_weights/000400"
 )
 
 SYSTEM_PROMPTS = {

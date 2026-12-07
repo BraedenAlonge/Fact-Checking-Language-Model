@@ -1,13 +1,13 @@
 {
   "counts": {
     "eval/claim_evaluation": 200994,
-    "eval/claim_extraction": 7966,
-    "eval/evidence_selection": 200994,
-    "eval/search_planning": 3104,
+    "eval/claim_extraction": 7259,
+    "eval/evidence_selection": 200494,
+    "eval/search_planning": 8990,
     "train/claim_evaluation": 810221,
-    "train/claim_extraction": 22983,
-    "train/evidence_selection": 810221,
-    "train/search_planning": 18907
+    "train/claim_extraction": 21723,
+    "train/evidence_selection": 807154,
+    "train/search_planning": 74458
   },
   "verdicts": {
     "eval/averitec/Contradicted": 305,
@@ -50,7 +50,9 @@
     "LLM-AggreFact was not downloaded because the Hugging Face dataset is gated.",
     "ClaimBuster was loaded from the Nithiwat/claimbuster Hugging Face Parquet mirror because Zenodo's file host was inaccessible from this machine. hash_eval/check_worthy_factual=590; hash_eval/non_factual=1572; hash_eval/unimportant_factual=263; hash_train/check_worthy_factual=5061; hash_train/non_factual=13844; hash_train/unimportant_factual=2203.",
     "AVeriTeC's test file has 2215 claims and no verdicts or evidence, so those claims were not converted. Train and dev were converted.",
-    "FEVEROUS search targets were filtered to at least four word tokens and, when the claim contains numbers, to queries retaining every number: kept=11961; dropped_short=73862; dropped_numbers=18434.",
+    "AVeriTeC annotated questions were replaced with one complete, claim-preserving search query per example after all eight reviewed query targets lost material entities or scope. AVeriTeC evidence-selection examples were excluded because their answer snippets were uniformly marked as context even when they supported or contradicted the claim; claim-evaluation examples were retained.",
+    "WiCE was excluded from claim extraction because its subclaims annotate the target claim rather than exhaustively labeling every checkable assertion in the supplied passage. WiCE verification examples were retained.",
+    "FEVEROUS annotator-operation queries were replaced with one complete, claim-preserving query per example after human review found frequent entity and scope loss: kept=79181.",
     "ClaimDecomp's public spreadsheet exposed 100 claims. The authors ask to be emailed for the rest, so the remaining annotated claims were not included.",
     "FEVER evidence sentences missing from the Wikipedia dump: 2258. Those sentences were left out."
   ]

@@ -1,6 +1,6 @@
 # End-to-End Prototype Runtime
 
-Last updated: 2026-11-09
+Last updated: 2026-12-07
 
 The repository now contains a working command-line prototype of the complete Background Checkers pipeline:
 
@@ -19,7 +19,7 @@ input text
 The four model stages use the selected repaired checkpoint:
 
 ```text
-tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000200
+tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400
 ```
 
 This is a controlled research prototype, not a production fact-checking service. Its output is a preliminary evidence-consistency check and always needs source inspection for consequential use.
@@ -122,6 +122,6 @@ The first live end-to-end smoke test processed “The Eiffel Tower was completed
 - Domain uniqueness is only a practical approximation of editorial independence; syndicated or commonly owned sources can still appear independent.
 - DDGS is an unofficial convenience provider. Brave requires a separate account, key, and its own usage/cost review.
 - The interface is a guarded CLI and JSON report, not yet a local web UI or browser extension.
-- Model performance still needs a frozen, human-reviewed project evaluation set. Runtime infrastructure does not remove the need to review claim boundaries, query relevance, evidence fidelity, and verdicts.
+- The selected checkpoint has now been measured once on a frozen, human-reviewed 96-example suite. Search planning and evidence fidelity are strong on that suite, but claim boundaries remain weak and all six verdict errors involved `Insufficient Evidence`; consequential outputs still require source inspection. See `FINAL_PROTOTYPE_EVALUATION.md`.
 
 The next application layer can wrap `PrototypePipeline` in a small local API/UI without changing the task schemas or report format.

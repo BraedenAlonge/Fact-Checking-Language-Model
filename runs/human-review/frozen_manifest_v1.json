@@ -1,0 +1,16 @@
+{
+  "accepted_without_change": 58,
+  "by_task": {
+    "claim_evaluation": 24,
+    "claim_extraction": 24,
+    "evidence_selection": 24,
+    "search_planning": 24
+  },
+  "corrected_from_review_notes": 38,
+  "records": 96,
+  "sha256": "faae154a7fb8c39abaa6734cb34e8de298f98cb497862b490b06d03767f8e9bb",
+  "source_review": "runs\\human-review\\review.md",
+  "source_suite": "runs\\human-review\\suite.jsonl",
+  "tinker_eval_sha256": "cedd846874bc6dc168316b97b5c586dd6f1ac8afb7f34cc8db357aa077aff389",
+  "version": 1
+}

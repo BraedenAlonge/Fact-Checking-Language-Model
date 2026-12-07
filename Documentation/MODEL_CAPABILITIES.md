@@ -1,16 +1,16 @@
 # Current Model Capabilities
 
-Last updated: 2026-11-09
+Last updated: 2026-12-07
 
 ## Selected prototype model
 
 The current candidate is a LoRA adaptation of `Qwen/Qwen3.5-4B`, trained with the non-thinking renderer for direct structured outputs.
 
 ```text
-tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000200
+tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400
 ```
 
-This step-200 checkpoint was selected because it has the best held-out NLL and the strongest repaired no-claim behavior while retaining good search-planning and evidence-selection performance.
+This step-400 checkpoint was selected from the human-review-guided repair run because it had the best held-out NLL (`0.06355`). Later checkpoints regressed to about `0.0737`. It was evaluated once on the frozen 96-example human-reviewed suite.
 
 ## Scope
 
@@ -48,14 +48,14 @@ For passages containing no independently checkable factual claim, the target out
 {"claims":[]}
 ```
 
-Measured on the fixed stratified suite:
+Measured on the frozen human-reviewed suite:
 
 - strict schema compliance: 95.8%;
-- normalized exact-text claim micro-F1: 0.416;
-- no-claim accuracy: 88.9%, or 8 of 9 cases; and
+- normalized exact-text claim micro-F1: 0.291;
+- no-claim accuracy: 100%, or 6 of 6 cases; and
 - explicit false-positive claim rate on those negative cases: 0%.
 
-The one remaining no-claim failure was an invalid output rather than an extracted false claim. Exact-text F1 is deliberately strict: semantically equivalent claims with different wording or boundaries count as mismatches. The model may still over-split, under-split, omit, or paraphrase claims.
+Exact-text F1 is deliberately strict: semantically equivalent claims with different wording or boundaries count as mismatches. The low score also reflects severe over-splitting on long passages, omissions, and one invalid output. Claim extraction remains the weakest task.
 
 ## Search planning
 
@@ -74,8 +74,9 @@ For one supplied claim, the model produces a structured search request:
 Measured performance:
 
 - strict schema compliance: 100%;
-- mean target-query token F1: 0.611; and
-- target-number preservation: 83.3%.
+- mean target-query token F1: 0.869;
+- target-number preservation: 100%; and
+- preservation of every number appearing in the claim: 100%.
 
 The output is a proposed query, not a search result. A real search provider must execute it, and some queries will need deterministic or model-guided refinement. Target overlap is not a substitute for human relevance scoring.
 
@@ -93,13 +94,13 @@ Given a claim and normalized search results, the model can:
 Measured performance:
 
 - strict schema compliance: 100%;
-- selected source-ID F1: 1.000;
+- selected source-ID F1: 0.966;
 - exact source-field copy rate: 100%;
-- stance accuracy: 83.3%;
-- quality accuracy: 83.3%; and
-- refinement accuracy: 79.2%.
+- stance accuracy: 64.3%;
+- quality accuracy: 92.9%; and
+- refinement accuracy: 66.7%.
 
-This is currently the strongest task. The evaluation evidence remains benchmark-heavy and cleaner than live web results. SEO spam, inaccessible pages, syndicated reporting, low-quality sources, and complicated multi-source conflicts are not adequately covered yet.
+Source selection and exact copying are strong, but stance and refinement decisions remain unreliable on partial evidence. The evaluation evidence remains benchmark-heavy and cleaner than live web results. SEO spam, inaccessible pages, syndicated reporting, low-quality sources, and complicated multi-source conflicts are not adequately covered yet.
 
 ## Claim evaluation
 
@@ -117,11 +118,11 @@ Given one claim and selected evidence, the model returns:
 Measured performance:
 
 - strict schema compliance: 100%;
-- verdict accuracy: 79.2%, or 19 of 24 cases;
-- verdict macro-F1: 0.793; and
+- verdict accuracy: 75.0%, or 18 of 24 cases;
+- verdict macro-F1: 0.749; and
 - cited source-ID F1: 1.000.
 
-Verdict classification is the main current regression. It performs below the first pilot checkpoint on the small fixed suite and needs targeted error review, particularly around `Contradicted` versus `Insufficient Evidence`.
+All six verdict errors were failures to choose `Insufficient Evidence`: three were predicted `Supported` and three `Contradicted`. The model is reliable on clear support and direct conflict in this suite but remains too decisive when evidence is partial or scope-mismatched.
 
 ## Intended prototype workflow
 
@@ -157,15 +158,14 @@ The model's internal parametric knowledge must not be treated as evidence. Searc
 
 ## Evaluation limitations
 
-The automated comparison suite contains 96 examples, 24 per task. One example therefore changes a task rate by 4.17 percentage points. It is useful for iteration but is not a production release gate.
+The frozen human-reviewed suite contains 96 examples, 24 per task. One example therefore changes a task rate by 4.17 percentage points. It is a defensible prototype evaluation, not a production release gate.
 
 Before treating the model as more than a prototype:
 
-1. Human-review at least 50 examples per task.
-2. Create a frozen project-specific evaluation set.
-3. Review claim-boundary mismatches semantically rather than only by exact text.
-4. Review every verdict confusion.
-5. Test with noisy live-web retrieval results.
-6. Evaluate source independence, duplicate reporting, and citation correctness.
+1. Expand beyond 24 examples per task when more review capacity is available.
+2. Review claim-boundary mismatches semantically rather than only by exact text.
+3. Add separate training examples for partial evidence and scope mismatch.
+4. Test with noisy live-web retrieval results.
+5. Evaluate source independence, duplicate reporting, and citation correctness.
 
 Complete experiment details and comparisons are recorded in `PROJECT_PROGRESS.md` and `EVALUATION_RESULTS.json`.
