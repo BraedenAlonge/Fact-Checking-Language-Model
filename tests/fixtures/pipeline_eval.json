@@ -1,0 +1,200 @@
+{
+  "documents": [
+    {
+      "title": "Alder Library opening notice",
+      "url": "https://benchmark.example/alder-opening",
+      "snippet": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats."
+    },
+    {
+      "title": "Alder Library visitor guide",
+      "url": "https://benchmark.example/alder-hours",
+      "snippet": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free."
+    },
+    {
+      "title": "Brindle tram annual report",
+      "url": "https://benchmark.example/brindle-tram",
+      "snippet": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022."
+    },
+    {
+      "title": "Brindle bus annual report",
+      "url": "https://benchmark.example/brindle-bus",
+      "snippet": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street."
+    },
+    {
+      "title": "Orchard Gallery exhibition archive",
+      "url": "https://benchmark.example/orchard-gallery",
+      "snippet": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works."
+    },
+    {
+      "title": "North Fen survey bulletin",
+      "url": "https://benchmark.example/north-fen",
+      "snippet": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area."
+    },
+    {
+      "title": "Morrow Museum announcement",
+      "url": "https://benchmark.example/morrow-museum",
+      "snippet": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status."
+    },
+    {
+      "title": "Vale Theater seating chart",
+      "url": "https://benchmark.example/vale-theater",
+      "snippet": "Vale Theater has 310 seats. Its balcony has 54 seats."
+    }
+  ],
+  "cases": [
+    {
+      "id": "library",
+      "text": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats.",
+      "claims": [
+        {
+          "text": "Alder Library opened on May 6, 2014.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/alder-opening"
+          ]
+        },
+        {
+          "text": "Its main reading room has 42 seats.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/alder-opening"
+          ],
+          "aliases": [
+            "Alder Library's main reading room has 42 seats.",
+            "The main reading room at Alder Library has 42 seats."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "text": "The Brindle tram carried 1,200,000 riders in 2023. The Brindle tram's eastern extension opened in October 2022. Double-check the totals before you publish.",
+      "claims": [
+        {
+          "text": "The Brindle tram carried 1,200,000 riders in 2023.",
+          "label": "Contradicted",
+          "source_urls": [
+            "https://benchmark.example/brindle-tram"
+          ]
+        },
+        {
+          "text": "The Brindle tram's eastern extension opened in October 2022.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/brindle-tram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "text": "1. Please look up the Orchard Gallery exhibition. 2. Mira Vale curated the Orchard Gallery's 2019 exhibition. The Orchard Gallery's 2019 exhibition featured 28 works. I think the display looked wonderful.",
+      "claims": [
+        {
+          "text": "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/orchard-gallery"
+          ]
+        },
+        {
+          "text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+          "label": "Contradicted",
+          "source_urls": [
+            "https://benchmark.example/orchard-gallery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "text": "Researchers surveyed the eastern half of North Fen in April 2021. The western half of North Fen had 76 nesting pairs in April 2021. Please send me the report.",
+      "claims": [
+        {
+          "text": "Researchers surveyed the eastern half of North Fen in April 2021.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/north-fen"
+          ]
+        },
+        {
+          "text": "The western half of North Fen had 76 nesting pairs in April 2021.",
+          "label": "Insufficient Evidence",
+          "source_urls": [
+            "https://benchmark.example/north-fen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renovation",
+      "text": "The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.",
+      "claims": [
+        {
+          "text": "The Morrow Museum announced a planned roof renovation in 2020.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/morrow-museum"
+          ]
+        },
+        {
+          "text": "The Morrow Museum completed its roof renovation in 2020.",
+          "label": "Insufficient Evidence",
+          "source_urls": [
+            "https://benchmark.example/morrow-museum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "text": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays.",
+      "claims": [
+        {
+          "text": "Alder Library's north entrance is step-free.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/alder-hours"
+          ]
+        },
+        {
+          "text": "Alder Library closes at 8 p.m. on Saturdays.",
+          "label": "Contradicted",
+          "source_urls": [
+            "https://benchmark.example/alder-hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seat-count",
+      "text": "Vale Theater has 310 seats. I hope the play will be good. Vale Theater's balcony has 54 seats.",
+      "claims": [
+        {
+          "text": "Vale Theater has 310 seats.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/vale-theater"
+          ]
+        },
+        {
+          "text": "Vale Theater's balcony has 54 seats.",
+          "label": "Supported",
+          "source_urls": [
+            "https://benchmark.example/vale-theater"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+      "claims": []
+    },
+    {
+      "id": "list",
+      "text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+      "claims": []
+    }
+  ]
+}

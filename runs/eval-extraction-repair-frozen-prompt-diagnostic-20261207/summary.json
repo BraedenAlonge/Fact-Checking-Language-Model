@@ -1,0 +1,26 @@
+{
+  "records": 24,
+  "suite_by_task": {
+    "claim_extraction": 24
+  },
+  "suite_by_stratum": {
+    "claim_extraction:factcheck_bench|claims": 6,
+    "claim_extraction:factcheck_bench|empty": 6,
+    "claim_extraction:ragtruth|claims": 6,
+    "claim_extraction:wice|claims": 6
+  },
+  "models": {
+    "extraction_step200": {
+      "claim_extraction": {
+        "records": 24,
+        "valid_json_rate": 1,
+        "strict_schema_rate": 0.9583,
+        "exact_json_rate": 0.25,
+        "claim_micro_f1": 0.2614,
+        "no_claim_examples": 6,
+        "no_claim_false_positive_rate": 0,
+        "no_claim_accuracy": 1
+      }
+    }
+  }
+}

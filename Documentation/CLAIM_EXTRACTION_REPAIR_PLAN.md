@@ -60,3 +60,25 @@ The training pilot contains 4,304,110 tokens with no 8,192-token overflow. At th
 4. Lock one checkpoint and prompt before evaluating the frozen human-reviewed suite again. Record that as a new model evaluation, without changing or training on the frozen gold cases.
 
 Success means a material extraction improvement on the non-frozen development data, preserved no-claim behavior, and no material regression in search planning, evidence fidelity, or verdict accuracy. The exact frozen-suite score may remain capped by inconsistent accepted gold boundaries, so qualitative error review remains necessary.
+
+## Run results
+
+Tinker session `38046c2f-c6c1-53f9-88b9-b0d3692c46ae` completed 625 steps and processed 4,304,110 training tokens. Step 200 had the lowest periodic development NLL at 0.06554. Step 500 was close at 0.06610. The step-200 sampler is `tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000200`.
+
+| Evaluation | Previous step 400 | Candidate step 200 |
+| --- | ---: | ---: |
+| Development extraction F1, revised prompt | 0.5806 | 0.7941 |
+| Development evidence source-ID F1 | 0.9630 | 0.8571 |
+| Development verdict accuracy | 75.0% | 75.0% |
+| Frozen extraction F1, original prompt | 0.2911 | 0.0000 |
+| Frozen extraction schema validity, original prompt | 23/24 | 6/24 |
+| Frozen extraction F1, revised-prompt diagnostic | — | 0.2614 |
+| Frozen extraction schema validity, revised-prompt diagnostic | — | 23/24 |
+
+The matched development comparison used 24 cases per task and excluded frozen IDs. Both checkpoints received the revised extraction prompt there. The biggest extraction gain came from the five FActScore biographies, where F1 increased from 0.4691 to 0.9067. Those development labels use the same sentence-splitting rule as the training labels. On the frozen suite, the original prompt elicited alternate field names for all 18 claim-bearing inputs. The revised prompt largely recovered schema validity, and all six no-claim inputs were handled correctly. Exact-text F1 still fell short of the previous checkpoint.
+
+An overlap audit found zero exact task-and-input matches between the training pilot and frozen suite. The periodic 256-row development check used to select the candidate included 18 frozen IDs, two of them extraction cases, so the full frozen comparison is partly exposed to model selection. On the 22 extraction cases absent from those periodic checks, the previous checkpoint scored 0.2844 and the candidate with its revised prompt scored 0.2529. Future checkpoint selection should filter frozen IDs before taking the development sample.
+
+The previously deployed checkpoint remains the runtime default. This repair improved extraction on the development sample, but failed to improve frozen extraction F1 and reduced evidence fidelity on development. The next data refinement should distinguish checkable assertions from opinions and instructions within long passages and annotate claim boundaries directly.
+
+Run metrics and checkpoints are in `runs/qwen35-4b-extraction-repair-20261207/`. Predictions and summaries are in `runs/eval-extraction-repair-development-20261207/`, `runs/eval-extraction-repair-frozen-20261207/`, and `runs/eval-extraction-repair-frozen-prompt-diagnostic-20261207/`.

@@ -61,9 +61,9 @@ def stratum(row: dict) -> str:
     return f"{source}|{behavior}"
 
 
-def build_suite(rows: list[dict], per_task: int, seed: int) -> list[dict]:
+def build_suite(rows: list[dict], per_task: int, seed: int, tasks=TASKS) -> list[dict]:
     selected: list[dict] = []
-    for task in TASKS:
+    for task in tasks:
         groups: dict[str, list[dict]] = defaultdict(list)
         for row in rows:
             if row["task"] == task:
@@ -319,6 +319,8 @@ def summarize(predictions: list[dict], suite: list[dict]) -> dict:
         task_summary = {}
         for task in TASKS:
             rows = [item for item in model_rows if item["task"] == task]
+            if not rows:
+                continue
             scores = [item["scores"] for item in rows]
             base = {
                 "records": len(rows),
@@ -501,7 +503,10 @@ def main() -> None:
     parser.add_argument("--model", default="Qwen/Qwen3.5-4B")
     parser.add_argument("--renderer", default="qwen3_5_disable_thinking")
     parser.add_argument("--eval-file", type=Path, default=ROOT / "data/tinker/pilot_eval.jsonl")
+    parser.add_argument("--exclude-eval-file", type=Path, help="Exclude example IDs in this JSONL before sampling the suite.")
     parser.add_argument("--per-task", type=int, default=24)
+    parser.add_argument("--task", choices=TASKS, action="append", help="Evaluate only the selected tasks.")
+    parser.add_argument("--use-repaired-extraction-prompt", action="store_true")
     parser.add_argument("--seed", type=int, default=5870)
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--concurrency", type=int, default=4)
@@ -510,11 +515,23 @@ def main() -> None:
     args = parser.parse_args()
     if min(args.per_task, args.max_tokens, args.concurrency) < 1:
         parser.error("per-task, max-tokens, and concurrency must be positive")
-    suite = build_suite(load_rows(args.eval_file), args.per_task, args.seed)
+    rows = load_rows(args.eval_file)
+    if args.exclude_eval_file:
+        excluded = {row["example_id"] for row in load_rows(args.exclude_eval_file)}
+        rows = [row for row in rows if row["example_id"] not in excluded]
+    suite = build_suite(rows, args.per_task, args.seed, tasks=args.task or TASKS)
+    if args.use_repaired_extraction_prompt:
+        from build_factcheck_data import PROMPTS
+
+        for row in suite:
+            if row["task"] == "claim_extraction":
+                row["messages"][0]["content"] = PROMPTS["claim_extraction"]
     plan = {
         "execute": args.execute,
         "examples": len(suite),
         "per_task": args.per_task,
+        "tasks": args.task or TASKS,
+        "use_repaired_extraction_prompt": args.use_repaired_extraction_prompt,
         "include_base": args.include_base,
         "checkpoints": args.checkpoint,
         "output_dir": str(args.output_dir),

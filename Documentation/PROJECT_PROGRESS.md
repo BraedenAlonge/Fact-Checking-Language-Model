@@ -17,7 +17,7 @@ The intended product is a preliminary consistency check with inspectable sources
 
 ## Executive assessment
 
-The project is now a complete, measured research prototype. The local data pipeline is reproducible, three full pilot adaptations have run, and the human-review-guided step-400 checkpoint has been evaluated once on a frozen 96-example human-reviewed suite.
+The project is a measured research prototype. The local data pipeline is reproducible, four full pilot adaptations have run, and the human-review-guided step-400 checkpoint has been evaluated on the frozen 96-example human-reviewed suite and the synthetic end-to-end benchmark.
 
 What is working:
 
@@ -51,7 +51,9 @@ Measured on the 96-example frozen suite:
 - evidence source-ID F1: `0.9655`, with `100%` exact source copying; and
 - verdict accuracy: `75.0%` with macro-F1 `0.7488`.
 
-The next model iteration must not reuse the frozen evaluation cases for training or checkpoint selection. A claim-extraction repair candidate is now prepared from new, non-frozen targets and documented in `Documentation/CLAIM_EXTRACTION_REPAIR_PLAN.md`. It replaces paraphrased FActScore atoms with source-preserving sentence claims, adds long-form RAGTruth summary examples, and introduces stable long-form development holdouts. A paid rerun has not yet been launched. Product work can proceed independently by adding a local API/UI and stronger retrieval safety around the existing CLI pipeline.
+The source-preserving claim-extraction repair run is complete. Step 200 improved matched development extraction F1 from 0.5806 to 0.7941, but the revised-prompt diagnostic scored 0.2614 on the frozen suite, below the current checkpoint's 0.2911. Evidence selection also regressed on development, so step 400 remains the runtime default. The results, prompt compatibility issue, and periodic development overlap are recorded in `Documentation/CLAIM_EXTRACTION_REPAIR_PLAN.md`. Future runs should exclude frozen IDs before checkpoint-selection sampling.
+
+The end-to-end benchmark is implemented and tested. On nine synthetic passages and a fixed evidence corpus, the baseline and extraction-only adapter both scored 12/14 correct cited verdicts. The stricter prompt alone scored 10/14. The shared errors were a citation about the wrong entity and a contradiction inferred from evidence outside the claim's scope. The next evaluation milestone is a set of longer, independently labeled passages with expected verdicts and citations. See [the runtime benchmark](PROTOTYPE_RUNTIME.md#end-to-end-evaluation).
 
 ## Current status
 
@@ -62,9 +64,9 @@ The next model iteration must not reuse the frozen evaluation cases for training
 | Dataset conversion | Complete, first repair pass | 2,075,390 records regenerated after removing weak targets and adding ClaimBuster. |
 | Tinker environment | Complete | Project-local Python 3.11 environment; authentication and credits work. |
 | Tinker smoke test | Complete | Five LoRA optimizer steps validated the complete workflow. |
-| Preliminary training | Complete | Three 625-step pilots completed; the newest human-review-guided run selected step 400. |
+| Pilot training | Complete | Four 625-step pilots completed. The human-review-guided step-400 checkpoint remains the default after comparing it with the extraction repair. |
 | Post-run data repair | Complete, second pass | Human review drove source removal and claim-preserving query targets. |
-| Evaluation harness | Frozen prototype evaluation complete | The selected checkpoint was evaluated on 96 corrected human-reviewed examples. |
+| Evaluation harness | Task and end-to-end benchmarks available | The frozen suite has 96 human-reviewed task examples. The end-to-end benchmark covers nine synthetic passages and 14 gold claims. |
 | End-to-end runtime | Working CLI prototype | Live search, bounded retrieval, evidence validation, verdicts, citations, and JSON audit reports are connected. |
 
 ## Work completed
@@ -362,7 +364,7 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Run the repaired pilot with `--save-every 100`.
 - [x] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
 - [x] Prepare a non-frozen claim-extraction repair candidate with source-preserving long-form targets and dedicated development holdouts.
-- [ ] Train and select a claim-extraction-repair checkpoint after explicit paid-run approval.
+- [x] Train and evaluate a claim-extraction-repair candidate. Retain the existing runtime default after reviewing the results.
 - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
 - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
 - [ ] Decide whether to set checkpoint TTLs or delete obsolete smoke artifacts.
@@ -428,6 +430,6 @@ From the repository root in PowerShell:
 - `data/tinker/`
 - `.venv/`
 - most ad hoc or large `runs/` outputs
-- `prototype_outputs/`
+- ad hoc reports in `prototype_outputs/`
 
 These artifacts generally remain local because they are multi-gigabyte, reproducible, may carry source-license obligations, or may contain private credentials and service identifiers. Selected compact reproducibility artifacts for the final repair run, frozen human-review suite, and final evaluation are versioned under `runs/`. Other tracked rebuild metadata includes `Documentation/DATA_BUILD.txt`, `Documentation/PILOT_MANIFEST.json`, `Documentation/EVALUATION_RESULTS.json`, `data/processed/stats.json`, and the scripts under `scripts/`.

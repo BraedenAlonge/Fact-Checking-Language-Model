@@ -1,0 +1,68 @@
+{
+  "baseline": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 18,
+      "unmatched_output": 4,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.7777777777777778,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 1.0
+  },
+  "span_prompt": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 15,
+      "correct_cited": 10,
+      "matched_claims": 12,
+      "missed_claims": 2,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "unmatched_output": 3,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 0.8571428571428571,
+    "claim_precision": 0.8,
+    "correct_cited_verdict_rate": 0.7142857142857143,
+    "correct_resolution_rate": 0.7142857142857143,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_adapter": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 17,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "unmatched_output": 3,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.8235294117647058,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 1.0
+  }
+}

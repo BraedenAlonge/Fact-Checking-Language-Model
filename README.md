@@ -64,10 +64,12 @@ Public datasets have been converted into the four tasks. Training and evaluation
 
 The research prototype is now complete through human-reviewed evaluation. The selected `Qwen/Qwen3.5-4B` LoRA checkpoint is step 400 of the human-review-guided repair run. It has been evaluated once on a frozen 96-example suite (24 examples per task), with no training overlap. The strongest measured behaviors are search planning and evidence fidelity; the main remaining model weaknesses are exact claim boundaries and overconfident verdicts when the correct label is `Insufficient Evidence`. See `Documentation/FINAL_PROTOTYPE_EVALUATION.md` for the results and `Documentation/PROJECT_PROGRESS.md` for the current handoff and next work.
 
+The end-to-end benchmark starts from raw passages and measures how many gold claims receive a correct verdict with an accepted citation. Step 400 and a step-200 extraction-only swap both scored 12/14 on nine synthetic passages with a fixed evidence corpus. Step 400 remains the runtime default. The next evaluation milestone is an independently labeled set of longer, realistic passages. See [the benchmark configuration and results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation).
+
 | Split | Claim extraction | Search planning | Evidence selection | Claim evaluation |
 | --- | ---: | ---: | ---: | ---: |
-| Train | 22,983 | 18,907 | 810,221 | 810,221 |
-| Eval | 7,966 | 3,104 | 200,994 | 200,994 |
+| Train | 25,979 | 74,458 | 807,154 | 810,221 |
+| Eval | 7,816 | 8,990 | 200,494 | 200,994 |
 
 The 25-example gold set remains a schema and behavior review file. Its evidence is synthetic and its URLs use the reserved `.example` domain. It is not part of the training files.
 
@@ -78,6 +80,7 @@ Use this table as the starting point:
 | If you want to... | Start here |
 | --- | --- |
 | Run the complete fact-checking demo | `scripts/run_prototype.py` and `Documentation/PROTOTYPE_RUNTIME.md` |
+| Compare full-pipeline performance | `scripts/evaluate_pipeline.py` and [end-to-end results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation) |
 | Understand what the selected checkpoint can do | `Documentation/MODEL_CAPABILITIES.md` |
 | See completed work and the current TODO list | `Documentation/PROJECT_PROGRESS.md` |
 | Inspect the runtime implementation | `background_checkers/pipeline.py`, then `model.py`, `search.py`, and `retrieval.py` |

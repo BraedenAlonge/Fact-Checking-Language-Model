@@ -125,3 +125,21 @@ The first live end-to-end smoke test processed “The Eiffel Tower was completed
 - The selected checkpoint has now been measured once on a frozen, human-reviewed 96-example suite. Search planning and evidence fidelity are strong on that suite, but claim boundaries remain weak and all six verdict errors involved `Insufficient Evidence`; consequential outputs still require source inspection. See `FINAL_PROTOTYPE_EVALUATION.md`.
 
 The next application layer can wrap `PrototypePipeline` in a small local API/UI without changing the task schemas or report format.
+
+## End-to-end evaluation
+
+`scripts/evaluate_pipeline.py` sends nine synthetic passages through the runtime using a shared searchable corpus. It compares the current pipeline, a stricter extraction prompt with the same checkpoint, and an extraction-only adapter paired with the current downstream checkpoint. The same corpus and retrieval limits apply to all variants. Run the command below in plan mode first. Add `--execute` to allow paid Tinker inference. Use a new output directory for each run.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_pipeline.py --output prototype_outputs\pipeline-eval-v1
+```
+
+The primary score divides claims with the expected verdict and at least one preapproved citation URL by all gold claims, including those the extractor missed. Per-case reports include missed claims, unmatched and duplicate outputs, wrong labels, missing citations, and processing errors. Matching uses normalized text and prespecified aliases. An unmatched output may be a valid paraphrase that needs manual review. The benchmark tests the full model pipeline against controlled evidence. Its synthetic corpus and small sample limit what it can establish about live web retrieval or real passages.
+
+| Configuration | Gold claims matched | Unmatched outputs | Correct cited verdicts |
+| --- | ---: | ---: | ---: |
+| Current step 400 throughout | 14/14 | 4 | 12/14 |
+| Step 400 with stricter extraction prompt | 12/14 | 3 | 10/14 |
+| Step 200 for extraction, step 400 downstream | 14/14 | 3 | 12/14 |
+
+All configurations passed both no-claim cases. The stricter prompt omitted a pronoun-linked claim and attached a list marker to another claim, causing an exact-match miss despite the correct verdict and citation. Every configuration cited a bus report for a tram-ridership verdict and treated evidence from the wrong half of a survey area as a contradiction. The extraction-only adapter reduced unmatched outputs by one overall and tied the baseline for correct cited verdicts. The runtime default remains step 400. The [fixture](../tests/fixtures/pipeline_eval.json), [machine-readable summary](../prototype_outputs/pipeline-eval-v1/summary.json), and three per-passage reports under `prototype_outputs/pipeline-eval-v1/` are versioned because this run uses only synthetic inputs and sources.

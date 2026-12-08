@@ -84,14 +84,19 @@ class TinkerTaskModel:
         renderer_name: str = "qwen3_5_disable_thinking",
         max_tokens: int = 1024,
         correction_attempts: int = 1,
+        extraction_checkpoint: str | None = None,
+        extraction_prompt: str | None = None,
     ) -> None:
         self.checkpoint = checkpoint
         self.base_model = base_model
         self.renderer_name = renderer_name
         self.max_tokens = max_tokens
         self.correction_attempts = correction_attempts
+        self.extraction_checkpoint = extraction_checkpoint
+        self.extraction_prompt = extraction_prompt
         self._service = None
         self._client = None
+        self._extraction_client = None
         self._renderer = None
 
     async def __aenter__(self) -> "TinkerTaskModel":
@@ -107,6 +112,10 @@ class TinkerTaskModel:
             self._client = await self._service.create_sampling_client(
                 model_path=self.checkpoint
             )
+            if self.extraction_checkpoint and self.extraction_checkpoint != self.checkpoint:
+                self._extraction_client = await self._service.create_sampling_client(
+                    model_path=self.extraction_checkpoint
+                )
         except Exception:
             self._service.__exit__(None, None, None)
             self._service = None
@@ -118,6 +127,7 @@ class TinkerTaskModel:
             self._service.__exit__(exc_type, exc, traceback)
         self._service = None
         self._client = None
+        self._extraction_client = None
         self._renderer = None
 
     async def _generate(
@@ -132,6 +142,10 @@ class TinkerTaskModel:
         raw_responses: list[str] = []
         for attempt in range(self.correction_attempts + 1):
             system = SYSTEM_PROMPTS[task]
+            client = self._client
+            if task == "claim_extraction":
+                system = self.extraction_prompt or system
+                client = self._extraction_client or client
             if attempt:
                 system += (
                     " Your previous response failed runtime validation: "
@@ -144,7 +158,7 @@ class TinkerTaskModel:
                     {"role": "user", "content": user_content},
                 ]
             )
-            result = await self._client.sample(
+            result = await client.sample(
                 prompt=prompt,
                 num_samples=1,
                 sampling_params=tinker.SamplingParams(
