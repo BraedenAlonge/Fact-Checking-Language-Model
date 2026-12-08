@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "passages": 9,
+    "extraction_errors": 7,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 0,
+      "matched_claims": 0,
+      "missed_claims": 14,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.0,
+    "claim_precision": null,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "no_claim_accuracy": 1.0
+  },
+  "records": [
+    {
+      "id": "library",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The user expresses a positive opinion about the place.\",\\n    \"Alder Library opened on May 6, 2014.\",\\n    \"The south door is the recommended entrance to Alder Library.\",\\n    \"The main reading room of Alder Library has 42 seats.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library opened on May 6, 2014.",
+          "Its main reading room has 42 seats."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "transit",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The Brindle tram carried 1,200,000 riders in 2023.\",\\n    \"The Brindle tram\\'s eastern extension opened in October 2022.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Brindle tram carried 1,200,000 riders in 2023.",
+          "The Brindle tram's eastern extension opened in October 2022."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "gallery",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"Mira Vale curated the Orchard Gallery\\'s 2019 exhibition.\",\\n  \"claim\": \"The Orchard Gallery\\'s 2019 exhibition featured 28 works.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+          "The Orchard Gallery's 2019 exhibition featured 28 works."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "survey",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Researchers surveyed the eastern half of North Fen in April 2021.\",\\n    \"The western half of North Fen had 76 nesting pairs in April 2021.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Researchers surveyed the eastern half of North Fen in April 2021.",
+          "The western half of North Fen had 76 nesting pairs in April 2021."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "renovation",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The Morrow Museum announced a planned roof renovation in 2020.\",\\n    \"The Morrow Museum completed its roof renovation in 2020.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Morrow Museum announced a planned roof renovation in 2020.",
+          "The Morrow Museum completed its roof renovation in 2020."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "hours",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Alder Library\\'s north entrance is step-free.\",\\n    \"Alder Library closes at 8 p.m. on Saturdays.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library's north entrance is step-free.",
+          "Alder Library closes at 8 p.m. on Saturdays."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "seat-count",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Vale Theater has 310 seats.\",\\n    \"Vale Theater\\'s balcony has 54 seats.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Vale Theater has 310 seats.",
+          "Vale Theater's balcony has 54 seats."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T03:56:58.380669+00:00",
+        "model_checkpoint": "Qwen/Qwen3.5-4B",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "Qwen/Qwen3.5-4B",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    },
+    {
+      "id": "list",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T03:56:58.376796+00:00",
+        "model_checkpoint": "Qwen/Qwen3.5-4B",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "Qwen/Qwen3.5-4B",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    }
+  ]
+}

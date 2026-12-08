@@ -139,6 +139,7 @@ def strict_schema(task: str, value) -> bool:
     return (
         set(value) == required
         and is_string(value["claim_id"])
+        and is_string(value["label"])
         and value["label"] in {"Supported", "Contradicted", "Insufficient Evidence"}
         and is_string(value["explanation"])
         and isinstance(value["source_ids"], list)
@@ -227,10 +228,13 @@ def score_row(row: dict, prediction: str) -> dict:
         return result
 
     if task == "claim_extraction":
+        items = actual.get("claims")
+        if not isinstance(items, list):
+            return result
         actual_claims = {
             normalized_text(item.get("claim_text", ""))
-            for item in actual.get("claims", [])
-            if isinstance(item, dict) and item.get("claim_text")
+            for item in items
+            if isinstance(item, dict) and is_string(item.get("claim_text")) and item["claim_text"]
         }
         tp, fp, fn, f1 = prf(expected_claims, actual_claims)
         result.update(
@@ -240,11 +244,12 @@ def score_row(row: dict, prediction: str) -> dict:
             claim_f1=f1,
             no_claim_expected=not expected_claims,
             no_claim_false_positive=not expected_claims and bool(actual_claims),
-            no_claim_correct=not expected_claims and not actual_claims,
+            no_claim_correct=not expected_claims and result["strict_schema"] and not items,
         )
     elif task == "search_planning":
         expected_query = expected.get("arguments", {}).get("query", "")
-        actual_query = actual.get("arguments", {}).get("query", "")
+        arguments = actual.get("arguments")
+        actual_query = arguments.get("query", "") if isinstance(arguments, dict) else ""
         if not is_string(actual_query):
             actual_query = ""
         _, _, _, query_f1 = prf(token_set(expected_query), token_set(actual_query))
@@ -261,7 +266,13 @@ def score_row(row: dict, prediction: str) -> dict:
         expected_ids = {
             item.get("source_id") for item in expected.get("evidence", []) if item.get("source_id")
         }
-        actual_items = [item for item in actual.get("evidence", []) if isinstance(item, dict)]
+        evidence = actual.get("evidence")
+        if not isinstance(evidence, list):
+            return result
+        actual_items = [
+            item for item in evidence
+            if isinstance(item, dict) and is_string(item.get("source_id"))
+        ]
         actual_ids = {item.get("source_id") for item in actual_items if item.get("source_id")}
         tp, fp, fn, evidence_f1 = prf(expected_ids, actual_ids)
         inputs = {item.get("source_id"): item for item in user.get("search_results", [])}
@@ -295,12 +306,13 @@ def score_row(row: dict, prediction: str) -> dict:
         )
     else:
         expected_ids = set(expected.get("source_ids", []))
-        actual_ids = set(actual.get("source_ids", [])) if isinstance(actual.get("source_ids"), list) else set()
+        source_ids = actual.get("source_ids")
+        actual_ids = {value for value in source_ids if is_string(value)} if isinstance(source_ids, list) else set()
         _, _, _, source_f1 = prf(expected_ids, actual_ids)
         result.update(
             label_correct=actual.get("label") == expected.get("label"),
             expected_label=expected.get("label"),
-            predicted_label=actual.get("label"),
+            predicted_label=actual.get("label") if is_string(actual.get("label")) else None,
             source_id_f1=source_f1,
         )
     return result

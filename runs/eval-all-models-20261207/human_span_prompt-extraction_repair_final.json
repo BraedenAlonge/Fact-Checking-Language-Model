@@ -1,0 +1,473 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 1,
+      "exact_json_rate": 0.25,
+      "claim_micro_f1": 0.3092,
+      "no_claim_examples": 6,
+      "no_claim_false_positive_rate": 0.3333,
+      "no_claim_accuracy": 0.6667
+    }
+  },
+  "predictions": [
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5082-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"A weak Coronal Mass Ejection (CME) hit Earth on October 20-21, 2023, resulting in an unexpected Northern Lights display across several states in the Midwest and Northern Plains.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"This CME had slower solar wind speeds and was weaker in nature, causing many Aurora hunters to miss it due to the lack of the usual spike signal.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"The Northern Lights became visible due to an alignment of solar energy with Earth's magnetic field, and a gap in satellite data.\", \"context\": \"Model-generated news summary.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-152-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"If you have a nosebleed, you should follow these steps: 1. Stay calm and sit down with your head tilted forward.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"3. Breathe through your mouth during this time.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"5. If the bleeding continues, repeat the process for another 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"6. Avoid blowing your nose or picking at any clots that may have formed.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c7\", \"claim_text\": \"7. Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c8\", \"claim_text\": \"8. If the bleeding persists for more than 20-30 minutes, seek medical attention.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c9\", \"claim_text\": \"Remember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\", \"context\": \"What should you do if you have a nosebleed?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 8,
+        "claim_fn": 16,
+        "claim_f1": 0.07692307692307693,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03508-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Bush was married to Sharon Bush (born May 19, 1952) for 23 years.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989).\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"The couple divorced in April 2003.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Sharon gained custody of their minor child Ashley, who for a while was estranged from her father.\", \"context\": \"Model-generated news summary.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 5,
+        "claim_fn": 11,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-352-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Shift cipher with left rotation by 3: J -> G o -> l h -> e n -> k (space) -> (space) N -> K a -> X m -> j e -> b (space) -> (space) i -> f s -> p (space) -> (space) J -> G o -> l h -> e n -> k\", \"context\": \"What is the encrypted message?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Encrypted message: Geke Kjbfpl Geke\", \"context\": \"What is the encrypted message?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-27-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"FBI charges Philadelphia woman with attempting to join ISIS after purchasing electronic visa for Turkey.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Keonna Thomas, 30, also known as \\\"Young Lioness\\\" and \\\"Fatayat Al Khilafah,\\\" made numerous social media posts expressing desire to fight for ISIS.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"She could face 15 years in prison.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Three women have been arrested this week on terror charges, including two in New York who were accused of planning to build an explosive device for attacks in the US.\", \"context\": \"Model-generated news summary.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-110-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The most valuable NFT ever sold is a digital artwork called \\\"Everydays: The First 5000 Days\\\" by the artist Beeple, which sold for $69 million at a Christie's auction in March 2021.\",\"context\":\"What is the most valuable Non-fungible Token (NFT?)\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev01662-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma.\", \"context\": \"Biography of John H. Wewoka.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934.\", \"context\": \"Biography of John H. Wewoka.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"It operates as a non-profit organization, and does not charge an admission fee to visitors.\", \"context\": \"Biography of John H. Wewoka.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The building has expanded from the original 1,800 square feet (170 m) to 4,000 square feet (370 m) and includes display space, a research library, an arts and crafts center, an art gallery, a small office and a gift shop.\", \"context\": \"Biography of John H. Wewoka.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"The museum offers educational courses both on site and on the road (both in Oklahoma and in other parts of the United States.\", \"context\": \"Biography of John H. Wewoka.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"The museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\", \"context\": \"Biography of John H. Wewoka.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 6,
+        "claim_fn": 10,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-918-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-17255-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Children learn various skills and concepts through water play, including: * Gross motor skills: Running, pouring, and carrying water helps develop physical coordination and strength.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"* Science: Children learn about buoyancy, density, and other scientific principles by observing how different objects float and sink in water.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"* Math: Measuring water and comparing quantities helps children understand mathematical concepts such as volume, capacity, and fractions.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"* Creativity: Water play encourages imaginative play, allowing children to experiment, explore, and express themselves through movement and sound.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"* Problem-solving: Water play presents various challenges, such as building dams, creating currents, and mixing colors, which help children develop critical thinking and problem-solving skills.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"* Collaboration: Water play often involves group activities, fostering teamwork, communication, and social skills.\", \"context\": \"What skills and concepts do children learn through water play?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-179-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"A former mayor and famous billionaire businessman who worked in technology and has three kids.\", \"context\": \"What's his last name?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\", \"context\": \"What's his last name?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02478-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"ComiCon 2007 saw the premiere of the teaser trailer for \\\"Descendants\\\", another comic book adaptation based on an independent comic by writer Joey Andrade.\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Park appeared as Edgar in the fourth season of the television series \\\"Heroes\\\".\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Park was also included in the motion capture team of the 2008 James Bond video game adaptation of \\\"Quantum of Solace\\\".\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"In the comic book-styled film \\\"Hellbinders\\\", he plays a soulless mercenary who, along with an elite assassin (Johnny Yong Bosch) and the last remaining member of the long dead Knights Templar, Esteban Cueto, must overcome their innate mistrust of each other and join forces to defeat Legion before it opens the gates of hell itself and overruns the entire world.\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Park narrated on 26 February 2010 the introduction of The FireBreather, a car from Classic Design Concepts in Detroit Autorama 2010, which appears in Park's supernatural thriller \\\"Jinn\\\".\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"In 2011, Park guest starred in the TV series \\\"Nikita\\\" as the London Guardian, Brendan.\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"He reprised his role in \\\"Solo: A Star Wars Story\\\" (2018), as Darth Maul with Sam Witwer providing the voice.\", \"context\": \"Biography of Park.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"In 2019 during Star Wars Celebration, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\" through mo-cap performance.\", \"context\": \"Biography of Park.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 8,
+        "claim_fn": 15,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-603-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15130-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Here are the steps to find someone in France: 1. Check the French White Pages (in English): You can use the website pagesjaunes.fr to search for people in France.\", \"context\": \"How do I find someone in France?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\", \"context\": \"How do I find someone in France?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"2. Use the nom field to enter the last name of the person you are looking for, and you can also include their first name in the prenom field.\", \"context\": \"How do I find someone in France?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"3. Provide address information, if known, in the ou section to refine your search.\", \"context\": \"How do I find someone in France?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"4. Click \\\"trouver\\\" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.\", \"context\": \"How do I find someone in France?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Note that the effectiveness of these methods may depend on how up-to-date the information in the white pages is and whether the person you are looking for has listed their contact information publicly.\", \"context\": \"How do I find someone in France?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 4,
+        "claim_fn": 5,
+        "claim_f1": 0.3076923076923077,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-107-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The third sentence of the Gettysburg Address is: \\\"We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.\\\"\", \"context\":\"What is the third sentence of the Gettysburg Address?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03394-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Jackson began suffering from severe depression and anxiety, leading her to chronicle the experience in her sixth album, \\\"The Velvet Rope,\\\" released October 1997.\",\"context\":\"Biography of Michael Jackson.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2642-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\" This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\", \"context\": \"How does the author make the following statement persuasive? We should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial.\", \"context\": \"How does the author make the following statement persuasive? We should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health.\", \"context\": \"How does the author make the following statement persuasive? We should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Overall, the author's use of language and the research behind the statement makes it persuasive.\", \"context\": \"How does the author make the following statement persuasive? We should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 4,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5060-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Governor Gavin Newsom has appointed Laphonza Butler, a Maryland resident and president of EMILY's List, to the seat left vacant by the late Senator Dianne Feinstein.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Butler is the first Black lesbian to openly serve in the US Senate.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"She has a background in labor and previously served as an advisor to Kamala Harris' presidential campaign.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Her appointment is effective immediately, and she will serve until the next regularly scheduled election in November 2024.\", \"context\": \"Model-generated news summary.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-184-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"According to the Gini coefficient, which is a measure of income inequality, the United States has a higher level of income inequality than many other developed countries, such as Canada, Australia, and most European countries.\", \"context\": \"What countries have less income inequality than the US?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"However, the US has a lower level of income inequality than some developing countries, such as Brazil, South Africa, and India.\", \"context\": \"What countries have less income inequality than the US?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test04456-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Before making her film debut in \\\"Lady Vengeance\\\" (2005), Ra Mi-ran spent years acting in theatre.\", \"context\": \"Biography of Ra Mi-ran.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Afterwards, she appeared in more than 40 films but did not receive acclaim or public recognition until she starred in \\\"Dancing Queen\\\" (2012), with one review calling her \\\"the standout\\\" as the protagonist's best friend and hairdresser.\", \"context\": \"Biography of Ra Mi-ran.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"She is most prolific as a supporting actress, notably in Lee Joon-ik's \\\"Hope\\\" (2013), for which her portrayal of a young boy's mother won Best Supporting Actress at the 34th Blue Dragon Film Awards; as well as \\\"The Himalayas\\\" (2015), for which she won Best Supporting Actress at the 52nd Baeksang Arts Awards.\", \"context\": \"Biography of Ra Mi-ran.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"She was also noted as a scene stealer in the hit cable drama \\\"Reply 1988\\\" (2015).\", \"context\": \"Biography of Ra Mi-ran.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Ra was also praised in her leading role as a North Korean defector in Jeon Kyu-hwan's indie \\\"Dance Town\\\" (2011), with \\\"Variety\\\" calling it \\\"riveting\\\" and \\\"a landmark performance\\\".\", \"context\": \"Biography of Ra Mi-ran.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"She also played one of the three leads in black comedy drama \\\"Avengers Social Club\\\", which drew high ratings.\", \"context\": \"Biography of Ra Mi-ran.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 6,
+        "claim_fn": 13,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-647-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15902-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Based on the given passages, a transistor is an electronic component made of semiconductor material with at least three terminals for connection to an external circuit.\", \"context\": \"What is a transistor?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"It functions as an amplifier or a switch depending on the flow of electrons through its base.\", \"context\": \"What is a transistor?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"When working as an amplifier, it takes in a small electric current at one end and produces a larger electric current at the other.\", \"context\": \"What is a transistor?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The flow of electrons is controlled by using a small amount of electricity to turn a valve-like structure in the transistor.\", \"context\": \"What is a transistor?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"In its off state, the holes in the base act as a barrier, preventing any significant current flow from the emitter to the collector.\", \"context\": \"What is a transistor?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Transistors can have common-emitter configuration where collector current is approximately β times the base current.\", \"context\": \"What is a transistor?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-240-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time.\", \"context\": \"On average, how many stars are formed each year in the Milky Way?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"However, it is generally thought that the Milky Way produces about one new star per year on average.\", \"context\": \"On average, how many stars are formed each year in the Milky Way?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\", \"context\": \"On average, how many stars are formed each year in the Milky Way?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 3,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02199-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The Andrew Freedman Home was named a New York City Designated Landmark in 1992.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"As of 2012, the Andrew Freedman Home serves as a daycare center and event space.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"On April 4, 2012 No Longer Empty opened \\\"This Side of Paradise\\\", an exhibition of artworks in various mediums including photography, video projections and installations.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Artists such as photographer Sylvia Plachy and graffiti artist Daze showed work relating to the history of the Home and addressing themes like immigration and memory.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Since \\\"This Side of Paradise\\\", Andrew Freedman Home Director Walter Puryear has offered an Artist In Residency program.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Resident Artists have included DJ Kool Herc, Aaron Lazansky, Melissa Calderón, fiber artist Valarie Irizarry, and Josue Guarionex.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"AFH | AIR artists are awarded studio space and participate in group exhibitions in the Home's galleries.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"Artists offer workshops to the local Bronx community, exchanging 20 hours of labor per month for AIR benefits.\", \"context\": \"Model-generated news summary.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"Workshops are low-cost or free-of-charge and include art-making and music lessons, such as Afro-Puerto Rican drum classes offered by Jose \\\"Dr. Drum\\\" Ortiz.\", \"context\": \"Model-generated news summary.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 7,
+        "claim_fn": 10,
+        "claim_f1": 0.19047619047619047,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "extraction_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1057-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    }
+  ]
+}

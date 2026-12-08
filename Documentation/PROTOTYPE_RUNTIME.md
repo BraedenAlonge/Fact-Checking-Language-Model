@@ -143,3 +143,19 @@ The primary score divides claims with the expected verdict and at least one prea
 | Step 200 for extraction, step 400 downstream | 14/14 | 3 | 12/14 |
 
 All configurations passed both no-claim cases. The stricter prompt omitted a pronoun-linked claim and attached a list marker to another claim, causing an exact-match miss despite the correct verdict and citation. Every configuration cited a bus report for a tram-ridership verdict and treated evidence from the wrong half of a survey area as a contradiction. The extraction-only adapter reduced unmatched outputs by one overall and tied the baseline for correct cited verdicts. The runtime default remains step 400. The [fixture](../tests/fixtures/pipeline_eval.json), [machine-readable summary](../prototype_outputs/pipeline-eval-v1/summary.json), and three per-passage reports under `prototype_outputs/pipeline-eval-v1/` are versioned because this run uses only synthetic inputs and sources.
+
+### All-checkpoint comparison
+
+The 2026-12-07 run evaluated 18 available model variants on five configurations. These were the 96-case original benchmark, 96-case matched development benchmark, 96-case frozen human review suite, 24-case extraction prompt diagnostic, and nine-passage synthetic end-to-end benchmark. Each model ran all four stages in the end-to-end comparison. The standalone task runs used temperature 0 and a 1,024-token generation cap. The pipeline used its normal schema correction retry, fixed-corpus search, and no live page fetching.
+
+- [Comparison CSV](../runs/eval-all-models-20261207/comparison.csv) contains every model-suite combination and its status.
+- [Manifest](../runs/eval-all-models-20261207/manifest.json) records checkpoint paths, suite sizes, and hashes.
+- [Task summary](../runs/eval-all-models-20261207/task-summary.json), [pipeline summary](../runs/eval-all-models-20261207/pipeline-summary.json), and [archived summary](../runs/eval-all-models-20261207/archived-summary.json) preserve aggregate metrics. Per-model files in the same directory preserve predictions and scored cases.
+
+The matrix contains 90 fresh results, two full-suite archival results, one archival subset, and 27 unavailable combinations. The archived human-reviewed result covers 73 of 96 cases and has different per-task denominators. Four of the 18 freshly evaluated variants tied at 12 of 14 correctly cited verdicts on the small synthetic benchmark. Human-review repair step 300 matched the current step 400 end to end and improved frozen extraction F1 from 0.2911 to 0.3303. It correctly returned an empty claim list on five of six frozen no-claim cases. Step 400 did so on all six and remains the runtime default.
+
+To reproduce the matrix, run the command below in plan mode. Add `--execute` for paid sampling against the checkpoints currently available in Tinker. Use a fresh output path. Run with `--report-only` and the recorded output path to regenerate the CSV from saved results.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\evaluate_all_models.py --concurrency 48 --output runs\eval-all-models-new
+```

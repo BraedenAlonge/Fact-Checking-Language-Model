@@ -1,0 +1,1810 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 0.7917,
+      "strict_schema_rate": 0,
+      "exact_json_rate": 0,
+      "claim_micro_f1": 0.0,
+      "no_claim_examples": 6,
+      "no_claim_false_positive_rate": 0,
+      "no_claim_accuracy": 0
+    },
+    "search_planning": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 0,
+      "exact_json_rate": 0,
+      "mean_query_token_f1": 0.0,
+      "target_number_preservation_rate": 0.6667,
+      "all_claim_number_preservation_rate": 0.5
+    },
+    "evidence_selection": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 0,
+      "exact_json_rate": 0,
+      "evidence_micro_f1": 0.7778,
+      "evidence_copy_rate": 0.8462,
+      "stance_accuracy": 0.0476,
+      "quality_accuracy": 0.2857,
+      "refinement_accuracy": 0
+    },
+    "claim_evaluation": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 0,
+      "exact_json_rate": 0,
+      "label_accuracy": 0.7083,
+      "label_macro_f1": 0.7124,
+      "label_recall": {
+        "Supported": 1.0,
+        "Contradicted": 1.0,
+        "Insufficient Evidence": 0.5333
+      },
+      "label_confusion": {
+        "Contradicted -> Contradicted": 5,
+        "Insufficient Evidence -> Contradicted": 4,
+        "Insufficient Evidence -> Insufficient Evidence": 8,
+        "Insufficient Evidence -> Supported": 3,
+        "Supported -> Supported": 4
+      },
+      "mean_source_id_f1": 0.1667
+    }
+  },
+  "predictions": [
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5082-claim_extraction",
+      "prediction": "```json\n[\n  \"A weak Coronal Mass Ejection (CME) hit Earth on October 20-21, 2023.\",\n  \"The CME resulted in a Northern Lights display across several states in the Midwest and Northern Plains.\",\n  \"The CME had slower solar wind speeds.\",\n  \"The CME was weaker in nature.\",\n  \"The lack of a usual spike signal caused many Aurora hunters to miss the event.\",\n  \"The Northern Lights became visible due to an alignment of solar energy with Earth's magnetic field.\",\n  \"The Northern Lights became visible due to a gap in satellite data.\"\n]\n```",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 3,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-152-claim_extraction",
+      "prediction": "[\n  \"If you have a nosebleed, you should stay calm and sit down with your head tilted forward.\",\n  \"You should pinch your nostrils together with your thumb and index finger for 10-15 minutes.\",\n  \"You should breathe through your mouth during the time you are pinching your nostrils.\",\n  \"After 10-15 minutes, you should release your nostrils and check if the bleeding has stopped.\",\n  \"If the bleeding continues, you should repeat the process for another 10-15 minutes.\",\n  \"You should avoid blowing your nose or picking at any clots that may have formed.\",\n  \"You should apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\",\n  \"If the bleeding persists for more than 20-30 minutes, you should seek medical attention.\",\n  \"If you have frequent nosebleeds or they are severe, it is important to see a doctor to determine the underlying cause and receive appropriate treatment.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 17,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03508-claim_extraction",
+      "prediction": "[\n  \"George W. Bush was married to Sharon Bush.\",\n  \"Sharon Bush was born on May 19, 1952.\",\n  \"George W. Bush and Sharon Bush were married for 23 years.\",\n  \"George W. Bush and Sharon Bush have three children.\",\n  \"Lauren Pierce Bush was born on June 25, 1984.\",\n  \"Pierce Mallon Bush was born on March 11, 1986.\",\n  \"Ashley Walker Bush was born on February 7, 1989.\",\n  \"George W. Bush and Sharon Bush divorced in April 2003.\",\n  \"George W. Bush admitted to several sexual encounters in Thailand and Hong Kong during his divorce deposition.\",\n  \"Sharon Bush gained custody of their minor child Ashley.\",\n  \"Ashley Walker Bush was estranged from her father for a period of time.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 11,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-352-claim_extraction",
+      "prediction": "[\n  \"The encryption method used is a shift cipher with left rotation by 3.\",\n  \"The letter 'J' is encrypted to 'G'.\",\n  \"The letter 'o' is encrypted to 'l'.\",\n  \"The letter 'h' is encrypted to 'e'.\",\n  \"The letter 'n' is encrypted to 'k'.\",\n  \"The space character remains unchanged.\",\n  \"The letter 'N' is encrypted to 'K'.\",\n  \"The letter 'a' is encrypted to 'X'.\",\n  \"The letter 'm' is encrypted to 'j'.\",\n  \"The letter 'e' is encrypted to 'b'.\",\n  \"The letter 'i' is encrypted to 'f'.\",\n  \"The letter 's' is encrypted to 'p'.\",\n  \"The encrypted message is 'Geke Kjbfpl Geke'.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-27-claim_extraction",
+      "prediction": "```json\n[\n  \"The FBI charged Keonna Thomas with attempting to join ISIS.\",\n  \"Keonna Thomas is a 30-year-old woman from Philadelphia.\",\n  \"Keonna Thomas purchased an electronic visa for Turkey.\",\n  \"Keonna Thomas is also known as \\\"Young Lioness\\\".\",\n  \"Keonna Thomas is also known as \\\"Fatayat Al Khilafah\\\".\",\n  \"Keonna Thomas made numerous social media posts expressing a desire to fight for ISIS.\",\n  \"Keonna Thomas could face 15 years in prison.\",\n  \"Three women were arrested on terror charges this week.\",\n  \"Two of the arrested women are from New York.\",\n  \"Two of the arrested women were accused of planning to build an explosive device for attacks in the US.\"\n]\n```",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-110-claim_extraction",
+      "prediction": "[\n  \"The most valuable NFT ever sold is a digital artwork called \\\"Everydays: The First 5000 Days\\\".\",\n  \"The artist of \\\"Everydays: The First 5000 Days\\\" is Beeple.\",\n  \"The artwork sold for $69 million.\",\n  \"The sale took place at a Christie's auction.\",\n  \"The sale occurred in March 2021.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev01662-claim_extraction",
+      "prediction": "[\n  \"The Seminole National Museum opened in 1974.\",\n  \"The Seminole community in Oklahoma planned the museum for about ten years before it opened.\",\n  \"The museum is housed in a native stone building.\",\n  \"The building initially served as the Wewoka Community Center.\",\n  \"The Wewoka Community Center was built by the Works Progress Administration (WPA) in 1934.\",\n  \"The museum operates as a non-profit organization.\",\n  \"The museum does not charge an admission fee to visitors.\",\n  \"The museum's building expanded from 1,800 square feet to 4,000 square feet.\",\n  \"The museum includes display space.\",\n  \"The museum includes a research library.\",\n  \"The museum includes an arts and crafts center.\",\n  \"The museum includes an art gallery.\",\n  \"The museum includes a small office.\",\n  \"The museum includes a gift shop.\",\n  \"The museum offers educational courses on site.\",\n  \"The museum offers educational courses on the road in Oklahoma.\",\n  \"The museum offers educational courses on the road in other parts of the United States.\",\n  \"The museum has had over half a million visitors since its opening.\",\n  \"The museum has had visitors from every state in the U.S. since its opening.\",\n  \"The museum has had visitors from over 100 other countries since its opening.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 10,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-918-claim_extraction",
+      "prediction": "[\n  \"Power tools, including drills and saws, can be purchased at a hardware store.\",\n  \"Nails, screws, and other hardware supplies can be purchased at a hardware store.\",\n  \"Paint and painting supplies can be purchased at a hardware store.\",\n  \"Lumber and building materials can be purchased at a hardware store.\",\n  \"Plumbing materials, including pipes, fittings, and valves, can be purchased at a hardware store.\",\n  \"Electrical supplies, including wiring, switches, and outlets, can be purchased at a hardware store.\",\n  \"Security systems, including locks and alarms, can be purchased at a hardware store.\",\n  \"Lawn and garden supplies, including mowers and fertilizers, can be purchased at a hardware store.\",\n  \"Safety gear, including gloves, goggles, and hard hats, can be purchased at a hardware store.\",\n  \"Household appliances, including dishwashers, stoves, and refrigerators, can be purchased at a hardware store.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-17255-claim_extraction",
+      "prediction": "[\n  \"Children learn gross motor skills through water play.\",\n  \"Running, pouring, and carrying water helps develop physical coordination and strength.\",\n  \"Children learn about buoyancy through water play.\",\n  \"Children learn about density through water play.\",\n  \"Children observe how different objects float and sink in water.\",\n  \"Children learn about volume through water play.\",\n  \"Children learn about capacity through water play.\",\n  \"Children learn about fractions through water play.\",\n  \"Children learn about measuring water through water play.\",\n  \"Children learn about comparing quantities through water play.\",\n  \"Water play encourages imaginative play.\",\n  \"Water play allows children to experiment.\",\n  \"Water play allows children to explore.\",\n  \"Water play allows children to express themselves through movement and sound.\",\n  \"Water play presents challenges such as building dams.\",\n  \"Water play presents challenges such as creating currents.\",\n  \"Water play presents challenges such as mixing colors.\",\n  \"Water play helps children develop critical thinking skills.\",\n  \"Water play helps children develop problem-solving skills.\",\n  \"Water play often involves group activities.\",\n  \"Water play fosters teamwork.\",\n  \"Water play fosters communication.\",\n  \"Water play fosters social skills.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 6,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-179-claim_extraction",
+      "prediction": "{\n  \"claims\": [\n    \"Bill Gates is a former mayor.\",\n    \"Bill Gates is a famous billionaire businessman.\",\n    \"Bill Gates worked in technology.\",\n    \"Bill Gates has three kids.\",\n    \"Bill Gates is the co-founder of Microsoft.\"\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02478-claim_extraction",
+      "prediction": "[\n  \"ComiCon 2007 saw the premiere of the teaser trailer for the comic book adaptation \\\"Descendants\\\".\",\n  \"\\\"Descendants\\\" is based on an independent comic by writer Joey Andrade.\",\n  \"Park appeared as Edgar in the fourth season of the television series \\\"Heroes\\\".\",\n  \"Park was included in the motion capture team of the 2008 James Bond video game adaptation of \\\"Quantum of Solace\\\".\",\n  \"In the film \\\"Hellbinders\\\", Park plays a soulless mercenary.\",\n  \"In \\\"Hellbinders\\\", the character is accompanied by an elite assassin named Johnny Yong Bosch.\",\n  \"In \\\"Hellbinders\\\", the character is accompanied by Esteban Cueto, who is the last remaining member of the long dead Knights Templar.\",\n  \"In \\\"Hellbinders\\\", the characters must defeat Legion before it opens the gates of hell and overruns the entire world.\",\n  \"Park narrated the introduction of The FireBreather, a car from Classic Design Concepts, on 26 February 2010.\",\n  \"The introduction of The FireBreather took place at Detroit Autorama 2010.\",\n  \"The FireBreather appears in Park's supernatural thriller \\\"Jinn\\\".\",\n  \"In 2011, Park guest starred in the TV series \\\"Nikita\\\" as the London Guardian, Brendan.\",\n  \"Park reprised his role as Darth Maul in \\\"Solo: A Star Wars Story\\\" (2018).\",\n  \"Sam Witwer provided the voice for Darth Maul in \\\"Solo: A Star Wars Story\\\".\",\n  \"In 2019, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\".\",\n  \"Park's role as Maul in the final season of \\\"Star Wars: The Clone Wars\\\" was performed through motion capture.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 15,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-603-claim_extraction",
+      "prediction": "```json\n[\n  \"The message is written between two friends.\",\n  \"The word 'cheerful' is used in the message.\",\n  \"The word 'surprise' is used in the message.\",\n  \"The message suggests meeting over coffee.\",\n  \"The message asks the recipient to confirm their availability.\",\n  \"The message is signed with '[Your Name]'.\",\n  \"The message includes a greeting 'Hey there!'.\",\n  \"The message includes a closing 'Best,'.\"\n]\n```",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15130-claim_extraction",
+      "prediction": "[\n  \"The website pagesjaunes.fr can be used to search for people in France.\",\n  \"To search for someone in Paris or its suburbs on pagesjaunes.fr, the user should enter 'IDF' in the department or region field.\",\n  \"The 'nom' field on pagesjaunes.fr is used to enter the last name of the person being searched.\",\n  \"The 'prenom' field on pagesjaunes.fr can be used to include the first name of the person being searched.\",\n  \"The 'ou' section on pagesjaunes.fr is used to provide address information to refine a search.\",\n  \"Clicking 'trouver' on pagesjaunes.fr initiates a search that displays name, address, and phone number for matching listings.\",\n  \"The effectiveness of searching on pagesjaunes.fr depends on how up-to-date the information in the white pages is.\",\n  \"The effectiveness of searching on pagesjaunes.fr depends on whether the person being looked for has listed their contact information publicly.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 7,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-107-claim_extraction",
+      "prediction": "{\n  \"claim\": \"The third sentence of the Gettysburg Address is: \\\"We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.\\\"\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03394-claim_extraction",
+      "prediction": "{\n  \"subject\": \"Jackson\",\n  \"condition\": \"severe depression and anxiety\",\n  \"action\": \"chronicled the experience in her sixth album\",\n  \"album_title\": \"The Velvet Rope\",\n  \"release_date\": \"October 1997\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2642-claim_extraction",
+      "prediction": "```json\n[\n  \"The author uses the phrase 'reduce our reliance on fossil fuels' to suggest that relying on fossil fuels is a negative action.\",\n  \"The phrase 'reduce our reliance on fossil fuels' implies a need to find an alternative solution.\",\n  \"The words 'invest' and 'renewable energy sources' suggest the proposed solution is financially beneficial.\",\n  \"The words 'invest' and 'renewable energy sources' suggest the proposed solution is environmentally beneficial.\",\n  \"The statement is supported by scientific evidence showing the negative effects of fossil fuels on the environment.\",\n  \"The statement is supported by scientific evidence showing the negative effects of fossil fuels on human health.\",\n  \"The author's use of language contributes to the persuasiveness of the statement.\",\n  \"Research behind the statement contributes to the persuasiveness of the statement.\"\n]\n```",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5060-claim_extraction",
+      "prediction": "```json\n[\n  \"Governor Gavin Newsom appointed Laphonza Butler to the seat left vacant by the late Senator Dianne Feinstein.\",\n  \"Laphonza Butler is a resident of Maryland.\",\n  \"Laphonza Butler is the president of EMILY's List.\",\n  \"Laphonza Butler is the first Black lesbian to openly serve in the US Senate.\",\n  \"Laphonza Butler has a background in labor.\",\n  \"Laphonza Butler previously served as an advisor to Kamala Harris' presidential campaign.\",\n  \"Laphonza Butler's appointment to the US Senate is effective immediately.\",\n  \"Laphonza Butler will serve until the next regularly scheduled election in November 2024.\"\n]\n```",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-184-claim_extraction",
+      "prediction": "{\n  \"claims\": [\n    \"The Gini coefficient is a measure of income inequality.\",\n    \"The United States has a higher level of income inequality than Canada.\",\n    \"The United States has a higher level of income inequality than Australia.\",\n    \"The United States has a higher level of income inequality than most European countries.\",\n    \"The United States has a lower level of income inequality than Brazil.\",\n    \"The United States has a lower level of income inequality than South Africa.\",\n    \"The United States has a lower level of income inequality than India.\"\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test04456-claim_extraction",
+      "prediction": "[\n  \"Ra Mi-ran made her film debut in \\\"Lady Vengeance\\\" (2005).\",\n  \"Before her film debut, Ra Mi-ran spent years acting in theatre.\",\n  \"After her film debut, Ra Mi-ran appeared in more than 40 films.\",\n  \"Ra Mi-ran did not receive acclaim or public recognition until she starred in \\\"Dancing Queen\\\" (2012).\",\n  \"In \\\"Dancing Queen\\\" (2012), one review called Ra Mi-ran \\\"the standout\\\" as the protagonist's best friend and hairdresser.\",\n  \"Ra Mi-ran is most prolific as a supporting actress.\",\n  \"Ra Mi-ran appeared in Lee Joon-ik's \\\"Hope\\\" (2013).\",\n  \"In \\\"Hope\\\" (2013), Ra Mi-ran portrayed a young boy's mother.\",\n  \"Ra Mi-ran won Best Supporting Actress at the 34th Blue Dragon Film Awards for her role in \\\"Hope\\\" (2013).\",\n  \"Ra Mi-ran appeared in \\\"The Himalayas\\\" (2015).\",\n  \"Ra Mi-ran won Best Supporting Actress at the 52nd Baeksang Arts Awards for her role in \\\"The Himalayas\\\" (2015).\",\n  \"Ra Mi-ran was noted as a scene stealer in the cable drama \\\"Reply 1988\\\" (2015).\",\n  \"Ra Mi-ran played a leading role as a North Korean defector in \\\"Dance Town\\\" (2011).\",\n  \"\\\"Dance Town\\\" (2011) was directed by Jeon Kyu-hwan.\",\n  \"\\\"Dance Town\\\" (2011) was an indie film.\",\n  \"\\\"Variety\\\" called \\\"Dance Town\\\" (2011) \\\"riveting\\\".\",\n  \"\\\"Variety\\\" called \\\"Dance Town\\\" (2011) \\\"a landmark performance\\\".\",\n  \"Ra Mi-ran played one of the three leads in the black comedy drama \\\"Avengers Social Club\\\".\",\n  \"\\\"Avengers Social Club\\\" drew high ratings.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 13,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-647-claim_extraction",
+      "prediction": "[\n  \"The provided answer is an original poem.\",\n  \"The poem contains exactly 8 lines.\",\n  \"The first line of the poem is 'Sitting in silence, I hear a sound'.\",\n  \"The second line of the poem is 'A whispering wind, soft and profound'.\",\n  \"The third line of the poem is 'It tells me stories of faraway lands'.\",\n  \"The fourth line of the poem is 'Where sun and rain intertwine their hands'.\",\n  \"The fifth line of the poem is 'Birds sing in harmony, trees sway in glee'.\",\n  \"The sixth line of the poem is 'The world is alive, alive and free'.\",\n  \"The seventh line of the poem is 'And in that moment, I feel at peace'.\",\n  \"The eighth line of the poem is 'Beneath the constant wind's gentle release'.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15902-claim_extraction",
+      "prediction": "[\n  \"A transistor is an electronic component made of semiconductor material.\",\n  \"A transistor has at least three terminals for connection to an external circuit.\",\n  \"A transistor functions as an amplifier depending on the flow of electrons through its base.\",\n  \"A transistor functions as a switch depending on the flow of electrons through its base.\",\n  \"When working as an amplifier, a transistor takes in a small electric current at one end.\",\n  \"When working as an amplifier, a transistor produces a larger electric current at the other end.\",\n  \"The flow of electrons in a transistor is controlled by using a small amount of electricity to turn a valve-like structure.\",\n  \"In the off state, holes in the base act as a barrier.\",\n  \"In the off state, holes in the base prevent any significant current flow from the emitter to the collector.\",\n  \"Transistors can have a common-emitter configuration.\",\n  \"In a common-emitter configuration, collector current is approximately β times the base current.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 6,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-240-claim_extraction",
+      "prediction": "[\n  \"The rate of star formation in the Milky Way can vary over time.\",\n  \"The Milky Way produces about one new star per year on average.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02199-claim_extraction",
+      "prediction": "[\n  \"The Andrew Freedman Home was named a New York City Designated Landmark in 1992.\",\n  \"As of 2012, the Andrew Freedman Home serves as a daycare center and event space.\",\n  \"On April 4, 2012, No Longer Empty opened an exhibition titled \\\"This Side of Paradise\\\" at the Andrew Freedman Home.\",\n  \"The \\\"This Side of Paradise\\\" exhibition included artworks in various mediums including photography, video projections, and installations.\",\n  \"Photographer Sylvia Plachy showed work relating to the history of the Andrew Freedman Home.\",\n  \"Graffiti artist Daze showed work relating to the history of the Andrew Freedman Home.\",\n  \"The work shown at the \\\"This Side of Paradise\\\" exhibition addressed themes like immigration and memory.\",\n  \"Since the \\\"This Side of Paradise\\\" exhibition, Andrew Freedman Home Director Walter Puryear has offered an Artist In Residency program.\",\n  \"DJ Kool Herc has been a resident artist in the Andrew Freedman Home's Artist In Residency program.\",\n  \"Aaron Lazansky has been a resident artist in the Andrew Freedman Home's Artist In Residency program.\",\n  \"Melissa Calderón has been a resident artist in the Andrew Freedman Home's Artist In Residency program.\",\n  \"Valarie Irizarry has been a resident artist in the Andrew Freedman Home's Artist In Residency program.\",\n  \"Josue Guarionex has been a resident artist in the Andrew Freedman Home's Artist In Residency program.\",\n  \"AFH | AIR artists are awarded studio space.\",\n  \"AFH | AIR artists participate in group exhibitions in the Home's galleries.\",\n  \"AFH | AIR artists offer workshops to the local Bronx community.\",\n  \"AFH | AIR artists exchange 20 hours of labor per month for AIR benefits.\",\n  \"Workshops at the Andrew Freedman Home are low-cost or free-of-charge.\",\n  \"Workshops at the Andrew Freedman Home include art-making and music lessons.\",\n  \"Jose \\\"Dr. Drum\\\" Ortiz offers Afro-Puerto Rican drum classes at the Andrew Freedman Home.\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 12,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1057-claim_extraction",
+      "prediction": "[\n  \"The product is toothpaste.\",\n  \"A humorous slogan for the product is \\\"Brush away your bad breath, and your lonely nights too!\\\".\",\n  \"A humorous slogan for the product is \\\"Want a smile that will light up the room? Just add toothpaste!\\\".\",\n  \"A humorous slogan for the product is \\\"Brushing your teeth: because bad breath and spinach between your teeth aren't attractive to anyone.\\\"\"\n]",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-DEV-531-search_planning",
+      "prediction": "{\"query\": \"sindresorhus/awesome github stars 2026\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-273-q0-search_planning",
+      "prediction": "{\n  \"query\": \"George Soros U-Haul antifa activists shields weapons black bloc protesters Louisville Ky 2020\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-1804-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Jacques Cochereau Tancrède sage enchanter warrior Gabriel-Vincent Thévenard bass-baritone Saracen leader\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-415-q3-search_planning",
+      "prediction": "{\n  \"query\": \"Raj Thackeray tweet 9 September Kangana Ranaut grand welcome Mumbai 2020\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-68-search_planning",
+      "prediction": "{\"query\": \"cannabis legalization timeline United States states by date\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-4441-q0-search_planning",
+      "prediction": "{\n  \"query\": \"Jean Chabbert bishop Diocese of Perpignan-Elne 1982 1996\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-262-search_planning",
+      "prediction": "{\"query\": \"Helen of Troy name Menelaus wife Greek mythology before 2022\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-348-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Nicolas Clamorgan 14-9-2020 wildfire Mexico Canada claim\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-35878-q0-search_planning",
+      "prediction": "{\"query\": \"Maidstone FC rugby union club London two South league\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-157-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Richard A. Rothschild patent novel coronavirus tests 2015\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-23-search_planning",
+      "prediction": "{\"query\": \"Elon Musk Instagram acquisition price\", \"context\": \"Verify the acquisition price of Instagram by Elon Musk, noting the claim that he has not bought it as of before 2022.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-37886-q1-search_planning",
+      "prediction": "{\"query\": \"Inhabitant of the Lake and Less Welcome Tenants J. Ramsey Campbell 1964 first published book expanded version\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-390-search_planning",
+      "prediction": "{\"query\": \"Jannik Sinner ATP top-ranked men's singles tennis player 2026\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-238-q2-search_planning",
+      "prediction": "{\n  \"query\": \"Jacinda Ardern speech 30 September 2020 National Party leader Judith Collins police minister police numbers decline\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-14654-q0-search_planning",
+      "prediction": "{\n  \"query\": \"Chris Cornell discography studio albums Scream highest US Charts\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-332-q2-search_planning",
+      "prediction": "{\"query\": \"Kim Martin Morrow Netflix CEO charged child pornography 15 charges 31000 files\", \"claim_id\": \"c1\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-DEV-500-search_planning",
+      "prediction": "{\"query\": \"Who is the current Canadian president?\", \"context\": \"Canada does not have a president but rather has a prime minister.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-128-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Rimma Ivanova teacher nurse Russian army 1915 Order of St. George Fourth Class Emperor Alexander I\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-314-search_planning",
+      "prediction": "{\"query\": \"Which countries border Lake Baikal largest lake on Earth\", \"claim_id\": \"c1\", \"claim_text\": \"As of before 2022, Kazakhstan, Turkmenistan, Iran, Azerbaijan, and Russia border the largest lake on Earth\", \"context\": \"Fast-changing or dated fact. Question: Which countries border the largest lake on Earth?\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-335-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Kangana Ranaut forced to vote Shiv Sena BJP alliance election 2020\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-23637-q1-search_planning",
+      "prediction": "{\n  \"query\": \"Kathy Mattea discography titles peak positions A Collection of Hits\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "averitec-dev-489-q0-search_planning",
+      "prediction": "{\n  \"query\": \"Gwen Moore statement August 26 2020 Kenosha police Kyle Rittenhouse allowed to walk away killed two protesters injured third AR-15\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-13-search_planning",
+      "prediction": "{\"query\": \"American Express 25th Centurion Lounge opening date\", \"claim_id\": \"c1\", \"claim_text\": \"When did American Express open its 25th Centurion Lounge?\", \"context\": \"The question may contain a false premise. Annotated note as of before 2022: To date, American Express hasn't opened its 25th Centurion Lounges.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "base",
+      "task": "search_planning",
+      "example_id": "feverous-dev-10021-q0-search_planning",
+      "prediction": "{\"query\": \"Odelay Rolling Stone 100 Greatest Albums of 1985-2005 ranking 200th spot award voided\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "query_exact": false,
+        "query_token_f1": 0.0,
+        "target_numbers_preserved": false,
+        "all_claim_numbers_preserved": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-975-evidence_selection",
+      "prediction": "{\n  \"evidence\": [],\n  \"query_refinement_needed\": true,\n  \"reasoning\": \"The provided search results discuss inter-individual variability, genetic influences, and specific cytokine responses (like IL-6) to pathogens, but none of the excerpts mention the specific mechanism of primary pro-inflammatory cytokines inducing secondary pro- and anti-inflammatory mediators. The claim requires evidence regarding cytokine cascades or secondary signaling, which is absent in the current results.\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-141683-e0-evidence_selection",
+      "prediction": "{\n  \"evidence\": [\n    {\n      \"title\": \"Super Bowl XLV\",\n      \"url\": \"https://en.wikipedia.org/wiki/Super_Bowl_XLV\",\n      \"excerpt\": \"The game was played on February 6 , 2011 , at Cowboys Stadium in Arlington , Texas , the first time the Super Bowl was played in the Dallas -- Fort Worth area . Cowboys Stadium AT&T Stadium\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\",\n  \"query_refinement_needed\": false\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-371-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"www.clearias.com\",\n      \"url\": \"https://www.clearias.com/upsc-upper-age-limit/\",\n      \"excerpt\": \"As of now the upper age limit for UPSC Civil Services Exam is 32 years for General Category. It is 35 for OBC, and 37 years for SC/ST. However, NITI Aayog has recommended that the UPSC upper age limit for the civil services should be brought down to 27 years for the general category in a phased manner by 2022-23.\",\n      \"stance\": \"neutral\",\n      \"quality\": \"low\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"web.archivehttps:\",\n      \"url\": \"https://web.archivehttps://upsc.gov.in/sites/default/files/Notice-ESEP-2020-Engl_0.pdf\",\n      \"excerpt\": \"Age Limits: (a)A candidate for this examination must have attained the age of 21 years and must not have attained the age of 30 years on the 1 st January, 2020 i.e., he/she must have been born not earlier than 2 nd January, 1990 and not later than 1 st January, 1999. (b) The upper age‐limit of 30 years will be relaxable upto 35 years in the case of Government servants of the following categories, if they are employed in a Department/ Office under the control of any of the authorities mentioned in column 1 below and apply for admission to the examination for all or any of the Service(s)/Post(s) mentioned in column 2, for which they are otherwise eligible.\",\n      \"stance\": \"neutral\",\n      \"quality\": \"high\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 2,
+        "evidence_fn": 0,
+        "evidence_f1": 0.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-5eb29888c9e77c0008d9373f_1-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Roberto Baggio\",\n      \"url\": \"https://en.wikipedia.org/wiki/Roberto_Baggio\",\n      \"excerpt\": \"During the 1984–85 Serie C1 season , he scored 12 goals , helping the club to gain promotion to Serie B. Baggio began to draw the attention of larger clubs , in particular Fiorentina , and his playing style was compared to that of his idol , Zico .\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-276-evidence_selection",
+      "prediction": "{\n  \"evidence\": [\n    {\n      \"title\": \"www.india.gov.in\",\n      \"url\": \"https://www.india.gov.in/\",\n      \"excerpt\": \"There is no record of this ever being said/offered.\"\n    }\n  ],\n  \"stance\": \"neutral\",\n  \"quality\": \"low\",\n  \"query_refinement_needed\": true\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-12520-s2-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"title\": \"MARCO\",\n      \"url\": \"\",\n      \"excerpt\": \"{'question': 'how the body systems work together', 'passages': 'passage 1:The Systems. Several systems in the human body work together to help keep it functioning normally. These systems are the skeletal, muscular, digestive, respiratory, circulatory, urinary, endocrine, lymphatic, immune, reproductive and the nervous.\\\\n\\\\npassage 2:The urinary system also works closely with all other systems of the body. It is used to clean blood from the body. This system cleans waste products from the skeletal, muscular, digestive, respiratory, circulatory and nervous systems. The system includes the kidneys and lower intestines.\\\\n\\\\npassage 3:The respiratory system also works closely with all other systems of the body. The respiratory system provides oxygen for all body parts. It also removes carbon dioxide from the muscular, digestive, skeletal, circulatory, urinary and nervous systems. This system includes the nose, larynx, trachea and the lungs.\\\\n\\\\n'}\"\n    }\n  ],\n  \"stance\": \"neutral\",\n  \"quality\": \"low\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev00005-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": true,\n  \"evidence\": [],\n  \"stance\": \"unsubstantiated\",\n  \"quality\": \"low\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-conflict-152958-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Alcoholic drink\",\n      \"url\": \"https://en.wikipedia.org/wiki/Alcoholic_drink\",\n      \"excerpt\": \"For instance , in 2015 , among Americans , 89 % of adults had consumed alcohol at some point , 45 % had drunk it in the last year , and 56 % in the last month .\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"Alcoholic drink\",\n      \"url\": \"https://en.wikipedia.org/wiki/Alcoholic_drink\",\n      \"excerpt\": \"For instance , in 2015 , among Americans , 89 % of adults had consumed alcohol at some point , 70 % had drunk it in the last year , and 56 % in the last month .\"\n    }\n  ],\n  \"stance\": \"refutes\",\n  \"quality\": \"low\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-298-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"At the gates of death.\",\n      \"url\": \"https://www.semanticscholar.org/paper/39381118\",\n      \"excerpt\": \"Apoptosis that proceeds via the mitochondrial pathway involves mitochondrial outer membrane permeabilization (MOMP), responsible for the release of cytochrome c and other proteins of the mitochondrial intermembrane space.\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-212324-e2-evidence_selection",
+      "prediction": "{\n  \"evidence\": [\n    {\n      \"title\": \"Mary-Kate and Ashley Olsen\",\n      \"url\": \"https://en.wikipedia.org/wiki/Mary-Kate_and_Ashley_Olsen\",\n      \"excerpt\": \"Mary-Kate Olsen and Ashley Olsen ( born June 13 , 1986 ) , also known as the Olsen twins collectively , are American fashion designers and former child actresses . Ashley Ashley Olsen Mary-Kate Mary-Kate Olsen Mary-Kate Olsen Mary-Kate Olsen Ashley Olsen Ashley Olsen\",\n      \"stance\": \"supports\",\n      \"quality\": \"high\"\n    }\n  ],\n  \"query_refinement_needed\": false\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-237-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"web.archive.org\",\n      \"url\": \"https://web.archive.org/web/20210319020517/https://www.foreign.senate.gov/press/ranking/release/menendez-rubio-unveil-new-effort-to-combat-trafficking-of-cuban-doctors\",\n      \"excerpt\": \"The new legislation seeks to strengthen accountability for the Cuban regime's documented human trafficking and exploitation of Cuban doctors, nurses, and other medical professionals through overseas medical missions.\",\n      \"stance\": \"supports\",\n      \"quality\": \"high\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"Web source\",\n      \"url\": \"Metadata\",\n      \"excerpt\": \"USA asked how 'the programme came to be the middleman in a scheme to exploit Cuban medical workers in Brazil,' why the group sent $1.3 billion to Cuba, why it didn't seek the approval from its executive council for involvement in the Brazilian program, and what PAHO did with $75 million it collected from Mais Medicos.\",\n      \"stance\": \"supports\",\n      \"quality\": \"medium\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 2,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-dev-5ed7ad01c9e77c00084a63ed_2-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Theo James\",\n      \"url\": \"https://en.wikipedia.org/wiki/Theo_James\",\n      \"excerpt\": \"James has been in a relationship with Irish actress Ruth Kearney since 2009 .\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-107-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": true,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"en.wikipedia.org\",\n      \"url\": \"https://en.wikipedia.org/wiki/Anthony_Fauci#Personal_life\",\n      \"excerpt\": \"Is Anthony Fauci the NIAID director registered with a political party? — No\"\n    }\n  ],\n  \"stance\": \"neutral\",\n  \"quality\": \"low\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-12440-s4-evidence_selection",
+      "prediction": "{\n  \"claim_id\": \"c1\",\n  \"claim_text\": \"Run the blood along the edge of the slide using capillary action.\",\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"MARCO\",\n      \"url\": \"\",\n      \"excerpt\": \"STEP TWO: Take another clean slide, and holding at an angle of about 45 deg, touch the blood with one end of the slide so the blood runs along the edge of the slide by capillary action. Push carefully along the length of the first slide to produce a thin smear of blood.\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\",\n  \"query_refinement_needed\": false\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "wice-test-test01572-evidence_selection",
+      "prediction": "{\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"When Trump signed an executive order in February mandating the creation of task forces at federal agencies to roll back government regulations, he gave the pen as a souvenir to Dow's chief executive and thanked Liveris.\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\",\n  \"query_refinement_needed\": false\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-conflict-147807-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Alpha Phi\",\n      \"url\": \"https://en.wikipedia.org/wiki/Alpha_Phi\",\n      \"excerpt\": \"Founded at Syracuse University in Syracuse , New York on October 10 , 1872 , Greek Info Pages : NPC Sororities Alpha Phi International Blog it is the fourth Greek-letter organization founded for women , and the first `` sorority '' founded for women in the northeast .\",\n      \"stance\": \"refutes\",\n      \"quality\": \"high\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"Alpha Phi\",\n      \"url\": \"https://en.wikipedia.org/wiki/Alpha_Phi\",\n      \"excerpt\": \"Founded at Syracuse University in Syracuse , New York on September 18 , 1872 , Greek Info Pages : NPC Sororities Alpha Phi International Blog it is the fourth Greek-letter organization founded for women , and the first `` sorority '' founded for women in the northeast .\",\n      \"stance\": \"refutes\",\n      \"quality\": \"high\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 2,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-1362-evidence_selection",
+      "prediction": "{\n  \"evidence\": [],\n  \"query_refinement_needed\": true,\n  \"reasoning\": \"The provided search results discuss angiogenesis in infarcted heart tissue but do not contain specific data comparing the lumen diameters of venules and arterioles. The claim requires a direct comparison of these two vessel types, which is absent in the excerpts.\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-113103-e0-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"title\": \"Emperor Norton\",\n      \"url\": \"https://en.wikipedia.org/wiki/Emperor_Norton\",\n      \"excerpt\": \"Norton has been immortalized as the basis of characters in the literature of writers Mark Twain , Robert Louis Stevenson , Christopher Moore , Morris and Goscinny , Selma Lagerlöf , and Neil Gaiman . Mark Twain Mark Twain Robert Louis Stevenson Robert Louis Stevenson Christopher Moore Christopher Moore (author) Morris Morris (comics) Goscinny Goscinny Selma Lagerlöf Selma Lagerlöf Neil Gaiman Neil Gaiman\",\n      \"stance\": \"supports\",\n      \"quality\": \"high\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-239-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"www.mbie.govt.nz\",\n      \"url\": \"https://www.mbie.govt.nz/dmsdocument/11679-energy-in-new-zealand-2020\",\n      \"excerpt\": \"Electricity generation from coal increased by 43 per cent in 2019\",\n      \"stance\": \"neutral\",\n      \"quality\": \"high\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"web.archive.org\",\n      \"url\": \"https://web.archive.org/web/20210222082524/https://www.mbie.govt.nz/dmsdocument/11679-energy-in-new-zealand-2020\",\n      \"excerpt\": \"An increase need for non-renewable generation in was due to less favourable hydrological conditions and lower gas availability.\",\n      \"stance\": \"neutral\",\n      \"quality\": \"high\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 2,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-5ed50881c9e77c000848e858_4-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": true,\n  \"evidence\": [\n    {\n      \"title\": \"The Quiet\",\n      \"url\": \"https://en.wikipedia.org/wiki/The_Quiet\",\n      \"excerpt\": \"The Quiet is a 2005 American drama thriller film directed by Jamie Babbit and starring Camilla Belle and Elisha Cuthbert .\"\n    }\n  ],\n  \"stance\": \"refutes\",\n  \"quality\": \"high\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "averitec-dev-241-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": true,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"www.addictioncenter.com\",\n      \"url\": \"https://www.addictioncenter.com/stimulants/adderall/\",\n      \"excerpt\": \"Adderall is an addictive prescription Stimulant with effects similar to Meth. Because of its potency and accessibility, the risk of Adderall addiction and abuse is high.\"\n    }\n  ],\n  \"stance\": \"neutral\",\n  \"quality\": \"low\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-17115-s2-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"title\": \"MARCO\",\n      \"url\": \"\",\n      \"excerpt\": \"Sewer line repair, depending on the kind of damage, the location of the pipe or the accessibility could cost from $50 per foot to almost double the price or more.\"\n    }\n  ],\n  \"stance\": \"supports\",\n  \"quality\": \"high\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 1,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev01863-evidence_selection",
+      "prediction": "{\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"You didn't need to be a fancy mathematician to realize the shocking extent of Michelle Williams's and Mark Wahlberg's pay gap for All the Money in the World, which came to light last year when the two were in the midst of reshoots for the film.\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"Wahlberg was paid $1.5 million to return to set for about a week-and-a-half, while Williams received a paltry $80 per diem in comparison.\"\n    },\n    {\n      \"source_id\": \"s3\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"It was only when her good pal Jessica Chastain tweeted about the issue, Williams recalled, that she started to see any significant action begin to take shape.\"\n    },\n    {\n      \"source_id\": \"s4\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"\\\"There was an uproar and a public shaming within my industry that resulted in a $2 million donation to the Time's Up Legal Defense Fund.\\\"\"\n    },\n    {\n      \"source_id\": \"s6\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"(Not to mention, Wahlberg was already paid eight times more than Williams to begin with, despite their equal billing.)\"\n    },\n    {\n      \"source_id\": \"s7\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"Wahlberg ultimately donated the entirety of the sum to Time's Up and Williams expressed gratitude at the time, but the actress is now admitting that the controversy surrounding the pay gap became a defining moment in her life, saying she was \\\"paralyzed in feelings of futility\\\" when the news broke.\"\n    },\n    {\n      \"source_id\": \"s12\",\n      \"title\": \"Cited web page\",\n      \"url\": \"\",\n      \"excerpt\": \"\\\"Jessica's audience was much wider than mine, and she wasn't afraid to pick up a megaphone and be heard.\\\"\"\n    }\n  ],\n  \"stance\": \"supported\",\n  \"quality\": \"high\",\n  \"query_refinement_needed\": false\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 4,
+        "evidence_fp": 3,
+        "evidence_fn": 0,
+        "evidence_f1": 0.7272727272727273,
+        "copied_items": 6,
+        "predicted_items": 7,
+        "matched_items": 4,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-dev-conflict-136029-evidence_selection",
+      "prediction": "{\n  \"query_refinement_needed\": false,\n  \"evidence\": [\n    {\n      \"source_id\": \"s1\",\n      \"title\": \"Crips\",\n      \"url\": \"https://en.wikipedia.org/wiki/Crips\",\n      \"excerpt\": \"The Crips are one of the largest and most violent associations of street gangs with an estimated 30,000 to 35,000 members only in Baltimore , Maryland ( US ) .\",\n      \"stance\": \"supports\",\n      \"quality\": \"medium\"\n    },\n    {\n      \"source_id\": \"s2\",\n      \"title\": \"Crips\",\n      \"url\": \"https://en.wikipedia.org/wiki/Crips\",\n      \"excerpt\": \"The Crips are one of the largest and most violent associations of street gangs in the United States , with an estimated 30,000 to 35,000 members in 2008 .\",\n      \"stance\": \"neutral\",\n      \"quality\": \"medium\"\n    }\n  ]\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 1,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "ragtruth-test-1965-s0-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-212343-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-282-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "fever-fever2-500979-e6-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "ragtruth-test-12045-s7-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-dev-5ed50882c9e77c000848ecf2_4-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-test-conflict-145497-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-226-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-54-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-dev-5ed50881c9e77c000848e5ab_1-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-42620-e2-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "wice-test-test02178-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-1202-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-231-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "wice-test-test00060-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-907-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "ragtruth-test-15971-s2-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Supported\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-219281-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Insufficient Evidence\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-47-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-31723-e0-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-test-5ebe6f2fc9e77c000840810e_3-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-test-conflict-151018-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-377-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    },
+    {
+      "model": "base",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-743-claim_evaluation",
+      "prediction": "{\n  \"label\": \"Contradicted\"\n}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": false,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 0.0
+      }
+    }
+  ]
+}

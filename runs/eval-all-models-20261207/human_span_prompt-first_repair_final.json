@@ -1,0 +1,473 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 0.9583,
+      "strict_schema_rate": 0.9583,
+      "exact_json_rate": 0.25,
+      "claim_micro_f1": 0.3429,
+      "no_claim_examples": 6,
+      "no_claim_false_positive_rate": 0.1667,
+      "no_claim_accuracy": 0.8333
+    }
+  },
+  "predictions": [
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5082-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"A weak Coronal Mass Ejection (CME) hit Earth on October 20-21, 2023, resulting in an unexpected Northern Lights display across several states in the Midwest and Northern Plains.\",\"context\":\"Northern Lights display on October 20-21, 2023.\"},{\"claim_id\":\"c2\",\"claim_text\":\"This CME had slower solar wind speeds and was weaker in nature, causing many Aurora hunters to miss it due to the lack of the usual spike signal.\",\"context\":\"Northern Lights display on October 20-21, 2023.\"},{\"claim_id\":\"c3\",\"claim_text\":\"The Northern Lights became visible due to an alignment of solar energy with Earth's magnetic field, and a gap in satellite data.\",\"context\":\"Northern Lights display on October 20-21, 2023.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-152-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"If you have a nosebleed, you should follow these steps:\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Stay calm and sit down with your head tilted forward.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Breathe through your mouth during this time.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"If the bleeding continues, repeat the process for another 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c7\", \"claim_text\": \"Avoid blowing your nose or picking at any clots that may have formed.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c8\", \"claim_text\": \"Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c9\", \"claim_text\": \"If the bleeding persists for more than 20-30 minutes, seek medical attention.\", \"context\": \"What should you do if you have a nosebleed?\"}, {\"claim_id\": \"c10\", \"claim_text\": \"Remember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\", \"context\": \"What should you do if you have a nosebleed?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 9,
+        "claim_fp": 1,
+        "claim_fn": 8,
+        "claim_f1": 0.6666666666666666,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03508-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Sharon gained custody of their minor child Ashley.\", \"context\": \"George W. Bush. Personal life.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Ashley was estranged from her father for a while.\", \"context\": \"George W. Bush. Personal life.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 9,
+        "claim_f1": 0.3076923076923077,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-352-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-27-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"FBI charges Philadelphia woman with attempting to join ISIS after purchasing electronic visa for Turkey.\",\"context\":\"{\"source\":\"web\"},{\"claim_id\":\"c2\",\"claim_text\":\"Keonna Thomas, 30, also known as \\\"Young Lioness\\\" and \\\"Fatayat Al Khilafah,\\\" made numerous social media posts expressing desire to fight for ISIS.\",\"context\":\"{\"source\":\"web\"},{\"claim_id\":\"c3\",\"claim_text\":\"She could face 15 years in prison.\",\"context\":\"{\"source\":\"web\"},{\"claim_id\":\"c4\",\"claim_text\":\"Three women have been arrested this week on terror charges, including two in New York who were accused of planning to build an explosive device for attacks in the US.\",\"context\":\"{\"source\":\"web\"}\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-110-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The most valuable NFT ever sold is a digital artwork called \\\"Everydays: The First 5000 Days\\\" by the artist Beeple, which sold for $69 million at a Christie's auction in March 2021.\",\"context\":\"What is the most valuable Non-fungible Token (NFT?)\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev01662-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\",\"context\":\"Seminole National Museum.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 10,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-918-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-17255-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Gross motor skills: Running, pouring, and carrying water helps develop physical coordination and strength.\", \"context\": \"Water play. Benefits.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Science: Children learn about buoyancy, density, and other scientific principles by observing how different objects float and sink in water.\", \"context\": \"Water play. Benefits.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Math: Measuring water and comparing quantities helps children understand mathematical concepts such as volume, capacity, and fractions.\", \"context\": \"Water play. Benefits.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Creativity: Water play encourages imaginative play, allowing children to experiment, explore, and express themselves through movement and sound.\", \"context\": \"Water play. Benefits.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Problem-solving: Water play presents various challenges, such as building dams, creating currents, and mixing colors, which help children develop critical thinking and problem-solving skills.\", \"context\": \"Water play. Benefits.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Children learn various skills and concepts through water play, including: Collaboration: Water play often involves group activities, fostering teamwork, communication, and social skills.\", \"context\": \"Water play. Benefits.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 6,
+        "claim_fn": 6,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-179-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\", \"context\": \"Q&A pair.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02478-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"In 2019 during Star Wars Celebration, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\" through mo-cap performance.\",\"context\":\"...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 15,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-603-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15130-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"1. Check the French White Pages (in English): You can use the website pagesjaunes.fr to search for people in France. To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\", \"context\": \"How to find someone in France?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"2. Use the nom field to enter the last name of the person you are looking for, and you can also include their first name in the prenom field.\", \"context\": \"How to find someone in France?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"3. Provide address information, if known, in the ou section to refine your search.\", \"context\": \"How to find someone in France?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"4. Click \\\"trouver\\\" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.\", \"context\": \"How to find someone in France?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Note that the effectiveness of these methods may depend on how up-to-date the information in the white pages is and whether the person you are looking for has listed their contact information publicly.\", \"context\": \"How to find someone in France?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 4,
+        "claim_fn": 6,
+        "claim_f1": 0.16666666666666666,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-107-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The third sentence of the Gettysburg Address is: \\\"We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.\\\"\", \"context\":\"Question: What is the third sentence of the Gettysburg Address?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03394-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Jackson began suffering from severe depression and anxiety, leading her to chronicle the experience in her sixth album, \\\"The Velvet Rope,\\\" released October 1997.\",\"context\":\"Britney Spears. Personal life.:Mental health.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2642-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\", \"context\": \"How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\", \"context\": \"How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial.\", \"context\": \"How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health.\", \"context\": \"How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Overall, the author's use of language and the research behind the statement makes it persuasive.\", \"context\": \"How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 5,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5060-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Governor Gavin Newsom has appointed Laphonza Butler, a Maryland resident and president of EMILY's List, to the seat left vacant by the late Senator Dianne Feinstein.\",\"context\":\"2024 California Senate election.\"},{\"claim_id\":\"c2\",\"claim_text\":\"Butler is the first Black lesbian to openly serve in the US Senate.\",\"context\":\"2024 California Senate election.\"},{\"claim_id\":\"c3\",\"claim_text\":\"She has a background in labor and previously served as an advisor to Kamala Harris' presidential campaign.\",\"context\":\"2024 California Senate election.\"},{\"claim_id\":\"c4\",\"claim_text\":\"Her appointment is effective immediately, and she will serve until the next regularly scheduled election in November 2024.\",\"context\":\"2024 California Senate election.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-184-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"According to the Gini coefficient, which is a measure of income inequality, the United States has a higher level of income inequality than many other developed countries, such as Canada, Australia, and most European countries.\", \"context\": \"US incomes. Income inequality.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"However, the US has a lower level of income inequality than some developing countries, such as Brazil, South Africa, and India.\", \"context\": \"US incomes. Income inequality.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test04456-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"She also played one of the three leads in black comedy drama \\\"Avengers Social Club\\\".\", \"context\":\"Mi-ran Ra. Career.\"},{\"claim_id\":\"c2\",\"claim_text\":\"The drama drew high ratings.\", \"context\":\"Mi-ran Ra. Career.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 13,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-647-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15902-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Based on the given passages, a transistor is an electronic component made of semiconductor material with at least three terminals for connection to an external circuit.\", \"context\": \"Transistor. Abstract.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"It functions as an amplifier or a switch depending on the flow of electrons through its base.\", \"context\": \"Transistor. Abstract.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"When working as an amplifier, it takes in a small electric current at one end and produces a larger electric current at the other.\", \"context\": \"Transistor. Abstract.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The flow of electrons is controlled by using a small amount of electricity to turn a valve-like structure in the transistor.\", \"context\": \"Transistor. Abstract.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"In its off state, the holes in the base act as a barrier, preventing any significant current flow from the emitter to the collector.\", \"context\": \"Transistor. Abstract.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Transistors can have common-emitter configuration where collector current is approximately β times the base current.\", \"context\": \"Transistor. Abstract.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-240-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time.\",\"context\":\"Question: On average, how many stars are formed each year in the Milky Way?\"},{\"claim_id\":\"c2\",\"claim_text\":\"However, it is generally thought that the Milky Way produces about one new star per year on average.\",\"context\":\"Question: On average, how many stars are formed each year in the Milky Way?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02199-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Workshops are low-cost or free-of-charge.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Workshops include art-making and music lessons.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Workshops include Afro-Puerto Rican drum classes offered by Jose \\\"Dr. Drum\\\" Ortiz.\", \"context\": \"Andrew Freedman Home. History.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 2,
+        "claim_fn": 11,
+        "claim_f1": 0.13333333333333333,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_repair_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1057-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    }
+  ]
+}

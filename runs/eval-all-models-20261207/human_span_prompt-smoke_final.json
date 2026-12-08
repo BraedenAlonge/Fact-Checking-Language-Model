@@ -1,0 +1,473 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 0.875,
+      "strict_schema_rate": 0.875,
+      "exact_json_rate": 0.125,
+      "claim_micro_f1": 0.2525,
+      "no_claim_examples": 6,
+      "no_claim_false_positive_rate": 0.5,
+      "no_claim_accuracy": 0.5
+    }
+  },
+  "predictions": [
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5082-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"A weak Coronal Mass Ejection (CME) hit Earth on October 20-21, 2023, resulting in an unexpected Northern Lights display across several states in the Midwest and Northern Plains.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"This CME had slower solar wind speeds and was weaker in nature, causing many Aurora hunters to miss it due to the lack of the usual spike signal.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"The Northern Lights became visible due to an alignment of solar energy with Earth's magnetic field, and a gap in satellite data.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-152-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"If you have a nosebleed, you should follow these steps:\",\"context\":\"If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1. Stay calm and sit down with your head tilted forward.\\n2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\\n3. Breathe through your mouth during this time.\\n4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\\n5. If the bleeding continues, repeat the process for another 10-15 minutes.\\n6. Avoid blowing your nose or picking at any clots that may have formed.\\n7. Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\\n8. If the bleeding persists for more than 20-30 minutes, seek medical attention.\\n\\n\\n\\nRemember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\"},{\"claim_id\":\"c2\",\"claim_text\":\"Stay calm and sit down with your head tilted forward.\",\"context\":\"1. Stay calm and sit down with your head tilted forward.\\n2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\\n3. Breathe through your mouth during this time.\\n4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\\n5. If the bleeding continues, repeat the process for another 10-15 minutes.\\n6. Avoid blowing your nose or picking at any clots that may have formed.\\n7. Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\\n8. If the bleeding persists for more than 20-30 minutes, seek medical attention.\\n\\n\\n\\nRemember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\"},{\"claim_id\":\"c3\",\"claim_text\":\"Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\",\"context\":\"1. Stay calm and sit down with your head tilted forward.\\n2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\\n3. Breathe through your mouth during this time.\\n4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\\n5. If the bleeding continues, repeat the process for another 10-15 minutes.\\n6. Avoid blowing your nose or picking at any clots that may have formed.\\n7. Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\\n8. If the bleeding persists for more than 20-30 minutes, seek medical attention.\\n\\n\\n\\nRemember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\"},{\"claim_id\":\"c4\",\"claim_text\":\"Breathe through your mouth during this time.\",\"context\":\"1. Stay calm and sit down with your head tilted forward.\\n2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\\n3. Breathe through your mouth during this time.\\n4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\\n5. If the bleeding continues, repeat the process for another 10-15 minutes.\\n6. Avoid blowing your nose or picking at any clots that may have formed.\\n7. Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\\n8. If the bleeding persists for more than 20-30 minutes, seek medical attention.\\n\\n\\n\\nRemember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\"},{\"claim_id\":\"c5\",\"claim_text\":\"After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\",\"context\":\"1. Stay calm and sit down with your head tilted forward.\\n2. Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\\n3. Breathe through your mouth during this time.\\n4. After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\\n5. If the bleeding continues, repeat the process for another 10-15 minutes.\\n6. Avoid blowing your nose or picking at any",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 17,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03508-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years.\",\"context\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years. The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989). The couple divorced in April 2003. Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\\nSharon gained custody of their minor child Ashley, who for a while was estranged from her father.\"},{\"claim_id\":\"c2\",\"claim_text\":\"The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989).\",\"context\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years. The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989). The couple divorced in April 2003. Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\\nSharon gained custody of their minor child Ashley, who for a while was estranged from her father.\"},{\"claim_id\":\"c3\",\"claim_text\":\"The couple divorced in April 2003.\",\"context\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years. The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989). The couple divorced in April 2003. Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\\nSharon gained custody of their minor child Ashley, who for a while was estranged from her father.\"},{\"claim_id\":\"c4\",\"claim_text\":\"Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\",\"context\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years. The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989). The couple divorced in April 2003. Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\\nSharon gained custody of their minor child Ashley, who for a while was estranged from her father.\"},{\"claim_id\":\"c5\",\"claim_text\":\"Sharon gained custody of their minor child Ashley, who for a while was estranged from her father.\",\"context\":\"Bush was married to Sharon Bush (born May 19, 1952) for 23 years. The couple have three children: Lauren Pierce Bush (born June 25, 1984), Pierce Mallon Bush (born March 11, 1986) and Ashley Walker Bush (born February 7, 1989). The couple divorced in April 2003. Bush's divorce deposition gained public attention when he admitted to several sexual encounters in Thailand and Hong Kong.\\nSharon gained custody of their minor child Ashley, who for a while was estranged from her father.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 5,
+        "claim_fn": 11,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-352-claim_extraction",
+      "prediction": "{\"claims\":[]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-27-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"FBI charges Philadelphia woman with attempting to join ISIS after purchasing electronic visa for Turkey.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"Keonna Thomas, 30, also known as \\\"Young Lioness\\\" and \\\"Fatayat Al Khilafah,\\\" made numerous social media posts expressing desire to fight for ISIS.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"She could face 15 years in prison.\",\"context\":\"\"},{\"claim_id\":\"c4\",\"claim_text\":\"Three women have been arrested this week on terror charges, including two in New York who were accused of planning to build an explosive device for attacks in the US.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-110-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The most valuable NFT ever sold is a digital artwork called \\\"Everydays: The First 5000 Days\\\" by the artist Beeple, which sold for $69 million at a Christie's auction in March 2021.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev01662-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The Seminole National Museum opened in 1974\",\"context\":\"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma. It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934. It operates as a non-profit organization, and does not charge an admission fee to visitors. The building has expanded from the original 1,800 square feet (170 m) to 4,000 square feet (370 m) and includes display space, a research library, an arts and crafts center, an art gallery, a small office and a gift shop. The museum offers educational courses both on site and on the road (both in Oklahoma and in other parts of the United States.\\nThe museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\"},{\"claim_id\":\"c2\",\"claim_text\":\"It is housed in a native stone building that initially served as the Wewoka Community Center\",\"context\":\"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma. It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934. It operates as a non-profit organization, and does not charge an admission fee to visitors. The building has expanded from the original 1,800 square feet (170 m) to 4,000 square feet (370 m) and includes display space, a research library, an arts and crafts center, an art gallery, a small office and a gift shop. The museum offers educational courses both on site and on the road (both in Oklahoma and in other parts of the United States.\\nThe museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\"},{\"claim_id\":\"c3\",\"claim_text\":\"after it was built by the Works Progress Administration (WPA) in 1934\",\"context\":\"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma. It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934. It operates as a non-profit organization, and does not charge an admission fee to visitors. The building has expanded from the original 1,800 square feet (170 m) to 4,000 square feet (370 m) and includes display space, a research library, an arts and crafts center, an art gallery, a small office and a gift shop. The museum offers educational courses both on site and on the road (both in Oklahoma and in other parts of the United States.\\nThe museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\"},{\"claim_id\":\"c4\",\"claim_text\":\"It operates as a non-profit organization\",\"context\":\"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma. It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934. It operates as a non-profit organization, and does not charge an admission fee to visitors. The building has expanded from the original 1,800 square feet (170 m) to 4,000 square feet (370 m) and includes display space, a research library, an arts and crafts center, an art gallery, a small office and a gift shop. The museum offers educational courses both on site and on the road (both in Oklahoma and in other parts of the United States.\\nThe museum estimates that it has had over half a million visitors from every state in the U.S. and over 100 other countries, since its opening.\"},{\"claim_id\":\"c5\",\"claim_text\":\"and does not charge an admission fee to visitors\",\"context\":\"The Seminole National Museum opened in 1974, after about ten years of planning by the Seminole community in Oklahoma. It is housed in a native stone building that initially served as the Wewoka Community Center, after it was built by the Works Progress Administration (WPA) in 1934. It operates as a non-profit",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 10,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-918-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Power tools (drills, saws, etc.)\",\"context\":\"1. Power tools (drills, saws, etc.)\"},{\"claim_id\":\"c2\",\"claim_text\":\"Nails, screws, and other hardware supplies\",\"context\":\"2. Nails, screws, and other hardware supplies\"},{\"claim_id\":\"c3\",\"claim_text\":\"Paint and painting supplies\",\"context\":\"3. Paint and painting supplies\"},{\"claim_id\":\"c4\",\"claim_text\":\"Lumber and building materials\",\"context\":\"4. Lumber and building materials\"},{\"claim_id\":\"c5\",\"claim_text\":\"Plumbing materials (pipes, fittings, valves, etc.)\",\"context\":\"5. Plumbing materials (pipes, fittings, valves, etc.)\"},{\"claim_id\":\"c6\",\"claim_text\":\"Electrical supplies (wiring, switches, outlets, etc.)\",\"context\":\"6. Electrical supplies (wiring, switches, outlets, etc.)\"},{\"claim_id\":\"c7\",\"claim_text\":\"Security systems (locks, alarms, etc.)\",\"context\":\"7. Security systems (locks, alarms, etc.)\"},{\"claim_id\":\"c8\",\"claim_text\":\"Lawn and garden supplies (mowers, fertilizers, etc.)\",\"context\":\"8. Lawn and garden supplies (mowers, fertilizers, etc.)\"},{\"claim_id\":\"c9\",\"claim_text\":\"Safety gear (gloves, goggles, hard hats, etc.)\",\"context\":\"9. Safety gear (gloves, goggles, hard hats, etc.)\"},{\"claim_id\":\"c10\",\"claim_text\":\"Household appliances (dishwashers, stoves, refrigerators, etc.)\",\"context\":\"10. Household appliances (dishwashers, stoves, refrigerators, etc.)\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 10,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-17255-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Children learn various skills and concepts through water play, including:\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 6,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-179-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\",\"context\":\"Answer: The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02478-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"ComiCon 2007 saw the premiere of the teaser trailer for \\\"Descendants\\\".\",\"context\":\"ComiCon 2007 saw the premiere of the teaser trailer for \\\"Descendants\\\", another comic book adaptation based on an independent comic by writer Joey Andrade.\"},{\"claim_id\":\"c2\",\"claim_text\":\"Descendants is a comic book adaptation based on an independent comic by writer Joey Andrade.\",\"context\":\"ComiCon 2007 saw the premiere of the teaser trailer for \\\"Descendants\\\", another comic book adaptation based on an independent comic by writer Joey Andrade.\"},{\"claim_id\":\"c3\",\"claim_text\":\"Park appeared as Edgar in the fourth season of the television series \\\"Heroes\\\".\",\"context\":\"Park appeared as Edgar in the fourth season of the television series \\\"Heroes\\\".\"},{\"claim_id\":\"c4\",\"claim_text\":\"Park was included in the motion capture team of the 2008 James Bond video game adaptation of \\\"Quantum of Solace\\\".\",\"context\":\"Park was also included in the motion capture team of the 2008 James Bond video game adaptation of \\\"Quantum of Solace\\\".\"},{\"claim_id\":\"c5\",\"claim_text\":\"In the comic book-styled film \\\"Hellbinders\\\", Park plays a soulless mercenary.\",\"context\":\"In the comic book-styled film \\\"Hellbinders\\\", he plays a soulless mercenary who, along with an elite assassin (Johnny Yong Bosch) and the last remaining member of the long dead Knights Templar, Esteban Cueto, must overcome their innate mistrust of each other and join forces to defeat Legion before it opens the gates of hell itself and overruns the entire world.\"},{\"claim_id\":\"c6\",\"claim_text\":\"In the comic book-styled film \\\"Hellbinders\\\", Park plays a soulless mercenary who, along with an elite assassin (Johnny Yong Bosch) and the last remaining member of the long dead Knights Templar, Esteban Cueto, must overcome their innate mistrust of each other and join forces to defeat Legion before it opens the gates of hell itself and overruns the entire world.\",\"context\":\"In the comic book-styled film \\\"Hellbinders\\\", he plays a soulless mercenary who, along with an elite assassin (Johnny Yong Bosch) and the last remaining member of the long dead Knights Templar, Esteban Cueto, must overcome their innate mistrust of each other and join forces to defeat Legion before it opens the gates of hell itself and overruns the entire world.\"},{\"claim_id\":\"c7\",\"claim_text\":\"Park narrated on 26 February 2010 the introduction of The FireBreather, a car from Classic Design Concepts in Detroit Autorama 2010, which appears in Park's supernatural thriller \\\"Jinn\\\".\",\"context\":\"Park narrated on 26 February 2010 the introduction of The FireBreather, a car from Classic Design Concepts in Detroit Autorama 2010, which appears in Park's supernatural thriller \\\"Jinn\\\".\"},{\"claim_id\":\"c8\",\"claim_text\":\"In 2011, Park guest starred in the TV series \\\"Nikita\\\" as the London Guardian, Brendan.\",\"context\":\"In 2011, Park guest starred in the TV series \\\"Nikita\\\" as the London Guardian, Brendan.\"},{\"claim_id\":\"c9\",\"claim_text\":\"Park reprised his role in \\\"Solo: A Star Wars Story\\\" (2018), as Darth Maul with Sam Witwer providing the voice.\",\"context\":\"He reprised his role in \\\"Solo: A Star Wars Story\\\" (2018), as Darth Maul with Sam Witwer providing the voice.\"},{\"claim_id\":\"c10\",\"claim_text\":\"In 2019 during Star Wars Celebration, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\" through mo-cap performance.\",\"context\":\"In 2019 during Star Wars Celebration, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\" through mo-cap performance.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 9,
+        "claim_fn": 14,
+        "claim_f1": 0.08,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-603-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"I hope this message finds you cheerful and happy.\",\"context\":\"I hope this message finds you cheerful and happy. I have a surprise for you that I think will make your day even better. Want to catch up over coffee and talk about it?\\n\\nLet me know if you're available soon and we'll make it happen.\\n\\nLooking forward to seeing you!\\n\\nBest,\\n\\n[Your Name]\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15130-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"You can use the website pagesjaunes.fr to search for people in France.\",\"context\":\"1. Check the French White Pages (in English): You can use the website pagesjaunes.fr to search for people in France. To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\"},{\"claim_id\":\"c2\",\"claim_text\":\"To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\",\"context\":\"1. Check the French White Pages (in English): You can use the website pagesjaunes.fr to search for people in France. To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\"},{\"claim_id\":\"c3\",\"claim_text\":\"You can also include their first name in the prenom field.\",\"context\":\"2. Use the nom field to enter the last name of the person you are looking for, and you can also include their first name in the prenom field.\"},{\"claim_id\":\"c4\",\"claim_text\":\"Provide address information, if known, in the ou section to refine your search.\",\"context\":\"3. Provide address information, if known, in the ou section to refine your search.\"},{\"claim_id\":\"c5\",\"claim_text\":\"Click \\\"trouver\\\" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.\",\"context\":\"4. Click \\\"trouver\\\" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.\"},{\"claim_id\":\"c6\",\"claim_text\":\"The effectiveness of these methods may depend on how up-to-date the information in the white pages is and whether the person you are looking for has listed their contact information publicly.\",\"context\":\"Note that the effectiveness of these methods may depend on how up-to-date the information in the white pages is and whether the person you are looking for has listed their contact information publicly.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 3,
+        "claim_fn": 4,
+        "claim_f1": 0.46153846153846156,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-107-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The third sentence of the Gettysburg Address is:\",\"context\":\"The third sentence of the Gettysburg Address is: \\\"We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.\\\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03394-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Jackson began suffering from severe depression and anxiety\",\"context\":\"Jackson began suffering from severe depression and anxiety, leading her to chronicle the experience in her sixth album, \"The Velvet Rope,\" released October 1997.\"},{\"claim_id\":\"c2\",\"claim_text\":\"leading her to chronicle the experience in her sixth album, \"The Velvet Rope,\" released October 1997.\",\"context\":\"Jackson began suffering from severe depression and anxiety, leading her to chronicle the experience in her sixth album, \"The Velvet Rope,\" released October 1997.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2642-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\", \"context\":\"Answer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\",\"context\":\"Answer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels. This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\"},{\"claim_id\":\"c3\",\"claim_text\":\"Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial.\",\"context\":\"Answer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels. This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution. Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial.\"},{\"claim_id\":\"c4\",\"claim_text\":\"Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health.\",\"context\":\"Answer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels. This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution. Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial. Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health.\"},{\"claim_id\":\"c5\",\"claim_text\":\"Overall, the author's use of language and the research behind the statement makes it persuasive.\",\"context\":\"Answer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels. This phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution. Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial. Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health. Overall, the author's use of language and the research behind the statement makes it persuasive.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 5,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5060-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Governor Gavin Newsom has appointed Laphonza Butler, a Maryland resident and president of EMILY's List, to the seat left vacant by the late Senator Dianne Feinstein.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"Butler is the first Black lesbian to openly serve in the US Senate.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"She has a background in labor and previously served as an advisor to Kamala Harris' presidential campaign.\",\"context\":\"\"},{\"claim_id\":\"c4\",\"claim_text\":\"Her appointment is effective immediately, and she will serve until the next regularly scheduled election in November 2024.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-184-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"According to the Gini coefficient, which is a measure of income inequality, the United States has a higher level of income inequality than many other developed countries, such as Canada, Australia, and most European countries.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"However, the US has a lower level of income inequality than some developing countries, such as Brazil, South Africa, and India.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test04456-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"Before making her film debut in \\\"Lady Vengeance\\\" (2005), Ra Mi-ran spent years acting in theatre.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"Afterwards, she appeared in more than 40 films but did not receive acclaim or public recognition until she starred in \\\"Dancing Queen\\\" (2012), with one review calling her \\\"the standout\\\" as the protagonist's best friend and hairdresser.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"She is most prolific as a supporting actress, notably in Lee Joon-ik's \\\"Hope\\\" (2013), for which her portrayal of a young boy's mother won Best Supporting Actress at the 34th Blue Dragon Film Awards; as well as \\\"The Himalayas\\\" (2015), for which she won Best Supporting Actress at the 52nd Baeksang Arts Awards.\",\"context\":\"\"},{\"claim_id\":\"c4\",\"claim_text\":\"She was also noted as a scene stealer in the hit cable drama \\\"Reply 1988\\\" (2015).\",\"context\":\"\"},{\"claim_id\":\"c5\",\"claim_text\":\"Ra was also praised in her leading role as a North Korean defector in Jeon Kyu-hwan's indie \\\"Dance Town\\\" (2011), with \\\"Variety\\\" calling it \\\"riveting\\\" and \\\"a landmark performance\\\".\",\"context\":\"\"},{\"claim_id\":\"c6\",\"claim_text\":\"She also played one of the three leads in black comedy drama \\\"Avengers Social Club\\\", which drew high ratings.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 6,
+        "claim_fn": 13,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-647-claim_extraction",
+      "prediction": "{\"claims\":[]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15902-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"a transistor is an electronic component made of semiconductor material with at least three terminals for connection to an external circuit.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"It functions as an amplifier or a switch depending on the flow of electrons through its base.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"When working as an amplifier, it takes in a small electric current at one end and produces a larger electric current at the other.\",\"context\":\"\"},{\"claim_id\":\"c4\",\"claim_text\":\"The flow of electrons is controlled by using a small amount of electricity to turn a valve-like structure in the transistor.\",\"context\":\"\"},{\"claim_id\":\"c5\",\"claim_text\":\"In its off state, the holes in the base act as a barrier, preventing any significant current flow from the emitter to the collector.\",\"context\":\"\"},{\"claim_id\":\"c6\",\"claim_text\":\"Transistors can have common-emitter configuration where collector current is approximately β times the base current.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 5,
+        "claim_fp": 1,
+        "claim_fn": 1,
+        "claim_f1": 0.8333333333333334,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-240-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time.\",\"context\":\"Question: On average, how many stars are formed each year in the Milky Way? Answer: It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time. However, it is generally thought that the Milky Way produces about one new star per year on average. This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\"},{\"claim_id\":\"c2\",\"claim_text\":\"However, it is generally thought that the Milky Way produces about one new star per year on average.\",\"context\":\"Question: On average, how many stars are formed each year in the Milky Way? Answer: It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time. However, it is generally thought that the Milky Way produces about one new star per year on average. This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\"},{\"claim_id\":\"c3\",\"claim_text\":\"This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\",\"context\":\"Question: On average, how many stars are formed each year in the Milky Way? Answer: It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time. However, it is generally thought that the Milky Way produces about one new star per year on average. This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 3,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02199-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"The Andrew Freedman Home was named a New York City Designated Landmark in 1992.\",\"context\":\"\"},{\"claim_id\":\"c2\",\"claim_text\":\"As of 2012, the Andrew Freedman Home serves as a daycare center and event space.\",\"context\":\"\"},{\"claim_id\":\"c3\",\"claim_text\":\"On April 4, 2012 No Longer Empty opened \\\"This Side of Paradise\", \"context\":\"\"},{\"claim_id\":\"c4\",\"claim_text\":\"\\\"This Side of Paradise\\\" was an exhibition of artworks in various mediums including photography, video projections and installations.\",\"context\":\"\"},{\"claim_id\":\"c5\",\"claim_text\":\"Artists such as photographer Sylvia Plachy and graffiti artist Daze showed work relating to the history of the Home and addressing themes like immigration and memory.\",\"context\":\"\"},{\"claim_id\":\"c6\",\"claim_text\":\"Since \\\"This Side of Paradise\\\", Andrew Freedman Home Director Walter Puryear has offered an Artist In Residency program.\",\"context\":\"\"},{\"claim_id\":\"c7\",\"claim_text\":\"Resident Artists have included DJ Kool Herc, Aaron Lazansky, Melissa Calderón, fiber artist Valarie Irizarry, and Josue Guarionex.\",\"context\":\"\"},{\"claim_id\":\"c8\",\"claim_text\":\"AFH | AIR artists are awarded studio space and participate in group exhibitions in the Home's galleries.\",\"context\":\"\"},{\"claim_id\":\"c9\",\"claim_text\":\"Artists offer workshops to the local Bronx community, exchanging 20 hours of labor per month for AIR benefits.\",\"context\":\"\"},{\"claim_id\":\"c10\",\"claim_text\":\"Workshops are low-cost or free-of-charge and include art-making and music lessons, such as Afro-Puerto Rican drum classes offered by Jose \\\"Dr. Drum\\\" Ortiz.\",\"context\":\"\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 8,
+        "claim_fn": 10,
+        "claim_f1": 0.18181818181818182,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "smoke_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1057-claim_extraction",
+      "prediction": "{\"claims\":[]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    }
+  ]
+}

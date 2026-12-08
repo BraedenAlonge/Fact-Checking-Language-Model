@@ -78,7 +78,7 @@ class TinkerTaskModel:
 
     def __init__(
         self,
-        checkpoint: str = DEFAULT_CHECKPOINT,
+        checkpoint: str | None = DEFAULT_CHECKPOINT,
         *,
         base_model: str = "Qwen/Qwen3.5-4B",
         renderer_name: str = "qwen3_5_disable_thinking",
@@ -109,8 +109,10 @@ class TinkerTaskModel:
         )
         self._service.__enter__()
         try:
-            self._client = await self._service.create_sampling_client(
-                model_path=self.checkpoint
+            self._client = await (
+                self._service.create_sampling_client(model_path=self.checkpoint)
+                if self.checkpoint else
+                self._service.create_sampling_client(base_model=self.base_model)
             )
             if self.extraction_checkpoint and self.extraction_checkpoint != self.checkpoint:
                 self._extraction_client = await self._service.create_sampling_client(

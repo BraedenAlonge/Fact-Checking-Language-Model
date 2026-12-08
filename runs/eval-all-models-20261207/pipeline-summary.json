@@ -1,0 +1,371 @@
+{
+  "base": {
+    "passages": 9,
+    "extraction_errors": 7,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 0,
+      "matched_claims": 0,
+      "missed_claims": 14,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.0,
+    "claim_precision": null,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "no_claim_accuracy": 1.0
+  },
+  "smoke_final": {
+    "passages": 9,
+    "extraction_errors": 5,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 4,
+      "claim_processing_error": 3,
+      "unmatched_output": 1,
+      "matched_claims": 3,
+      "missed_claims": 11,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.21428571428571427,
+    "claim_precision": 0.75,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "no_claim_accuracy": 1.0
+  },
+  "first_pilot_final": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 28,
+      "unmatched_output": 14,
+      "wrong_verdict": 2,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 0
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.5,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 0.0
+  },
+  "first_repair_final": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 21,
+      "unmatched_output": 8,
+      "wrong_verdict": 2,
+      "correct_cited": 11,
+      "matched_claims": 13,
+      "missed_claims": 1,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.9285714285714286,
+    "claim_precision": 0.6190476190476191,
+    "correct_cited_verdict_rate": 0.7857142857142857,
+    "correct_resolution_rate": 0.7857142857142857,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000300": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 18,
+      "unmatched_output": 4,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "wrong_verdict": 2
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.7777777777777778,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000100": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 18,
+      "unmatched_output": 5,
+      "correct_cited": 10,
+      "matched_claims": 13,
+      "missed_claims": 1,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 2
+    },
+    "claim_recall": 0.9285714285714286,
+    "claim_precision": 0.7222222222222222,
+    "correct_cited_verdict_rate": 0.7142857142857143,
+    "correct_resolution_rate": 0.7142857142857143,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000200": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 18,
+      "unmatched_output": 5,
+      "correct_cited": 11,
+      "matched_claims": 13,
+      "missed_claims": 1,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 0.9285714285714286,
+    "claim_precision": 0.7222222222222222,
+    "correct_cited_verdict_rate": 0.7857142857142857,
+    "correct_resolution_rate": 0.7857142857142857,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000400": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 18,
+      "unmatched_output": 4,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.7777777777777778,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000100": {
+    "passages": 9,
+    "extraction_errors": 8,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 0,
+      "matched_claims": 0,
+      "missed_claims": 14,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 1
+    },
+    "claim_recall": 0.0,
+    "claim_precision": null,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "no_claim_accuracy": 0.5
+  },
+  "human_review_repair_final": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 19,
+      "unmatched_output": 6,
+      "correct_cited": 11,
+      "matched_claims": 13,
+      "missed_claims": 1,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 0.9285714285714286,
+    "claim_precision": 0.6842105263157895,
+    "correct_cited_verdict_rate": 0.7857142857142857,
+    "correct_resolution_rate": 0.7857142857142857,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000600": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 19,
+      "unmatched_output": 6,
+      "correct_cited": 11,
+      "matched_claims": 13,
+      "missed_claims": 1,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "wrong_verdict": 2
+    },
+    "claim_recall": 0.9285714285714286,
+    "claim_precision": 0.6842105263157895,
+    "correct_cited_verdict_rate": 0.7857142857142857,
+    "correct_resolution_rate": 0.7857142857142857,
+    "no_claim_accuracy": 1.0
+  },
+  "human_review_repair_000500": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 20,
+      "unmatched_output": 6,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "missing_accepted_citation": 1,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.7,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000300": {
+    "passages": 9,
+    "extraction_errors": 7,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 0,
+      "matched_claims": 0,
+      "missed_claims": 14,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.0,
+    "claim_precision": null,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000400": {
+    "passages": 9,
+    "extraction_errors": 6,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 2,
+      "matched_claims": 2,
+      "missed_claims": 12,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "correct_cited": 2
+    },
+    "claim_recall": 0.14285714285714285,
+    "claim_precision": 1.0,
+    "correct_cited_verdict_rate": 0.14285714285714285,
+    "correct_resolution_rate": 0.14285714285714285,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000200": {
+    "passages": 9,
+    "extraction_errors": 2,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 12,
+      "correct_cited": 9,
+      "matched_claims": 10,
+      "missed_claims": 4,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "unmatched_output": 2,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 0.7142857142857143,
+    "claim_precision": 0.8333333333333334,
+    "correct_cited_verdict_rate": 0.6428571428571429,
+    "correct_resolution_rate": 0.6428571428571429,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000500": {
+    "passages": 9,
+    "extraction_errors": 5,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 7,
+      "unmatched_output": 3,
+      "correct_cited": 3,
+      "matched_claims": 4,
+      "missed_claims": 10,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2,
+      "wrong_verdict": 1
+    },
+    "claim_recall": 0.2857142857142857,
+    "claim_precision": 0.5714285714285714,
+    "correct_cited_verdict_rate": 0.21428571428571427,
+    "correct_resolution_rate": 0.21428571428571427,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_000600": {
+    "passages": 9,
+    "extraction_errors": 6,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 4,
+      "unmatched_output": 2,
+      "correct_cited": 2,
+      "matched_claims": 2,
+      "missed_claims": 12,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.14285714285714285,
+    "claim_precision": 0.5,
+    "correct_cited_verdict_rate": 0.14285714285714285,
+    "correct_resolution_rate": 0.14285714285714285,
+    "no_claim_accuracy": 1.0
+  },
+  "extraction_repair_final": {
+    "passages": 9,
+    "extraction_errors": 6,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 4,
+      "unmatched_output": 2,
+      "correct_cited": 2,
+      "matched_claims": 2,
+      "missed_claims": 12,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 2
+    },
+    "claim_recall": 0.14285714285714285,
+    "claim_precision": 0.5,
+    "correct_cited_verdict_rate": 0.14285714285714285,
+    "correct_resolution_rate": 0.14285714285714285,
+    "no_claim_accuracy": 1.0
+  }
+}

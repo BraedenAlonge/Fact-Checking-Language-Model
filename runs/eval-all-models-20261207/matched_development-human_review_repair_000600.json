@@ -1,0 +1,1810 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 0.875,
+      "strict_schema_rate": 0.875,
+      "exact_json_rate": 0.4167,
+      "claim_micro_f1": 0.5484,
+      "no_claim_examples": 9,
+      "no_claim_false_positive_rate": 0.1111,
+      "no_claim_accuracy": 0.7778
+    },
+    "search_planning": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 1,
+      "exact_json_rate": 1,
+      "mean_query_token_f1": 1.0,
+      "target_number_preservation_rate": 1,
+      "all_claim_number_preservation_rate": 1
+    },
+    "evidence_selection": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 1,
+      "exact_json_rate": 0.8333,
+      "evidence_micro_f1": 0.9434,
+      "evidence_copy_rate": 1.0,
+      "stance_accuracy": 0.8,
+      "quality_accuracy": 1.0,
+      "refinement_accuracy": 0.9167
+    },
+    "claim_evaluation": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 1,
+      "exact_json_rate": 0.5833,
+      "label_accuracy": 0.7917,
+      "label_macro_f1": 0.789,
+      "label_recall": {
+        "Supported": 1.0,
+        "Contradicted": 0.5714,
+        "Insufficient Evidence": 0.75
+      },
+      "label_confusion": {
+        "Contradicted -> Contradicted": 4,
+        "Contradicted -> Supported": 3,
+        "Insufficient Evidence -> Insufficient Evidence": 6,
+        "Insufficient Evidence -> Supported": 2,
+        "Supported -> Supported": 9
+      },
+      "mean_source_id_f1": 1.0
+    }
+  },
+  "predictions": [
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2925-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factscore-labeled_hash_eval-ChatGPT-148-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Harrison Ford is an American.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Harrison Ford is an actor.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Harrison Ford is a film producer.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Harrison Ford was born on July 13, 1942.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Harrison Ford was born in Chicago.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Chicago is in Illinois.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"He is best known for his roles in several blockbuster films.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"He is best known for his roles in the Star Wars franchise.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"He is best known for his roles in the Indiana Jones franchise.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c10\", \"claim_text\": \"Ford began his acting career in the late 1960s.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c11\", \"claim_text\": \"Ford appeared in small roles in films.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c12\", \"claim_text\": \"Ford appeared in small roles in television shows.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c13\", \"claim_text\": \"It wasn't until his breakout role as Han Solo that he became a household name.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c14\", \"claim_text\": \"He played the iconic role of Indiana Jones.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c15\", \"claim_text\": \"He played the role of Indiana Jones in the Indiana Jones film series.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c16\", \"claim_text\": \"Over the course of his career, Ford has won numerous awards.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c17\", \"claim_text\": \"Ford has won awards for his work.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c18\", \"claim_text\": \"Ford has won a Lifetime Achievement Award.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c19\", \"claim_text\": \"Ford has won a Lifetime Achievement Award from the American Film Institute.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c20\", \"claim_text\": \"Ford has won a Lifetime Achievement Award in 2000.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c21\", \"claim_text\": \"He continues to act in films.\", \"context\": \"Biography of Harrison Ford.\"}, {\"claim_id\": \"c22\", \"claim_text\": \"He is widely regarded as one of the greatest actors of his generation.\", \"context\": \"Biography of Harrison Ford.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 22,
+        "claim_fn": 7,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-19449-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "ragtruth_summary-train_hash_eval-3288-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Kenyan Deputy President William Ruto has given the United Nations' refugee agency three months to relocate refugees from the Dadaab camp, which is the world's largest, to Somalia.\", \"context\": \"Kenyan Deputy President William Ruto has given the United Nations' refugee agency three months to relocate refugees from the Dadaab camp, which is the world's largest, to Somalia. The Kenyan government believes that the recent attack on Garissa University College in Kenya, which resulted in the deaths of 147 people, was masterminded by senior Al-Shabaab leader Mohamed Mohamud, whose \\\"extensive terrorist network within Kenya\\\" extends into the Dadaab complex. The Kenyan Government is seeking to prevent any further attacks in Kenya by Al-Shabaab, and is currently building a 435-mile wall along most of the Somali border to prevent the militant group from entering Kenya.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The Kenyan government believes that the recent attack on Garissa University College in Kenya, which resulted in the deaths of 147 people, was masterminded by senior Al-Shabaab leader Mohamed Mohamud, whose \\\"extensive terrorist network within Kenya\\\" extends into the Dadaab complex.\", \"context\": \"Kenyan Deputy President William Ruto has given the United Nations' refugee agency three months to relocate refugees from the Dadaab camp, which is the world's largest, to Somalia. The Kenyan government believes that the recent attack on Garissa University College in Kenya, which resulted in the deaths of 147 people, was masterminded by senior Al-Shabaab leader Mohamed Mohamud, whose \\\"extensive terrorist network within Kenya\\\" extends into the Dadaab complex. The Kenyan Government is seeking to prevent any further attacks in Kenya by Al-Shabaab, and is currently building a 435-mile wall along most of the Somali border to prevent the militant group from entering Kenya.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"The Kenyan Government is seeking to prevent any further attacks in Kenya by Al-Shabaab, and is currently building a 435-mile wall along most of the Somali border to prevent the militant group from entering Kenya.\", \"context\": \"Kenyan Deputy President William Ruto has given the United Nations' refugee agency three months to relocate refugees from the Dadaab camp, which is the world's largest, to Somalia. The Kenyan government believes that the recent attack on Garissa University College in Kenya, which resulted in the deaths of 147 people, was masterminded by senior Al-Shabaab leader Mohamed Mohamud, whose \\\"extensive terrorist network within Kenya\\\" extends into the Dadaab complex. The Kenyan Government is seeking to prevent any further attacks in Kenya by Al-Shabaab, and is currently building a 435-mile wall along most of the Somali border to prevent the militant group from entering Kenya.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-119-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The ceiling of the Sistine Chapel was painted by Michelangelo.\", \"context\": \"Statement from a U.S. presidential debate.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-3319-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-558-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Number of users: 500\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18-75\\nGender: Male (60%), Female (40%)\\n\\nAnswer: Age / Gender| Male | Female\\n---|---|---\\n18-24 | 50 | 33\\n25-34 | 60 | 40\\n35-44 | 45 | 30\\n45-54 | 30 | 20\\n55-64 | 15 | 10\\n65-75 | 10 | 7\\n\\nNote: Numbers in the table represent the number of users.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Age Range: 18-75\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18-75\\nGender: Male (60%), Female (40%)\\n\\nAnswer: Age / Gender| Male | Female\\n---|---|---\\n18-24 | 50 | 33\\n25-34 | 60 | 40\\n35-44 | 45 | 30\\n45-54 | 30 | 20\\n55-64 | 15 | 10\\n65-75 | 10 | 7\\n\\nNote: Numbers in the table represent the number of users.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Gender: Male (60%), Female (40%)\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18-75\\nGender: Male (60%), Female (40%)\\n\\nAnswer: Age / Gender| Male | Female\\n---|---|---\\n18-24 | 50 | 33\\n25-34 | 60 | 40\\n35-44 | 45 | 30\\n45-54 | 30 | 20\\n55-64 | 15 | 10\\n65-75 | 10 | 7\\n\\nNote: Numbers in the table represent the number of users.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"18-24 | 50 | 33\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18-75\\nGender: Male (60%), Female (40%)\\n\\nAnswer: Age / Gender| Male | Female\\n---|---|---\\n18-24 | 50 | 33\\n25-34 | 60 | 40\\n35-44 | 45 | 30\\n45-54 | 30 | 20\\n55-64 | 15 | 10\\n65-75 | 10 | 7\\n\\nNote: Numbers in the table represent the number of users.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"25-34 | 60 | 40\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18-75\\nGender: Male (60%), Female (40%)\\n\\nAnswer: Age / Gender| Male | Female\\n---|---|---\\n18-24 | 50 | 33\\n25-34 | 60 | 40\\n35-44 | 45 | 30\\n45-54 | 30 | 20\\n55-64 | 15 | 10\\n65-75 | 10 | 7\\n\\nNote: Numbers in the table represent the number of users.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"35-44 | 45 | 30\", \"context\": \"Create a chart that shows the distribution of users by age and gender.\\nNumber of users: 500\\nAge Range: 18",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factscore-labeled_hash_eval-PerplexityAI-178-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-8147-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "ragtruth_summary-train_hash_eval-1436-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Slovenian archaeologist Ivan Šprajc made the remarkable discovery of the lost city of Lagunita, hidden deep in the Mexican jungle.\", \"context\": \"What is the lost city of Lagunita?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The city, believed to be around 1000 years old, was once a thriving hub for the ancient Maya civilization.\", \"context\": \"What is the lost city of Lagunita?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Šprajc, who has dedicated most of his career to studying Mayan ruins, led an expedition that uncovered a massive \\\"monster mouth gate,\\\" which served as the entrance to the city.\", \"context\": \"What is the lost city of Lagunita?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The discovery of Lagunita marks the latest in a series of monumental achievements by Šprajc and his team, who have discovered more than 80 Mayan cities throughout the region.\", \"context\": \"What is the lost city of Lagunita?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Despite the challenges faced in reaching the remote location, Šprajc continues to push forward, driven by his passion for exploring history and revealing the secrets of the past.\", \"context\": \"What is the lost city of Lagunita?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 2,
+        "claim_fn": 1,
+        "claim_f1": 0.6666666666666666,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-4416-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-4764-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factscore-labeled_hash_eval-ChatGPT-24-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Fernando Francisco Reges, commonly known as Fernandinho, is a Brazilian professional footballer born on May 4, 1985.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"He currently plays as a defensive midfielder for Premier League club Manchester City and the Brazil national team.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Fernandinho began his professional career with Atletico Paranaense in Brazil before moving to Ukrainian club Shakhtar Donetsk in 2005.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"He spent eight seasons with Shakhtar and won several domestic titles as well as the UEFA Cup in 2009.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"In 2013, Fernandinho signed with Manchester City for a reported fee of £34 million, becoming the club's most expensive signing at the time.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"He has since become an integral part of the team, helping them win four Premier League titles, two FA Cups, and five League Cups.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"Fernandinho has also represented the Brazil national team since 2011, earning over 50 caps and participating in the 2014 and 2018 FIFA World Cups.\", \"context\": \"Biography of Fernandinho.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"He is known for his physicality, tackling ability, and passing range, and is widely regarded as one of the best defensive midfielders in the world.\", \"context\": \"Biography of Fernandinho.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 8,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-9990-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "ragtruth_summary-train_hash_eval-3695-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges.\", \"context\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges. A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers. The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies. The cost of the hub, $21 million, is also raising questions. Colonel JB Vowell, a US officer, remains optimistic that the logistical challenges can be overcome, but the reality on the ground is that the US is handing over responsibility to Afghan forces amidst a still-raging conflict. The base is surrounded by disabled vehicles, including old American Humvees, and the threat of \\\"green on blue\\\" attacks by Afghan security forces is ever-present. Despite the challenges, the US is determined to complete its mission and hand over control to the Afghans.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers.\", \"context\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges. A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers. The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies. The cost of the hub, $21 million, is also raising questions. Colonel JB Vowell, a US officer, remains optimistic that the logistical challenges can be overcome, but the reality on the ground is that the US is handing over responsibility to Afghan forces amidst a still-raging conflict. The base is surrounded by disabled vehicles, including old American Humvees, and the threat of \\\"green on blue\\\" attacks by Afghan security forces is ever-present. Despite the challenges, the US is determined to complete its mission and hand over control to the Afghans.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies.\", \"context\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges. A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers. The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies. The cost of the hub, $21 million, is also raising questions. Colonel JB Vowell, a US officer, remains optimistic that the logistical challenges can be overcome, but the reality on the ground is that the US is handing over responsibility to Afghan forces amidst a still-raging conflict. The base is surrounded by disabled vehicles, including old American Humvees, and the threat of \\\"green on blue\\\" attacks by Afghan security forces is ever-present. Despite the challenges, the US is determined to complete its mission and hand over control to the Afghans.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The cost of the hub, $21 million, is also raising questions.\", \"context\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges. A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers. The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies. The cost of the hub, $21 million, is also raising questions. Colonel JB Vowell, a US officer, remains optimistic that the logistical challenges can be overcome, but the reality on the ground is that the US is handing over responsibility to Afghan forces amidst a still-raging conflict. The base is surrounded by disabled vehicles, including old American Humvees, and the threat of \\\"green on blue\\\" attacks by Afghan security forces is ever-present. Despite the challenges, the US is determined to complete its mission and hand over control to the Afghans.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Colonel JB Vowell, a US officer, remains optimistic that the logistical challenges can be overcome, but the reality on the ground is that the US is handing over responsibility to Afghan forces amidst a still-raging conflict.\", \"context\": \"The US military is preparing to leave Afghanistan after a 20-year presence, but the departure is not without challenges. A visit to a regional logistics hub for the Afghan police force highlights the issues faced by US trainers. The facility, which was meant to resupply the entire east of the country, is still not fully functional and lacks supplies. The cost",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 7,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-11645-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2146-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"One strange fact about the Taj Mahal is that there are no written records detailing the precise methods used in its construction.\", \"context\": \"Question: Tell me a strange fact about the Taj Mahal?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factscore-labeled_hash_eval-PerplexityAI-83-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Eliza Patricia Dushku is an American.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Eliza Patricia Dushku is an actress.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Eliza Patricia Dushku was born on December 30, 1980.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Eliza Patricia Dushku was born in Watertown.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Watertown is in Massachusetts.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"She is best known for her role as Faith.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"Faith is a character in a supernatural drama series.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"The supernatural drama series is Buffy the Vampire Slayer.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"Buffy the Vampire Slayer ran from 1998 to 2003.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c10\", \"claim_text\": \"Buffy the Vampire Slayer has a spin-off series.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c11\", \"claim_text\": \"The spin-off series is called Angel.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c12\", \"claim_text\": \"Angel ran from 2000 to 2003.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c13\", \"claim_text\": \"Dushku had lead roles in other TV shows.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c14\", \"claim_text\": \"Dushku had a lead role in Tru Calling.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c15\", \"claim_text\": \"Tru Calling ran from 2003 to 2005.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c16\", \"claim_text\": \"Dushku had a lead role in Dollhouse.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c17\", \"claim_text\": \"Dollhouse ran from 2009 to 2010.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c18\", \"claim_text\": \"Dushku was a producer for Dollhouse.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c19\", \"claim_text\": \"Dushku has starred in various films.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c20\", \"claim_text\": \"Dushku starred in True Lies.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c21\", \"claim_text\": \"True Lies was released in 1994.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c22\", \"claim_text\": \"Dushku starred in Bring It On.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c23\", \"claim_text\": \"Bring It On was released in 2000.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c24\", \"claim_text\": \"Dushku starred in Jay and Silent Bob Strike Back.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c25\", \"claim_text\": \"Jay and Silent Bob Strike Back was released in 2001.\", \"context\": \"Biography of Eliza Dushku.\"}, {\"claim_id\": \"c26\", \"claim_text\": \"Dushku starred in Wrong Turn.\", \"context\": \"Biography of Eliza D",
+      "error": null,
+      "scores": {
+        "valid_json": false,
+        "strict_schema": false,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 11,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-16926-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"I'm a Catholic, raised a Catholic.\", \"context\": \"Statement from a U.S. presidential debate.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "ragtruth_summary-train_hash_eval-1545-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"An American couple's 2-year-old pet cat, Felix, went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The cat's carrier was damaged during the flight or transfer, and despite the couple's efforts to locate him, Felix remains missing.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Etihad Airways is investigating the incident and working with ground handlers at the airport to help locate the missing cat.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The airline regrets the incident and is reviewing its pet handling procedures.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"The couple spent $1,200 to ship Felix on the 14-hour flight and are continuing their search.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"This is not the first time a pet has gone missing at New York's Kennedy Airport; in 2011, a cat escaped from its carrier before an American Airlines flight and was found two months later.\", \"context\": \"A pet cat went missing after a flight from Abu Dhabi to New York City with Etihad Airways.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-17331-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1021-claim_extraction",
+      "prediction": "{\"claims\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 0,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": false,
+        "no_claim_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "factscore-labeled_hash_eval-PerplexityAI-109-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Hibo Wardere is a Somali-born campaigner against female genital mutilation (FGM), author, and public speaker[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"She was born in Somalia and at the age of six, she was the victim of type 3 FGM, an event she has described as \\\"being engulfed in pain from head to toe\\\"[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"For the next ten years, she sought answers from her mother but was always denied a response.\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"When Wardere was 16, she finally found the answers she was looking for at the library where she read about female mutilation in a book[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"In 1989, when Hibo Wardere was just a teenager, she moved to London, England as a refugee fleeing the Somali Civil War[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"She currently resides in Walthamstow, London where she worked as a teaching assistant[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"Years later when studying to become a teaching assistant, she opened up about her story in a homework essay.\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"The head of staff read her work and asked her to deliver a speech to 120 teachers during which some realized that their students might have undergone FGM without their knowledge[1].\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"Hibo Wardere is now an activist against FGM and has been featured on various media outlets such as BBC Newsnight and Channel 4 News.\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c10\", \"claim_text\": \"She has also written articles for The Guardian and The Huffington Post.\", \"context\": \"Biography of Hibo Wardere.\"}, {\"claim_id\": \"c11\", \"claim_text\": \"In addition to this, Hibo Wardere is also an author who wrote \\\"Cut: One Woman's Fight Against FGM in Britain Today\\\" which details her own experience with FGM and how it affects women today[1].\", \"context\": \"Biography of Hibo Wardere.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 11,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_extraction",
+      "example_id": "claimbuster-hash_eval-23182-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"I was at a little Haiti the other day in Florida.\", \"context\": \"Statement from a U.S. presidential debate.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-205-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"As of 2022, King Charles III\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-171-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"All students in India who had to switch to an online mode of education due to the coronavirus pandemic are being provided free Android smartphones by the government.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-3565-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"The pitcairnia modest is in the family bromeliaceae and the kingdom plantae.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-297-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Flu shot is 2.4x more deadly than Covid-19.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-52-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"How long has Puerto Rico been an independent country?\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-3665-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"The Siva Prasad Barooah National Award was given to well-known author Arup Kumar Dutta in 2004, and there were no recipients in 2005.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-264-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"As of before 2022, Ted Kacsynzki\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-441-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Hooligans from the Muslim community were behind the desecration of Goddess Kali Idol in a Bengal Temple in West Bengal's Murshidabad district by burning it.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-32943-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Mackenzi Lee is an American author of childrens books, and she writes both fiction and nonfiction.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-141-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"China seek for court’s approval to kill the over 20,000 coronavirus patients to avoid further spread of the virus.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-80-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"When did the Great Wall of China collapse?\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-9527-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Foreign worker statistics in select Asian countries, by destination says that Nepal was able to send 106,000 workers to Hong Kong, 1,000 workers to Japan, and 4,000 workers to South Korea.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-320-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"As of 2022, Hans Niemann\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-246-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"A “new virus” disease called Novel Bunya V!rus that is caused by ticks is diagnosed as severe fever with thrombocytopenia syndrome (SFTS) is spreading in China.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-3794-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Scientists study the evolution of metavirus believed to have a very fast mutation and recombination rate by often looking at capsid proteins.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-412-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Taiwan claimed to have brought down a Chinese Air Force Su-35 that allegedly violated its airspace over Taiwan Strait.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-40-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Who is the 9th American to win the Miss World crown?\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-11476-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"The history of manufacturing locations for National Semiconductor include Test operations started in Hong Kong in 1967, start of manufacturing operations in Greenock, Scotland by 1969, and in 1972, had assembly and test operations in Malacca and Penang, Malaysia.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-371-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"As of 2026, Lithuania\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-107-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Anthony Fauci the NIAID director is a democrat.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-12338-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"\\\"Bcuz of U\\\" is a film about a runaway bride, Ria, trying to win back the man she left at the altar; Cara who falls for her worst nightmare; and a tour guide who meets a girl (played by Kristine Hermosa) who pretends to be a famous actress.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "averitec-dev-205-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"Nigeria’s urban population at independence was approximately 7 million.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "freshqa-TEST-74-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"When will IKEA celebrate its fiftieth anniversary?\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "search_planning",
+      "example_id": "feverous-dev-530-search_planning",
+      "prediction": "{\"claim_id\": \"c1\", \"tool\": \"web_search\", \"arguments\": {\"query\": \"In 2011, China had a total population of 1,210,854,977, more than 35,000 times compared to (of East Delhi), which only has 34,409.\"}}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "query_exact": true,
+        "query_token_f1": 1.0,
+        "target_numbers_preserved": true,
+        "all_claim_numbers_preserved": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-118117-e1-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Color of Night\", \"url\": \"https://en.wikipedia.org/wiki/Color_of_Night\", \"excerpt\": \"Directed by Richard Rush , the film stars Bruce Willis and Jane March . Richard Rush Richard Rush (director) Bruce Willis Bruce Willis Jane March Jane March\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-167166-e0-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Westworld -LRB-TV series-RRB-\", \"url\": \"https://en.wikipedia.org/wiki/Westworld_-LRB-TV_series-RRB-\", \"excerpt\": \"The first season premiered on October 2 , 2016 , concluded on December 4 , 2016 , and consists of ten episodes .\", \"stance\": \"context\", \"quality\": \"high\"}, {\"source_id\": \"s2\", \"title\": \"World population\", \"url\": \"https://en.wikipedia.org/wiki/World_population\", \"excerpt\": \"The world population was estimated to have reached 7,500,000,000 at 16:21 ( UTC ) on April 24 , 2017 .\", \"stance\": \"context\", \"quality\": \"high\"}], \"needs_refinement\": true, \"refinement_reason\": \"The supplied evidence does not settle the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 2,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev00164-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Cited web page\", \"url\": \"\", \"excerpt\": \"The revitalized Verve Records is once again home to historic imprints including Verve Forecast (Richie Havens, Laura Nyro, Captain Beefheart), Impulse! (John Coltrane, Charles Mingus) and Decca Records.\", \"stance\": \"supports\", \"quality\": \"medium\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-491-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [], \"needs_refinement\": true, \"refinement_reason\": \"The cited abstracts do not settle the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-12446-s2-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"MARCO\", \"url\": \"\", \"excerpt\": \"{'question': 'what is the difference between essential and nonessential amino acids', 'passages': \\\"passage 1:Nine out of the 20 amino acids are essential, but adults only need to obtain eight of them: valine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine and tryptophan.The ninth amino acid -- histidine -- is only essential for infants.ine out of the 20 amino acids are essential, but adults only need to obtain eight of them: valine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine and tryptophan.\\\\n\\\\npassage 2:Don't think of nonessential amino acids as being unnecessary.. Your body is able to make some amino acids if you don't get them from your diet. Your body creates them from essential amino acids or by breaking down protein products -- thus they are not essential to obtain from your diet.These acids include alanine, asparagine, aspartic acid, glutamic acid, arginine, cysteine, glutamine, glycine, ornithine, proline, serine and tyrosine.our body creates them from essential amino acids or by breaking down protein products -- thus they are not essential to obtain from your diet. These acids include alanine, asparagine, aspartic acid, glutamic acid, arginine, cysteine, glutamine, glycine, ornithine, proline, serine and tyrosine.\\\\n\\\\npassage 3:Amino acids are the basic building blocks of proteins. Nonessential amino acids can be made by the body, while essential amino acids cannot be made by the body so you must get them from your diet.You must have all of the amino acids so your body can build the wide variety of proteins it needs. Protein...\", \"stance\": \"supports\", \"quality\": \"medium\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-dev-5ed50880c9e77c000848da3a_3-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Ashley Graham -LRB-model-RRB-\", \"url\": \"https://en.wikipedia.org/wiki/Ashley_Graham_-LRB-model-RRB-\", \"excerpt\": \"In 2017 , Graham became the first plus-size model to appear on a TV program .\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-conflict-151328-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"2020 coronavirus pandemic in Assam\", \"url\": \"https://en.wikipedia.org/wiki/2020_coronavirus_pandemic_in_Assam\", \"excerpt\": \"The state has confirmed a total of 29 positive cases of Covid-19 including 1 death as of 11 April 2020.The cause of Covid-19 outbreak in Assam is due to the people who attended the religious congregation of Tablighi Jamaat at Nizamuddin Markaz and did not reported the authorities after their return to Assam .\", \"stance\": \"supports\", \"quality\": \"high\"}, {\"source_id\": \"s2\", \"title\": \"2020 coronavirus pandemic in Assam\", \"url\": \"https://en.wikipedia.org/wiki/2020_coronavirus_pandemic_in_Assam\", \"excerpt\": \"The state has confirmed a total of 29 positive cases of Covid-19 including 1 death as of 12 April 2020.The cause of Covid-19 outbreak in Assam is due to the people who attended the religious congregation of Tablighi Jamaat at Nizamuddin Markaz and did not reported the authorities after their return to Assam .\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": true, \"refinement_reason\": \"The sources conflict.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 0,
+        "quality_correct": 2,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-76869-e0-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Jonah Hill\", \"url\": \"https://en.wikipedia.org/wiki/Jonah_Hill\", \"excerpt\": \"Hill is known for his comedic roles in films such as Accepted ( 2006 ) , Grandma 's Boy ( 2006 ) , Superbad ( 2007 ) , Knocked Up ( 2007 ) , Forgetting Sarah Marshall ( 2008 ) , Get Him to the Greek ( 2010 ) , 21 Jump Street ( 2012 ) , This Is the End ( 2013 ) , 22 Jump Street ( 2014 ) and War Dogs ( 2016 ) , as well as his performances in Moneyball ( 2011 ) and The Wolf of Wall Street ( 2013 ) , for which he received Academy Award nominations for Best Supporting Actor . Accepted Accepted (film) Superbad Superbad (film) Knocked Up Knocked Up Forgetting Sarah Marshall Forgetting Sarah Marshall Get Him to the Greek Get Him to the Greek 21 Jump Street 21 Jump Street (film) This Is the End This...\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev02139-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Cited web page\", \"url\": \"\", \"excerpt\": \"All first-round games will be played Thursday, November 17, while all second-round action will take place Sunday, November 20.\", \"stance\": \"context\", \"quality\": \"medium\"}], \"needs_refinement\": true, \"refinement_reason\": \"The cited text supports only part of the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-236-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [], \"needs_refinement\": true, \"refinement_reason\": \"The cited abstracts do not settle the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 3,
+        "evidence_f1": 0.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": false
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-14504-s0-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"MARCO\", \"url\": \"\", \"excerpt\": \"{'question': 'what is company goodwill and why important', 'passages': 'passage 1:There are many reasons why goodwill is important in business. Goodwill will increase your customer base and retain old clients, attract investors and attract future buyers….\\\\n\\\\npassage 2:There are many reasons why goodwill is important in business. Goodwill will increase your customer base and retain old clients, attract investors and attract future buyers. There are many reasons why goodwill is important in business. Goodwill will increase your customer base and retain old clients, attract investors and attract future buyers.\\\\n\\\\npassage 3:When a business has provided good service or product to their customers, the customers develop a trust for the business. They become repeat customers and they tell others what … a good experience they had. That creates a business asset called goodwill, in other words the good will of the customers toward the business. Answer 2 The goodwill of a business is the whole advantage of the reputation and connection with customers together with the circumstances whether of habit or otherwise, which tend to make that connection permanent. It represents in connection with any business or business product the value of the attraction to the customers which the name and reputation possesses.\\\\n\\\\n'}\", \"stance\": \"supports\", \"quality\": \"medium\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-5ed50881c9e77c000848e91d_1-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Python -LRB-programming language-RRB-\", \"url\": \"https://en.wikipedia.org/wiki/Python_-LRB-programming_language-RRB-\", \"excerpt\": \"Python features a dynamic type system and automatic memory management and supports multiple programming paradigms , including object-oriented , imperative , functional programming , and procedural styles .\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-conflict-145460-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Arthur Christmas\", \"url\": \"https://en.wikipedia.org/wiki/Arthur_Christmas\", \"excerpt\": \"Review aggregator , Rotten Tomatoes , reports that 91 % of critics gave the film positive reviews , earning a `` Fresh '' rating .\", \"stance\": \"contradicts\", \"quality\": \"high\"}, {\"source_id\": \"s2\", \"title\": \"Arthur Christmas\", \"url\": \"https://en.wikipedia.org/wiki/Arthur_Christmas\", \"excerpt\": \"Review aggregator , Rotten Tomatoes , reports that 92 % of critics gave the film positive reviews , earning a `` Fresh '' rating .\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": true, \"refinement_reason\": \"The sources conflict.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 2,
+        "quality_correct": 2,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-178240-e5-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Nawaz Sharif\", \"url\": \"https://en.wikipedia.org/wiki/Nawaz_Sharif\", \"excerpt\": \"Sharif 's first administration came to an end when then President Ghulam dismissed Sharif on corruption charges . Ghulam Ghulam Ishaq Khan\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev03634-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [], \"needs_refinement\": true, \"refinement_reason\": \"The cited text does not support the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-1270-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s8\", \"title\": \"Self-harm in prisons in England and Wales: an epidemiological study of prevalence, risk factors, clustering, and subsequent suicide\", \"url\": \"https://www.semanticscholar.org/paper/13900610\", \"excerpt\": \"FINDINGS 139,195 self-harm incidents were recorded in 26,510 individual prisoners between 2004 and 2009; 5-6% of male prisoners and 20-24% of female inmates self-harmed every year.\", \"stance\": \"contradicts\", \"quality\": \"high\"}, {\"source_id\": \"s9\", \"title\": \"Self-harm in prisons in England and Wales: an epidemiological study of prevalence, risk factors, clustering, and subsequent suicide\", \"url\": \"https://www.semanticscholar.org/paper/13900610\", \"excerpt\": \"Self-harm rates were more than ten times higher in female prisoners than in male inmates.\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 2,
+        "quality_correct": 2,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-4222-s2-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Recent News\", \"url\": \"\", \"excerpt\": \"China's Military Continues Expansion With New Nuclear-Powered Guided Missile Submarines China has officially launched its first nuclear-powered guided missile submarines according to the Pentagon. In the short term, the Pentagon has indicated that this means that the Chinese navy \\\"...will have the ability to conduct long-range precision strikes against land targets from its submarine and surface combatants using land-attack cruise missiles...\\\" which in turn will enhance China's power projection capabilities wherever China deploys these submarines. The significance of these new submarines goes back to the Cold War, when the Soviet Union itself engaged in the development of similarly armed submarines to specifically target the aircraft carriers of the United States. Given widespread concerns that China might well be considering an invasion of Taiwan given the preoccupation of the United States with the war ongoing between Russia and Ukraine, as well as the potential for the outbreak of a regional war in the Middle East as the result of the conflict continuing to unfold between Israel and Hamas, the fact that these submarines are coming into service in the Chinese navy now is something the military of the United States is likely observing closely. Unfortunately, the recent report by the Pentagon regarding developments in the Chinese military offer additional causes of concern beyond the additional of these new submarines to the Chinese navy. Other things mentioned include a projection of nearly 1000 nuclear warheads being operation by 2030, up from a count of 500, as well as...\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-dev-5ee393b6c9e77c0008ccbd6b_2-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"2020 coronavirus pandemic in Italy\", \"url\": \"https://en.wikipedia.org/wiki/2020_coronavirus_pandemic_in_Italy\", \"excerpt\": \"The total of confirmed cases is 195,351 , with 26,384 deaths , and 63,120 recoveries or dismissals .\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-dev-conflict-138786-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Margaret Thatcher\", \"url\": \"https://en.wikipedia.org/wiki/Margaret_Thatcher\", \"excerpt\": \"In 1975 , Thatcher defeated Heath in the Conservative Party leadership election to become Leader of the Opposition and became the first woman to lead a major political party in the United Kingdom .\", \"stance\": \"supports\", \"quality\": \"high\"}, {\"source_id\": \"s2\", \"title\": \"Margaret Thatcher\", \"url\": \"https://en.wikipedia.org/wiki/Margaret_Thatcher\", \"excerpt\": \"In 1975 , Thatcher defeated Heath in the Conservative Party leadership election to become Leader of the Opposition and became the second woman to lead a major political party in the United Kingdom .\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": true, \"refinement_reason\": \"The sources conflict.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 2,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 2,
+        "predicted_items": 2,
+        "matched_items": 2,
+        "stance_correct": 2,
+        "quality_correct": 2,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "fever-dev-3113-e0-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Daggering\", \"url\": \"https://en.wikipedia.org/wiki/Daggering\", \"excerpt\": \"It is of recent origin , associated with the 2006 wave of dancehall music . dancehall dancehall\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "wice-dev-dev03186-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Cited web page\", \"url\": \"\", \"excerpt\": \"Later in the day, No. 26 seed Denis Shapovalov of Richmond Hill, Ont., was eliminated after dropping a 0-6, 6-2, 6-4, 7-6 (3) decision to Benoit Paire of France in second-round play.\", \"stance\": \"context\", \"quality\": \"medium\"}], \"needs_refinement\": true, \"refinement_reason\": \"The cited text supports only part of the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "scifact-dev-554-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [], \"needs_refinement\": true, \"refinement_reason\": \"The cited abstracts do not settle the claim.\"}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 0,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 0,
+        "predicted_items": 0,
+        "matched_items": 0,
+        "stance_correct": 0,
+        "quality_correct": 0,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "ragtruth-test-885-s1-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"CNN/DM\", \"url\": \"\", \"excerpt\": \"The graffiti, written in a French chalk quarry and dating back almost 100 years, is plain and stark. \\\"HJ Leach. Merely a private. 13/7/16. SA Australia,\\\" reads one inscription. \\\"HA Deanate, 148th Aero Squadron, USA. 150 Vermilyea Ave, New York City,\\\" another says. \\\"9th Batt Australians, G. Fitzhenry, Paddington, Sydney, N.S.W., 1916 July; Alistair Ross, Lismore, July,\\\" reads a third. They were World War I soldiers, four of almost 2,000, whose writings have recently been found underneath battlefields near Naours, France, about 120 miles north of Paris. Photographer Jeff Gusky, who has been chronicling details of the site, describes the inscriptions -- and the underground city in which they were found -- as \\\"breathtaking.\\\" \\\"This is a treasure trove,\\\" he said Monday night from his home in East Texas, where he works as an ER doctor. \\\"Even locally, no one realized what was there.\\\" Gusky, a National Geographic photographer, has chronicled the area in a portfolio he calls \\\"The Hidden World of WWI.\\\" The revelations of the underground city, which extends for miles in some directions, have come to light recently only because of a series of events, Gusky said. The underground city actually dates back centuries but was sealed up in the 18th century. It was rediscovered in the late 19th century. During World War I, soldiers would take refuge in the carved-out rooms and pathways. The front was sometimes mere miles away; the Battle of the Somme, one of the bloodiest in world history, was fought nearby in 1916. The land was privately owned for many years and generally off-limits to...\", \"stance\": \"supports\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 1,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "evidence_selection",
+      "example_id": "vitaminc-test-5eb29889c9e77c0008d93b5c_1-evidence_selection",
+      "prediction": "{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Steve Hackett\", \"url\": \"https://en.wikipedia.org/wiki/Steve_Hackett\", \"excerpt\": \"Jo has co-written a number of songs with her husband , and Hackett has collaborated musically with her sister Amanda on several albums and tours since 2009 .\", \"stance\": \"contradicts\", \"quality\": \"high\"}], \"needs_refinement\": false, \"refinement_reason\": null}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "evidence_tp": 1,
+        "evidence_fp": 0,
+        "evidence_fn": 0,
+        "evidence_f1": 1.0,
+        "copied_items": 1,
+        "predicted_items": 1,
+        "matched_items": 1,
+        "stance_correct": 0,
+        "quality_correct": 1,
+        "refinement_correct": true
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-212-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s2 states: \\\"Epigenetic information encoded by DNA methylation is tightly regulated, but shows a striking drift associated with age that includes both gains and losses of DNA methylation at various sites.\\\"\", \"source_ids\": [\"s2\", \"s4\", \"s5\", \"s8\", \"s9\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Contradicted",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "wice-test-test04021-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"The primary duty of Cleveland EMS (CEMS) is to respond to 911 calls for medical assistance within the City of Cleveland.\\\"\", \"source_ids\": [\"s1\", \"s2\", \"s3\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-50-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The answers and sources show that Twitter did put warnings on unedited tweets about Biden saying he would end fracking.\", \"source_ids\": [\"s1\", \"s2\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-165870-e11-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Contradicted\", \"explanation\": \"The supplied evidence directly conflicts with the claim. s1 states: \\\"Giselle Loren has lent her voice to the character in both the Buffy video games and an unproduced animated series , while Kelly Albanese lent her voice to the character in the Buffy the Vampire Slayer Season Eight...\\\"\", \"source_ids\": [\"s1\", \"s2\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "ragtruth-test-1683-s3-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-dev-conflict-136261-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"The supplied Wikipedia texts disagree, so they do not settle the claim.\", \"source_ids\": [\"s1\", \"s2\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-test-5ec284fec9e77c00084171a7_2-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"An uptempo dance-pop song with an urban and hip hop style , `` 4 Minutes '' incorporates Timbaland 's characteristic bhangra beats and the instrumentation used in the song includes brass , foghorns and cow bells .\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-287-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Contradicted\", \"explanation\": \"The judge did not say this.\", \"source_ids\": [\"s1\", \"s2\", \"s3\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-384-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"No evidence was supplied for this claim.\", \"source_ids\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "wice-test-test01932-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"The supplied evidence does not settle the complete claim. s1 states: \\\"The Daily Mail's deputy showbusiness editor, Tahira Yaqoob, is joining Martin Newland's Abu Dhabi newspaper.\\\"\", \"source_ids\": [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-25842-e0-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"Saw II was released to DVD on and topped charts its first week , selling more than 3 million units . Saw Saw (2004 film) DVD DVD\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-1389-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s3 states: \\\"mTORC2 phosphorylates serine 26 at the cytosolic N terminus of xCT, inhibiting its activity.\\\"\", \"source_ids\": [\"s3\", \"s4\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-dev-5ec284fdc9e77c000841675c_2-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"Some Indian regions like Tripura , Shillong and the Barak Valley region ofAssam ( in India ) also have large illegal immigrant Bengali populations and share this cuisine .\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Contradicted",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-429-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The answers and sources show that the claim is true.\", \"source_ids\": [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-86933-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"No Wikipedia evidence was supplied for this claim.\", \"source_ids\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-578-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s6 states: \\\"Cells expressing high amounts of CSF1R (CSF1Rhigh cells), but not those expressing low amounts of CSF1R (CSF1Rlow cells), showed potent leukemia-initiating activity.\\\"\", \"source_ids\": [\"s6\", \"s8\", \"s9\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Contradicted",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "wice-dev-dev02968-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"The seven-person Appellate Judicial Commission narrowed the list of applicants to take over the empty seat on the Missouri Supreme Court bench from 31 down to three Wednesday evening.\\\"\", \"source_ids\": [\"s1\", \"s2\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-59-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The answer and source show that Santander did issue new debit cards early, so the claim is supported.\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": false,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "fever-dev-98893-e0-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Contradicted\", \"explanation\": \"The supplied evidence directly conflicts with the claim. s1 states: \\\"He is known for playing David Healy in the ABC sitcom Roseanne from 1992 -- 1997 and Dr. Leonard Hofstadter in the CBS sitcom The Big Bang Theory since 2007 . David Healy List of Roseanne characters#David Maurice...\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "ragtruth-test-2875-s9-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-test-5ee3949bc9e77c0008cd01dc_2-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"The supplied evidence does not settle the complete claim. s1 states: \\\"Despite receiving negative reviews from critics and a disappointing domestic box office performance , the film has grossed $ 433 million worldwide , surpassing Prince of Persia : The Sands of Time as the highest-grossing...\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "vitaminc-dev-5ea2d97bc9e77c0009cda10d_1-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Supported\", \"explanation\": \"The supplied evidence supports the complete claim. s1 states: \\\"Murphy and Brydon ended their relationship in 2003 .\\\"\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Supported",
+        "predicted_label": "Supported",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "averitec-dev-436-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Contradicted\", \"explanation\": \"The answer and source show that the military will not be involved in the distribution of the vaccine.\", \"source_ids\": [\"s1\"]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "label_correct": true,
+        "expected_label": "Contradicted",
+        "predicted_label": "Contradicted",
+        "source_id_f1": 1.0
+      }
+    },
+    {
+      "model": "human_review_repair_000600",
+      "task": "claim_evaluation",
+      "example_id": "scifact-dev-975-claim_evaluation",
+      "prediction": "{\"claim_id\": \"c1\", \"label\": \"Insufficient Evidence\", \"explanation\": \"No evidence was supplied for this claim.\", \"source_ids\": []}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "label_correct": true,
+        "expected_label": "Insufficient Evidence",
+        "predicted_label": "Insufficient Evidence",
+        "source_id_f1": 1.0
+      }
+    }
+  ]
+}

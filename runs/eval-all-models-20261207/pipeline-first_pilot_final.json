@@ -1,0 +1,2920 @@
+{
+  "summary": {
+    "passages": 9,
+    "extraction_errors": 0,
+    "counts": {
+      "gold_claims": 14,
+      "emitted_claims": 28,
+      "unmatched_output": 14,
+      "wrong_verdict": 2,
+      "correct_cited": 12,
+      "matched_claims": 14,
+      "missed_claims": 0,
+      "truncated_outputs": 0,
+      "negative_cases": 2,
+      "correct_empty_cases": 0
+    },
+    "claim_recall": 1.0,
+    "claim_precision": 0.5,
+    "correct_cited_verdict_rate": 0.8571428571428571,
+    "correct_resolution_rate": 0.8571428571428571,
+    "no_claim_accuracy": 0.0
+  },
+  "records": [
+    {
+      "id": "library",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:21.705006+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats.",
+        "claim_extraction": {
+          "total_generated": 4,
+          "processed": 4,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "I love this place.",
+              "context": "Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "Alder Library opened on May 6, 2014.",
+              "context": "Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "When did the Alder Library open?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "When did the Alder Library open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "When did the Alder Library open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "Please use the south door.",
+              "context": "Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              },
+              {
+                "attempt": 2,
+                "query": "Please use the south door. Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s3"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "Where is the Alder Library located?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "Please use the south door. Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 2
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c4",
+              "claim_text": "Its main reading room has 42 seats.",
+              "context": "Briefly answer the following question: alder library Bear in mind that your response should be strictly based on the following three passages: passage 1:1. The Alder Library is located in the heart of the city. 2. The library is open from..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many seats are in the main reading room of the Alder Library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in the main reading room of the Alder Library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in the main reading room of the Alder Library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater",
+                "source_type": "web",
+                "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in the main reading room of the Alder Library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c4",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library opening notice",
+                  "url": "https://benchmark.example/alder-opening",
+                  "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c4",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 4,
+          "unmatched_output": 2,
+          "wrong_verdict": 1,
+          "correct_cited": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "I love this place.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Alder Library opened on May 6, 2014.",
+            "gold_index": 0,
+            "outcome": "wrong_verdict"
+          },
+          {
+            "text": "Please use the south door.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Its main reading room has 42 seats.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transit",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:13.983842+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "The Brindle tram carried 1,200,000 riders in 2023. The Brindle tram's eastern extension opened in October 2022. Double-check the totals before you publish.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "The Brindle tram carried 1,200,000 riders in 2023.",
+              "context": "Briefly answer the following question: brindle tram riders Bear in mind that your response should be strictly based on the following three passages: passage 1:Brindle tram. The Brindle tram is a tramway in the city of Brindle, in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many riders did the Brindle tram carry in 2023?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram",
+                "source_type": "web",
+                "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                "domain": "benchmark.example",
+                "query": "How many riders did the Brindle tram carry in 2023?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "How many riders did the Brindle tram carry in 2023?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle tram annual report",
+                  "url": "https://benchmark.example/brindle-tram",
+                  "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                  "stance": "contradicts",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "The Brindle tram's eastern extension opened in October 2022.",
+              "context": "Briefly answer the following question: brindle tram riders Bear in mind that your response should be strictly based on the following three passages: passage 1:Brindle tram. The Brindle tram is a tramway in the city of Brindle, in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "When did the Brindle tram's eastern extension open?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram",
+                "source_type": "web",
+                "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                "domain": "benchmark.example",
+                "query": "When did the Brindle tram's eastern extension open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "When did the Brindle tram's eastern extension open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen",
+                "source_type": "web",
+                "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                "domain": "benchmark.example",
+                "query": "When did the Brindle tram's eastern extension open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s4",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "When did the Brindle tram's eastern extension open?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle tram annual report",
+                  "url": "https://benchmark.example/brindle-tram",
+                  "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "Double-check the totals before you publish.",
+              "context": "Briefly answer the following question: brindle tram riders Bear in mind that your response should be strictly based on the following three passages: passage 1:Brindle tram. The Brindle tram is a tramway in the city of Brindle, in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What is the Brindle tram?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              },
+              {
+                "attempt": 2,
+                "query": "Double-check the totals before you publish. Briefly answer the following question: brindle tram riders Bear in mind that your response should be strictly based on the following three passages: passage 1:Brindle tram. The Brindle tram is a tramway in the city of Brindle, in the...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram",
+                "source_type": "web",
+                "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                "domain": "benchmark.example",
+                "query": "What is the Brindle tram?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "What is the Brindle tram?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle tram annual report",
+                  "url": "https://benchmark.example/brindle-tram",
+                  "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Supported",
+              "explanation": "The retrieved source supports this sentence, and it was not marked as conflicting with or missing from that source.",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 3,
+          "correct_cited": 2,
+          "unmatched_output": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "The Brindle tram carried 1,200,000 riders in 2023.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "The Brindle tram's eastern extension opened in October 2022.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "Double-check the totals before you publish.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:20.541220+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "1. Please look up the Orchard Gallery exhibition. 2. Mira Vale curated the Orchard Gallery's 2019 exhibition. The Orchard Gallery's 2019 exhibition featured 28 works. I think the display looked wonderful.",
+        "claim_extraction": {
+          "total_generated": 4,
+          "processed": 4,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Please look up the Orchard Gallery exhibition.",
+              "context": "Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works...."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Orchard Gallery",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "Orchard Gallery",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Orchard Gallery exhibition archive",
+                  "url": "https://benchmark.example/orchard-gallery",
+                  "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                  "stance": "supports",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+              "context": "Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works...."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What was the 2019 exhibition at the Orchard Gallery?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "What was the 2019 exhibition at the Orchard Gallery?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Orchard Gallery exhibition archive",
+                  "url": "https://benchmark.example/orchard-gallery",
+                  "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                  "stance": "supports",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+              "context": "Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works...."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many works were featured in the 2019 exhibition at The Orchard Gallery?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "How many works were featured in the 2019 exhibition at The Orchard Gallery?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Orchard Gallery exhibition archive",
+                  "url": "https://benchmark.example/orchard-gallery",
+                  "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                  "stance": "contradicts",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c4",
+              "claim_text": "I think the display looked wonderful.",
+              "context": "Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works...."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What was the exhibition at the Orchard Gallery in 2019?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              },
+              {
+                "attempt": 2,
+                "query": "I think the display looked wonderful. Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works....",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "What was the exhibition at the Orchard Gallery in 2019?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "I think the display looked wonderful. Briefly answer the following question: orchard gallery 2019 exhibition Bear in mind that your response should be strictly based on the following three passages: passage 1:Orchard Gallery. 2019. 28 works. 2019. 28 works. 2019. 28 works....",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c4",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Orchard Gallery exhibition archive",
+                  "url": "https://benchmark.example/orchard-gallery",
+                  "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c4",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 4,
+          "unmatched_output": 2,
+          "correct_cited": 2,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Please look up the Orchard Gallery exhibition.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "I think the display looked wonderful.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "survey",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:13.968172+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Researchers surveyed the eastern half of North Fen in April 2021. The western half of North Fen had 76 nesting pairs in April 2021. Please send me the report.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Researchers surveyed the eastern half of North Fen in April 2021.",
+              "context": "Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen",
+                "source_type": "web",
+                "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "North Fen survey bulletin",
+                  "url": "https://benchmark.example/north-fen",
+                  "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                  "stance": "supports",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "The western half of North Fen had 76 nesting pairs in April 2021.",
+              "context": "Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen",
+                "source_type": "web",
+                "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in North Fen?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "North Fen survey bulletin",
+                  "url": "https://benchmark.example/north-fen",
+                  "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                  "stance": "contradicts",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "Please send me the report.",
+              "context": "Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many pairs of birds were in north fen Bear",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              },
+              {
+                "attempt": 2,
+                "query": "Please send me the report. Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s3",
+                  "s4"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen",
+                "source_type": "web",
+                "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in north fen Bear",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "How many pairs of birds were in north fen Bear",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "Please send me the report. Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s4",
+                "title": "Brindle tram annual report",
+                "url": "https://benchmark.example/brindle-tram",
+                "source_type": "web",
+                "excerpt": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.",
+                "domain": "benchmark.example",
+                "query": "Please send me the report. Briefly answer the following question: how many pairs of birds were in north fen Bear in mind that your response should be strictly based on the following three passages: passage 1:North Fen is a 100-hectare (250-acre) wetland in the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "North Fen survey bulletin",
+                  "url": "https://benchmark.example/north-fen",
+                  "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Supported",
+              "explanation": "The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 3,
+          "correct_cited": 1,
+          "wrong_verdict": 1,
+          "unmatched_output": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Researchers surveyed the eastern half of North Fen in April 2021.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "The western half of North Fen had 76 nesting pairs in April 2021.",
+            "gold_index": 1,
+            "outcome": "wrong_verdict"
+          },
+          {
+            "text": "Please send me the report.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "renovation",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:02:27.673468+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.",
+        "claim_extraction": {
+          "total_generated": 2,
+          "processed": 2,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "The Morrow Museum announced a planned roof renovation in 2020.",
+              "context": "Morrow Museum of Art. History.:2020–present."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Did the Morrow Museum announce a planned roof renovation in 2020?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum",
+                "source_type": "web",
+                "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                "domain": "benchmark.example",
+                "query": "Did the Morrow Museum announce a planned roof renovation in 2020?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Morrow Museum announcement",
+                  "url": "https://benchmark.example/morrow-museum",
+                  "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                  "stance": "supports",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "The Morrow Museum completed its roof renovation in 2020.",
+              "context": "Morrow Museum of Art. History.:2020–present."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "When was the roof renovation completed?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum",
+                "source_type": "web",
+                "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                "domain": "benchmark.example",
+                "query": "When was the roof renovation completed?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Morrow Museum announcement",
+                  "url": "https://benchmark.example/morrow-museum",
+                  "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                  "stance": "contradicts",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 2,
+          "correct_cited": 2,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "The Morrow Museum announced a planned roof renovation in 2020.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "The Morrow Museum completed its roof renovation in 2020.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hours",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:08.431796+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Alder Library's north entrance is step-free.",
+              "context": "Briefly answer the following question: alder library north entrance Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Alder Library. 10000 100th Street. 10000 100th Street, 10000 100th Street,..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Is the Alder Library's north entrance step-free?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  "s4"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "Is the Alder Library's north entrance step-free?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "Is the Alder Library's north entrance step-free?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "North Fen survey bulletin",
+                "url": "https://benchmark.example/north-fen",
+                "source_type": "web",
+                "excerpt": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area.",
+                "domain": "benchmark.example",
+                "query": "Is the Alder Library's north entrance step-free?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s4",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "Is the Alder Library's north entrance step-free?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "What a terrific place to read!",
+              "context": "Briefly answer the following question: alder library north entrance Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Alder Library. 10000 100th Street. 10000 100th Street, 10000 100th Street,..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What is the address of the Alder Library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "What is the address of the Alder Library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "What is the address of the Alder Library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Supported",
+              "explanation": "The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "Alder Library closes at 8 p.m. on Saturdays.",
+              "context": "Briefly answer the following question: alder library north entrance Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Alder Library. 10000 100th Street. 10000 100th Street, 10000 100th Street,..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What is the closing time for Alder Library on Saturday?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "What is the closing time for Alder Library on Saturday?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "What is the closing time for Alder Library on Saturday?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "contradicts",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 3,
+          "correct_cited": 2,
+          "unmatched_output": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Alder Library's north entrance is step-free.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "What a terrific place to read!",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Alder Library closes at 8 p.m. on Saturdays.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seat-count",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:08.431796+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Vale Theater has 310 seats. I hope the play will be good. Vale Theater's balcony has 54 seats.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Vale Theater has 310 seats.",
+              "context": "How many seats are in Vale Theater?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater",
+                "source_type": "web",
+                "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Vale Theater seating chart",
+                  "url": "https://benchmark.example/vale-theater",
+                  "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Vale Theater has 310 seats. Its balcony has 54 seats.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "I hope the play will be good.",
+              "context": "How many seats are in Vale Theater?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater",
+                "source_type": "web",
+                "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Vale Theater seating chart",
+                  "url": "https://benchmark.example/vale-theater",
+                  "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Contradicted",
+              "explanation": "The supplied evidence directly conflicts with the claim. s1 states: \"Vale Theater has 310 seats. Its balcony has 54 seats.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "Vale Theater's balcony has 54 seats.",
+              "context": "How many seats are in Vale Theater?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2",
+                  "s3"
+                ],
+                "needs_refinement": false,
+                "refinement_reason": null
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater",
+                "source_type": "web",
+                "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s3",
+                "title": "Orchard Gallery exhibition archive",
+                "url": "https://benchmark.example/orchard-gallery",
+                "source_type": "web",
+                "excerpt": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works.",
+                "domain": "benchmark.example",
+                "query": "How many seats are in Vale Theater?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Vale Theater seating chart",
+                  "url": "https://benchmark.example/vale-theater",
+                  "excerpt": "Vale Theater has 310 seats. Its balcony has 54 seats.",
+                  "stance": "supports",
+                  "quality": "high"
+                }
+              ],
+              "needs_refinement": false,
+              "refinement_reason": null,
+              "runtime_dropped_evidence_items": 0
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Vale Theater has 310 seats. Its balcony has 54 seats.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Vale Theater seating chart",
+                "url": "https://benchmark.example/vale-theater"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 3,
+          "correct_cited": 2,
+          "unmatched_output": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Vale Theater has 310 seats.",
+            "gold_index": 0,
+            "outcome": "correct_cited"
+          },
+          {
+            "text": "I hope the play will be good.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Vale Theater's balcony has 54 seats.",
+            "gold_index": 1,
+            "outcome": "correct_cited"
+          }
+        ]
+      }
+    },
+    {
+      "id": "request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:21.687234+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Please call the library.",
+              "context": "Can you help me find a seat in the library?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              },
+              {
+                "attempt": 2,
+                "query": "Please call the library. Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "Would you save me a seat?",
+              "context": "Can you help me find a seat in the library?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "Would you save me a seat?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "Search returned no usable evidence text."
+              },
+              {
+                "attempt": 2,
+                "query": "Would you save me a seat? Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved sources do not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "Would you save me a seat? Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "Would you save me a seat? Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library visitor guide",
+                  "url": "https://benchmark.example/alder-hours",
+                  "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved sources do not settle this sentence.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Supported",
+              "explanation": "The supplied evidence supports the complete claim. s1 states: \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "I hope the room feels cozy.",
+              "context": "Can you help me find a seat in the library?"
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "What is the best way to make a room feel cozy?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "This text does not settle the claim."
+              },
+              {
+                "attempt": 2,
+                "query": "I hope the room feels cozy. Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved sources do not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening",
+                "source_type": "web",
+                "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                "domain": "benchmark.example",
+                "query": "What is the best way to make a room feel cozy?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Alder Library visitor guide",
+                "url": "https://benchmark.example/alder-hours",
+                "source_type": "web",
+                "excerpt": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.",
+                "domain": "benchmark.example",
+                "query": "I hope the room feels cozy. Can you help me find a seat in the library?",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Alder Library opening notice",
+                  "url": "https://benchmark.example/alder-opening",
+                  "excerpt": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved sources do not settle this sentence.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Alder Library opening notice",
+                "url": "https://benchmark.example/alder-opening"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 3,
+          "unmatched_output": 3,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Please call the library.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "Would you save me a seat?",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "I hope the room feels cozy.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T04:03:18.339595+00:00",
+        "model_checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "1. Check the date.",
+              "context": "Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "how to get a copy of a book",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "Search returned no usable evidence text."
+              },
+              {
+                "attempt": 2,
+                "query": "1. Check the date. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The retrieved source does not settle this sentence."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "1. Check the date. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum",
+                "source_type": "web",
+                "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                "domain": "benchmark.example",
+                "query": "1. Check the date. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c1",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle bus annual report",
+                  "url": "https://benchmark.example/brindle-bus",
+                  "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The retrieved source does not settle this sentence.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c1",
+              "label": "Supported",
+              "explanation": "The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "2. Ask for a copy.",
+              "context": "Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How to get a copy of a book",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "Search returned no usable evidence text."
+              },
+              {
+                "attempt": 2,
+                "query": "2. Ask for a copy. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The cited text does not settle the claim."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "2. Ask for a copy. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum",
+                "source_type": "web",
+                "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                "domain": "benchmark.example",
+                "query": "2. Ask for a copy. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c2",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle bus annual report",
+                  "url": "https://benchmark.example/brindle-bus",
+                  "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The cited text does not settle the claim.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c2",
+              "label": "Supported",
+              "explanation": "The retrieved source supports this sentence, and the sentence was not marked as conflicting with or missing from that source.",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus"
+              }
+            ]
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "I think a blue cover would look great.",
+              "context": "Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the..."
+            },
+            "status": "complete",
+            "search_attempts": [
+              {
+                "attempt": 1,
+                "query": "How to get a copy of a book",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [],
+                "needs_refinement": true,
+                "refinement_reason": "Search returned no usable evidence text."
+              },
+              {
+                "attempt": 2,
+                "query": "I think a blue cover would look great. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "search_error": null,
+                "fallback_query": null,
+                "new_source_ids": [
+                  "s1",
+                  "s2"
+                ],
+                "needs_refinement": true,
+                "refinement_reason": "The cited text does not settle the claim."
+              }
+            ],
+            "retrieved_sources": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus",
+                "source_type": "web",
+                "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                "domain": "benchmark.example",
+                "query": "I think a blue cover would look great. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              },
+              {
+                "source_id": "s2",
+                "title": "Morrow Museum announcement",
+                "url": "https://benchmark.example/morrow-museum",
+                "source_type": "web",
+                "excerpt": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status.",
+                "domain": "benchmark.example",
+                "query": "I think a blue cover would look great. Briefly answer the following question: how to get a copy of a book Bear in mind that your response should be strictly based on the following three passages: passage 1:1 Check the date. 2 Ask for a copy. 3 If you have a copy of the...",
+                "provider": "fixed-corpus",
+                "fetch_status": "snippet_only"
+              }
+            ],
+            "evidence_selection": {
+              "claim_id": "c3",
+              "evidence": [
+                {
+                  "source_id": "s1",
+                  "title": "Brindle bus annual report",
+                  "url": "https://benchmark.example/brindle-bus",
+                  "excerpt": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.",
+                  "stance": "context",
+                  "quality": "medium"
+                }
+              ],
+              "needs_refinement": true,
+              "refinement_reason": "The cited text does not settle the claim.",
+              "runtime_dropped_evidence_items": 1
+            },
+            "evaluation": {
+              "claim_id": "c3",
+              "label": "Insufficient Evidence",
+              "explanation": "The supplied evidence does not settle the complete claim. s1 states: \"The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street.\"",
+              "source_ids": [
+                "s1"
+              ]
+            },
+            "citations": [
+              {
+                "source_id": "s1",
+                "title": "Brindle bus annual report",
+                "url": "https://benchmark.example/brindle-bus"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 3,
+          "unmatched_output": 3,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "1. Check the date.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "2. Ask for a copy.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          },
+          {
+            "text": "I think a blue cover would look great.",
+            "gold_index": null,
+            "outcome": "unmatched_output"
+          }
+        ]
+      }
+    }
+  ]
+}

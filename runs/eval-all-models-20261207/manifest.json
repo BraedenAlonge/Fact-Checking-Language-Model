@@ -1,0 +1,53 @@
+{
+  "available": {
+    "base": null,
+    "smoke_final": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+    "first_pilot_final": "tinker://b51a81da-3eb7-5530-a680-13b43e96acfe:train:0/sampler_weights/final",
+    "first_repair_final": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/final",
+    "human_review_repair_000100": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000100",
+    "human_review_repair_000200": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000200",
+    "human_review_repair_000300": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000300",
+    "human_review_repair_000400": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400",
+    "human_review_repair_000500": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000500",
+    "human_review_repair_000600": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000600",
+    "human_review_repair_final": "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/final",
+    "extraction_repair_000100": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000100",
+    "extraction_repair_000200": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000200",
+    "extraction_repair_000300": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000300",
+    "extraction_repair_000400": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000400",
+    "extraction_repair_000500": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000500",
+    "extraction_repair_000600": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/000600",
+    "extraction_repair_final": "tinker://38046c2f-c6c1-53f9-88b9-b0d3692c46ae:train:0/sampler_weights/final"
+  },
+  "not_listed": {
+    "first_repair_000100": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000100",
+    "first_repair_000200": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000200",
+    "first_repair_000300": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000300",
+    "first_repair_000400": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000400",
+    "first_repair_000500": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000500",
+    "first_repair_000600": "tinker://7e61d5a7-3f20-593b-a4fa-691ca4cb308e:train:0/sampler_weights/000600"
+  },
+  "base": "Qwen/Qwen3.5-4B",
+  "renderer": "qwen3_5_disable_thinking",
+  "task_max_tokens": 1024,
+  "task_temperature": 0.0,
+  "task_suites": {
+    "human_frozen": {
+      "records": 96,
+      "sha256": "e685244a43b086da11eaa11d5dc353cf434b82f8595e0b8d4187f29f7da70120"
+    },
+    "matched_development": {
+      "records": 96,
+      "sha256": "92662eb2cd321b246a65047bd1a69fe6474dbac1157a20bc97cc016b523c1ff9"
+    },
+    "historical_benchmark": {
+      "records": 96,
+      "sha256": "91fe4876baf4cb73a052abfefbee3058397554bb5823d7a8ccb312a7df819ef0"
+    },
+    "human_span_prompt": {
+      "records": 24,
+      "sha256": "5bae3d46e470aaf56cf341d2388c31029da167ac9c0e57d45ed67d40db00a299"
+    }
+  },
+  "pipeline_fixture_sha256": "977e30f12833c00deefaf287e291421cfea735e2d7f5c2608c4bb415c857372f"
+}

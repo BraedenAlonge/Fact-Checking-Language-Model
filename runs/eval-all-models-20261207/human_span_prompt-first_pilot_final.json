@@ -1,0 +1,473 @@
+{
+  "sampling_errors": 0,
+  "metrics": {
+    "claim_extraction": {
+      "records": 24,
+      "valid_json_rate": 1,
+      "strict_schema_rate": 1,
+      "exact_json_rate": 0.0833,
+      "claim_micro_f1": 0.4639,
+      "no_claim_examples": 6,
+      "no_claim_false_positive_rate": 1,
+      "no_claim_accuracy": 0
+    }
+  },
+  "predictions": [
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5082-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"A weak Coronal Mass Ejection (CME) hit Earth on October 20-21, 2023, resulting in an unexpected Northern Lights display across several states in the Midwest and Northern Plains.\", \"context\": \"Briefly answer the following question: what was the weak coronal mass ejection on october 20 2023 Bear in mind that your response should be strictly based on the following three passages: passage 1:This CME had slower solar wind speeds and...\"}, {\"claim_id\": \"c2\", \"claim_text\": \"This CME had slower solar wind speeds and was weaker in nature, causing many Aurora hunters to miss it due to the lack of the usual spike signal.\", \"context\": \"Briefly answer the following question: what was the weak coronal mass ejection on october 20 2023 Bear in mind that your response should be strictly based on the following three passages: passage 1:This CME had slower solar wind speeds and...\"}, {\"claim_id\": \"c3\", \"claim_text\": \"The Northern Lights became visible due to an alignment of solar energy with Earth's magnetic field, and a gap in satellite data.\", \"context\": \"Briefly answer the following question: what was the weak coronal mass ejection on october 20 2023 Bear in mind that your response should be strictly based on the following three passages: passage 1:This CME had slower solar wind speeds and...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 3,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-152-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Stay calm and sit down with your head tilted forward.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Pinch your nostrils together with your thumb and index finger for 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Breathe through your mouth during this time.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"After 10-15 minutes, release your nostrils and check if the bleeding has stopped.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"If the bleeding continues, repeat the process for another 10-15 minutes.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"Avoid blowing your nose or picking at any clots that may have formed.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"Apply a cold compress to the bridge of your nose to help reduce swelling and bleeding.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"If the bleeding persists for more than 20-30 minutes, seek medical attention.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}, {\"claim_id\": \"c10\", \"claim_text\": \"Remember, if you have frequent nosebleeds or they are severe, it's important to see a doctor to determine the underlying cause and receive appropriate treatment.\", \"context\": \"What should you do if you have a nosebleed?\\n\\nAnswer: If you have a nosebleed, you should follow these steps:\\n\\n\\n\\n1.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 10,
+        "claim_fp": 0,
+        "claim_fn": 7,
+        "claim_f1": 0.7407407407407407,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03508-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Sharon gained custody of their minor child Ashley.\", \"context\": \"George W. Bush. Personal life.:Marriage and children.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Ashley was estranged from her father for a while.\", \"context\": \"George W. Bush. Personal life.:Marriage and children.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 9,
+        "claim_f1": 0.3076923076923077,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-352-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"My name is John\\n\\nAnswer: Shift cipher with left rotation by 3:\\nJ -> G\\no -> l\\nh -> e\\nn -> k\\n(space) -> (space)\\nN -> K\\na -> X\\nm -> j\\ne -> b\\n(space) -> (space)\\ni -> f\\ns -> p\\n(space) -> (space)\\nJ -> G\\no -> l\\nh -> e\\nn -> k\\n\\nEncrypted message: Geke Kjbfpl Geke\",\"context\":\"Briefly answer the following question: come up with an encryption method that encrypts the following message: My name is John Bear in mind that your response should be strictly based on the following three passages: passage 1:1.1...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-27-claim_extraction",
+      "prediction": "{\"claims\":[{\"claim_id\":\"c1\",\"claim_text\":\"FBI charges Philadelphia woman with attempting to join ISIS after purchasing electronic visa for Turkey.\",\"context\":\"Summarize the following news within 100 words: FBI charges Philadelphia woman with attempting to join ISIS after purchasing electronic visa for Turkey The FBI has charged a Philadelphia woman with attempting to join ISIS after she...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 3,
+        "claim_f1": 0.4,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-110-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The most valuable NFT ever sold is a digital artwork called \\\"Everydays: The First 5000 Days\\\" by the artist Beeple, which sold for $69 million at a Christie's auction in March 2021.\", \"context\": \"What is the most valuable Non-fungible Token (NFT?)\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev01662-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\":\"c1\", \"claim_text\": \"The museum estimates that it has had over half a million visitors from every state in the U.S.\", \"context\": \"Seminole National Museum. Abstract.\"}, {\"claim_id\":\"c2\", \"claim_text\": \"The museum estimates that it has had over half a million visitors from over 100 other countries, since its opening.\", \"context\": \"Seminole National Museum. Abstract.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 10,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-918-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Make a list of ten items that could be purchased at a hardware store.\", \"context\": \"Question: Make a list of ten items that could be purchased at a hardware store.\\n\\nAnswer: 1. Power tools (drills, saws, etc.)\\n2. Nails, screws, and other hardware supplies\\n3. Paint and painting supplies\\n4. Lumber and building materials\\n5. Plumbing materials (pipes, fittings, valves, etc.)\\n6. Electrical supplies (wiring, switches, outlets, etc.)\\n7. Security systems (locks, alarms, etc.)\\n8. Lawn and garden supplies (mowers, fertilizers, etc.)\\n9. Safety gear (gloves, goggles, hard hats, etc.)\\n10. Household appliances (dishwashers, stoves, refrigerators, etc.)\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-17255-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Children learn various skills and concepts through water play, including:\\n\\n* Gross motor skills: Running, pouring, and carrying water helps develop physical coordination and strength.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c2\", \"claim_text\": \"* Science: Children learn about buoyancy, density, and other scientific principles by observing how different objects float and sink in water.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c3\", \"claim_text\": \"* Math: Measuring water and comparing quantities helps children understand mathematical concepts such as volume, capacity, and fractions.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c4\", \"claim_text\": \"* Creativity: Water play encourages imaginative play, allowing children to experiment, explore, and express themselves through movement and sound.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c5\", \"claim_text\": \"* Problem-solving: Water play presents various challenges, such as building dams, creating currents, and mixing colors, which help children develop critical thinking and problem-solving skills.\", \"context\": \"What skills and concepts do children learn through water play?\"}, {\"claim_id\": \"c6\", \"claim_text\": \"* Collaboration: Water play often involves group activities, fostering teamwork, communication, and social skills.\", \"context\": \"What skills and concepts do children learn through water play?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-179-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\", \"context\": \"Question: A former mayor and famous billionaire businessman who worked in technology and has three kids. First name: Bill. What's his last name?\\n\\nAnswer: The person you are referring to is most likely Bill Gates, the co-founder of Microsoft.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02478-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"In 2019 during Star Wars Celebration, Dave Filoni revealed that Park reprised his role as Maul for the final season of \\\"Star Wars: The Clone Wars\\\" through mo-cap performance.\", \"context\": \"Michael R. Park. Career.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 15,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-603-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\":\"c1\",\"claim_text\":\"Write a personal message between two friends using the following words.\\nCheerful, surprise\\n\\nAnswer: Hey there!\\n\\nI hope this message finds you cheerful and happy. I have a surprise for you that I think will make your day even better. Want to catch up over coffee and talk about it?\\n\\nLet me know if you're available soon and we'll make it happen.\\n\\nLooking forward to seeing you!\\n\\nBest,\\n\\n[Your Name]\", \"context\":\"Write a personal message between two friends using the following words.\\nCheerful, surprise\\n\\nAnswer: Hey there!\\n\\nI hope this message finds you cheerful and happy. I have a surprise for you that I think will make your day even better. Want to catch up over coffee and talk about it?\\n\\nLet me know if you're available soon and we'll make it happen.\\n\\nLooking forward to seeing you!\\n\\nBest,\\n\\n[Your Name]\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15130-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\":\"c1\", \"claim_text\": \"Based on the provided passages, here are the steps to find someone in France:\\n\\n1.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c2\", \"claim_text\": \"Check the French White Pages (in English): You can use the website pagesjaunes.fr to search for people in France.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c3\", \"claim_text\": \"To search for someone in Paris or its suburbs, enter \\\"IDF\\\" (Ile de France) in the department or region field instead of typing Paris.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c4\", \"claim_text\": \"Use the nom field to enter the last name of the person you are looking for, and you can also include their first name in the prenom field.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c5\", \"claim_text\": \"Provide address information, if known, in the ou section to refine your search.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c6\", \"claim_text\": \"Click \\\"trouver\\\" to search for the name, and the search results will display name, address, and phone number for all listings that match your search criteria.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}, {\"claim_id\":\"c7\", \"claim_text\": \"Note that the effectiveness of these methods may depend on how up-to-date the information in the white pages is and whether the person you are looking for has listed their contact information publicly.\", \"context\": \"Briefly answer the following question: how to find someone in france Bear in mind that your response should be strictly based on the following three passages: passage 1:1. Check the French White Pages (in English): You can use the website...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 7,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-107-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The third sentence of the Gettysburg Address is: \\\"We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.\\\"\", \"context\": \"What is the third sentence of the Gettysburg Address?\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": true,
+        "claim_tp": 1,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test03394-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Jackson began suffering from severe depression and anxiety, leading her to chronicle the experience in her sixth album, \\\"The Velvet Rope,\\\" released October 1997.\", \"context\": \"Janet Jackson. Career.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 1,
+        "claim_fn": 4,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-2642-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\", \"context\": \"Question: How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\\n\\nAnswer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\\n\\nThis phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Additionally, the use of the words \\\"invest\\\" and \\\"renewable energy sources\\\" suggest that this alternative solution is both financially and environmentally beneficial.\", \"context\": \"Question: How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\\n\\nAnswer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\\n\\nThis phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"Furthermore, the statement is supported by overwhelming scientific evidence showing the negative effects of fossil fuels on the environment and human health.\", \"context\": \"Question: How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\\n\\nAnswer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\\n\\nThis phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Overall, the author's use of language and the research behind the statement makes it persuasive.\", \"context\": \"Question: How does the author make the following statement persuasive?\\nWe should invest in renewable energy sources to reduce our reliance on fossil fuels.\\n\\nAnswer: The author makes the statement persuasive by using the phrase \\\"reduce our reliance on fossil fuels.\\\"\\n\\nThis phrase suggests that relying on fossil fuels is a bad thing and that we need to find an alternative solution.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 4,
+        "claim_fn": 1,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-5060-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Governor Gavin Newsom has appointed Laphonza Butler, a Maryland resident and president of EMILY's List, to the seat left vacant by the late Senator Dianne Feinstein.\", \"context\": \"Laphonza Butler. Senate appointment.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Butler is the first Black lesbian to openly serve in the US Senate.\", \"context\": \"Laphonza Butler. Senate appointment.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"She has a background in labor and previously served as an advisor to Kamala Harris' presidential campaign.\", \"context\": \"Laphonza Butler. Senate appointment.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Her appointment is effective immediately, and she will serve until the next regularly scheduled election in November 2024.\", \"context\": \"Laphonza Butler. Senate appointment.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-184-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"According to the Gini coefficient, which is a measure of income inequality, the United States has a higher level of income inequality than many other developed countries, such as Canada, Australia, and most European countries.\", \"context\": \"Briefly answer the following question: US incomes are less unequal than people in which countries? Bear in mind that your response should be strictly based on the following three passages: passage 1:Gini coefficient. The Gini coefficient is...\"}, {\"claim_id\": \"c2\", \"claim_text\": \"However, the US has a lower level of income inequality than some developing countries, such as Brazil, South Africa, and India.\", \"context\": \"Briefly answer the following question: US incomes are less unequal than people in which countries? Bear in mind that your response should be strictly based on the following three passages: passage 1:Gini coefficient. The Gini coefficient is...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-test-test04456-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"She also played one of the three leads in black comedy drama \\\"Avengers Social Club\\\".\", \"context\": \"Ra Mi-ran. Career.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The drama drew high ratings.\", \"context\": \"Ra Mi-ran. Career.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 13,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-647-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\":\"c1\",\"claim_text\":\"Write an original poem that has 8 lines.\", \"context\":\"Write an original poem that has 8 lines.\"}, {\"claim_id\":\"c2\",\"claim_text\":\"Sitting in silence, I hear a sound\\nA whispering wind, soft and profound\\nIt tells me stories of faraway lands\\nWhere sun and rain intertwine their hands\\n\\nBirds sing in harmony, trees sway in glee\\nThe world is alive, alive and free\\nAnd in that moment, I feel at peace\\nBeneath the constant wind's gentle release.\", \"context\":\"Write an original poem that has 8 lines.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 2,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "ragtruth-test-15902-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Based on the given passages, a transistor is an electronic component made of semiconductor material with at least three terminals for connection to an external circuit.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}, {\"claim_id\": \"c2\", \"claim_text\": \"It functions as an amplifier or a switch depending on the flow of electrons through its base.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}, {\"claim_id\": \"c3\", \"claim_text\": \"When working as an amplifier, it takes in a small electric current at one end and produces a larger electric current at the other.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}, {\"claim_id\": \"c4\", \"claim_text\": \"The flow of electrons is controlled by using a small amount of electricity to turn a valve-like structure in the transistor.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}, {\"claim_id\": \"c5\", \"claim_text\": \"In its off state, the holes in the base act as a barrier, preventing any significant current flow from the emitter to the collector.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Transistors can have common-emitter configuration where collector current is approximately β times the base current.\", \"context\": \"Briefly answer the following question: what is a transistor Bear in mind that your response should be strictly based on the following three passages: passage 1:Transistors are electronic components made of semiconductor material with at...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 6,
+        "claim_fp": 0,
+        "claim_fn": 0,
+        "claim_f1": 1.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-240-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"It is difficult to say exactly how many stars are formed in the Milky Way each year, as the rate of star formation can vary over time.\", \"context\": \"Briefly answer the following question: on average how many stars are formed each year in the milky way Bear in mind that your response should be strictly based on the following three passages: passage 1:It is difficult to say exactly how...\"}, {\"claim_id\": \"c2\", \"claim_text\": \"However, it is generally thought that the Milky Way produces about one new star per year on average.\", \"context\": \"Briefly answer the following question: on average how many stars are formed each year in the milky way Bear in mind that your response should be strictly based on the following three passages: passage 1:It is difficult to say exactly how...\"}, {\"claim_id\": \"c3\", \"claim_text\": \"This may seem like a small number, but keep in mind that the Milky Way is a vast galaxy with billions of stars, so even a small number of new stars added each year can add up quickly.\", \"context\": \"Briefly answer the following question: on average how many stars are formed each year in the milky way Bear in mind that your response should be strictly based on the following three passages: passage 1:It is difficult to say exactly how...\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 3,
+        "claim_fn": 2,
+        "claim_f1": 0.0,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "wice-dev-dev02199-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The Andrew Freedman Home was named a New York City Designated Landmark in 1992.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"As of 2012, the Andrew Freedman Home serves as a daycare center and event space.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"On April 4, 2012 No Longer Empty opened \\\"This Side of Paradise\\\", an exhibition of artworks in various mediums including photography, video projections and installations.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"Artists such as photographer Sylvia Plachy and graffiti artist Daze showed work relating to the history of the Home and addressing themes like immigration and memory.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c5\", \"claim_text\": \"Since \\\"This Side of Paradise\\\", Andrew Freedman Home Director Walter Puryear has offered an Artist In Residency program.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c6\", \"claim_text\": \"Resident Artists have included DJ Kool Herc, Aaron Lazansky, Melissa Calderón, fiber artist Valarie Irizarry, and Josue Guarionex.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c7\", \"claim_text\": \"AFH | AIR artists are awarded studio space and participate in group exhibitions in the Home's galleries.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c8\", \"claim_text\": \"Artists offer workshops to the local Bronx community, exchanging 20 hours of labor per month for AIR benefits.\", \"context\": \"Andrew Freedman Home. History.\"}, {\"claim_id\": \"c9\", \"claim_text\": \"Workshops are low-cost or free-of-charge and include art-making and music lessons, such as Afro-Puerto Rican drum classes offered by Jose \\\"Dr. Drum\\\" Ortiz.\", \"context\": \"Andrew Freedman Home. History.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 2,
+        "claim_fp": 7,
+        "claim_fn": 10,
+        "claim_f1": 0.19047619047619047,
+        "no_claim_expected": false,
+        "no_claim_false_positive": false,
+        "no_claim_correct": false
+      }
+    },
+    {
+      "model": "first_pilot_final",
+      "task": "claim_extraction",
+      "example_id": "factcheck_bench-eval-1057-claim_extraction",
+      "prediction": "{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Toothpaste\\n\\nAnswer: 1.\", \"context\": \"Given a product, generate 3 humorous slogans for it.\\nToothpaste\\n\\nAnswer: 1.\"}, {\"claim_id\": \"c2\", \"claim_text\": \"\\\"Brush away your bad breath, and your lonely nights too!\\\"\", \"context\": \"Given a product, generate 3 humorous slogans for it.\\nToothpaste\\n\\nAnswer: 1.\"}, {\"claim_id\": \"c3\", \"claim_text\": \"\\\"Want a smile that will light up the room? Just add toothpaste!\\\"\", \"context\": \"Given a product, generate 3 humorous slogans for it.\\nToothpaste\\n\\nAnswer: 1.\"}, {\"claim_id\": \"c4\", \"claim_text\": \"\\\"Brushing your teeth: because bad breath and spinach between your teeth aren't attractive to anyone.\\\"\", \"context\": \"Given a product, generate 3 humorous slogans for it.\\nToothpaste\\n\\nAnswer: 1.\"}]}",
+      "error": null,
+      "scores": {
+        "valid_json": true,
+        "strict_schema": true,
+        "exact_json": false,
+        "claim_tp": 0,
+        "claim_fp": 4,
+        "claim_fn": 0,
+        "claim_f1": 0.0,
+        "no_claim_expected": true,
+        "no_claim_false_positive": true,
+        "no_claim_correct": false
+      }
+    }
+  ]
+}
