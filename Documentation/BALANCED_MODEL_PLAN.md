@@ -119,7 +119,7 @@ At the recorded `$0.737` per million training tokens, one epoch is about **$3.09
 
 Known limitation: modal-verb claims make up 5.9% of extraction targets, up from 1.3%. They come mostly from attributed statements in RAGTruth news summaries ("officials said X may …"). Those statements are checkable, but a human spot check is worthwhile.
 
-### Proposed run (not started)
+### Training run
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\train_tinker_sft.py `
@@ -134,3 +134,62 @@ Acceptance criteria versus step 400:
 - **Frozen suite:** content F1 and recall improve; no-claim stays at least 5/6; verdict accuracy, search F1 and evidence F1 do not regress.
 - **Benchmark v2:** end-to-end F1 improves, especially Insufficient Evidence recall.
 - **Prompts:** report results under both extraction prompts.
+
+## Results (2026-12-07)
+
+Tinker session `af4f51e4-dc1c-5ba4-9291-9b82cf05a4cd` completed all 625 steps. Logs and checkpoints are in `runs/qwen35-4b-balanced-candidate-20261207/`. Held-out NLL on the candidate development split:
+
+| Step | 0 | 100 | 200 | 300 | 400 | 500 | 600 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| NLL | 0.874 | 0.089 | 0.075 | **0.069** | 0.082 | 0.078 | 0.077 |
+
+This development split differs from earlier runs', so these values are not comparable across runs.
+
+`scripts/evaluate_all_models.py --task-models balanced_candidate` ran every available model (25 variants) on benchmark v2. It also ran the four task suites for the seven new checkpoints only; the older models' task results come from `runs/eval-all-models-20261207/`. There were no sampling errors. Results are in `runs/eval-all-models-v2-20261207/`, and the combined table is `all-metrics-v2.csv`.
+
+### Task suites (frozen suite; extraction content-scored and rubric-clean)
+
+| Model | Extraction F1 | P | R | No-claim | Search | Evidence | Verdict | Dev verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| human_review step 400 (previous default) | 0.82 | **0.97** | 0.72 | **6/6** | 0.87 | 0.97 | 0.75 | 0.75 |
+| human_review step 600 | 0.85 | 0.95 | 0.76 | 5/6 | 0.87 | 0.97 | 0.75 | 0.79 |
+| **balanced step 200 (new default)** | 0.83 | 0.92 | 0.75 | 5/6 | 0.87 | 0.97 | 0.71 | 0.71 |
+| balanced step 300 | **0.86** | 0.96 | **0.77** | 5/6 | 0.87 | 0.97 | 0.75 | **0.83** |
+| balanced steps 400–final | 0.78–0.80 | 0.81 | 0.75 | 3–4/6 | 0.87 | 0.97 | 0.71–0.75 | 0.75–0.83 |
+
+### Benchmark v2 (18 passages, 38 gold claims)
+
+| Model | E2E F1 | Resolved | Non-claims emitted | Supported | Contradicted | Insufficient |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **balanced step 200** | **0.62** | 24/38 | 5 | 0.75 | 0.67 | 0.33 |
+| first_repair_final | 0.60 | 27/38 | 14 | 0.85 | 0.78 | 0.33 |
+| balanced step 400 | 0.55 | 21/38 | 4 | 0.75 | 0.33 | 0.33 |
+| balanced step 300 | 0.54 | 21/38 | 6 | 0.70 | 0.56 | 0.22 |
+| human_review step 300 | 0.53 | 21/38 | 8 | 0.70 | 0.33 | 0.44 |
+| first_pilot_final | 0.52 | 25/38 | 24 | 0.70 | 0.89 | 0.33 |
+| human_review step 400 | 0.51 | 20/38 | 8 | 0.70 | 0.33 | 0.33 |
+| human_review step 600 / final | 0.48 | 19/38 | 9 | 0.65 | 0.33 | 0.33 |
+| extraction_repair, best (step 200) | 0.44 | 14/38 | 6 | 0.50 | 0.22 | 0.22 |
+
+Base, smoke and extraction_repair step 100 resolve no claims.
+
+### Decision
+
+The project owner selected **balanced step 200** as the runtime default because it had the best end-to-end result. Compared with the previous default it:
+
+- resolves 24 rather than 20 of 38 claims;
+- emits fewer non-claims (5 rather than 8); and
+- improves Contradicted recall from 0.33 to 0.67.
+
+Its frozen verdict accuracy is lower (0.71 against 0.75), and it fails one no-claim case. Balanced step 300 is the strongest alternative on the task suites. The margins are small: one claim is about 2.6 points on v2, and each task has 24 frozen cases.
+
+### Remaining failure modes
+
+- **Insufficient Evidence is not solved.** No model resolves more than 4 of 9 such claims, and verdict stratification did not raise it. Typical errors:
+  - calling a claim Supported when two sources conflict;
+  - treating a weekend-only survey as evidence about all visitors; and
+  - calling a person-attribution claim Contradicted when the source names only the firm.
+- **Decoy documents mislead every model.** The bus report is cited for a tram claim, and the 2021 exhibition for a 2019 claim.
+- **Long mixed passages revert to copying sentences.** On the seven-sentence harbour passage, the previous default and balanced step 300 emit every sentence verbatim, including four opinions or predictions, and leave the compound sentences unsplit: 0 of 6 claims resolved. The scorer requires compound sentences to be split, as the rubric does, so unsplit but true compound claims receive no credit. Partial credit for that case would be a reasonable scoring refinement.
+
+Next data work should target scope, attribution and conflicting-source Insufficient Evidence cases, and long passages that mix claims with opinions.

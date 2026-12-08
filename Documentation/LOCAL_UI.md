@@ -26,7 +26,7 @@ The page opens at `http://127.0.0.1:8765/`. Stop the server with Ctrl+C.
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--port` | `8765` | Local port |
-| `--checkpoint` | runtime default (step 400) | Sampler checkpoint for live mode |
+| `--checkpoint` | runtime default (balanced step 200) | Sampler checkpoint for live mode |
 | `--max-claims` | `8` | Claims checked per submission; extra claims are skipped and noted |
 | `--output-dir` | `prototype_outputs` | Where each JSON report is saved |
 | `--open` | off | Open the default browser |

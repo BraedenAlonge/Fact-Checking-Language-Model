@@ -36,13 +36,17 @@ RUNS = {
     "first_repair": "qwen35-4b-repaired-pilot-20261109-125133",
     "human_review_repair": "qwen35-4b-smoke-20261206-232043",
     "extraction_repair": "qwen35-4b-extraction-repair-20261207",
+    "balanced_candidate": "qwen35-4b-balanced-candidate-20261207",
 }
 
 
 def checkpoints() -> dict[str, str | None]:
     result = {"base": None}
     for label, directory in RUNS.items():
-        for row in load_rows(ROOT / "runs" / directory / "checkpoints.jsonl"):
+        path = ROOT / "runs" / directory / "checkpoints.jsonl"
+        if not path.exists():
+            continue
+        for row in load_rows(path):
             result[f"{label}_{row['name']}"] = row["sampler_path"]
     return result
 
@@ -298,8 +302,12 @@ async def execute(args, all_models, suites, fixture) -> None:
     print(f"{len(models)} available variants and {len(missing)} absent checkpoints", flush=True)
     archive_results(args.output, suites)
     semaphore = asyncio.Semaphore(args.concurrency)
+    task_models = {
+        name: cp for name, cp in models.items()
+        if not args.task_models or any(name.startswith(prefix) for prefix in args.task_models)
+    }
     await asyncio.gather(
-        task_results(args, models, suites, semaphore, {}),
+        task_results(args, task_models, suites, semaphore, {}),
         pipeline_results(args, models, fixture, semaphore, {}),
     )
     write_matrix(args.output)
@@ -317,6 +325,11 @@ def main() -> None:
         "--pipeline-fixture", type=Path, default=ROOT / "tests/fixtures/pipeline_eval_v2.json",
         help="End-to-end fixture. v1 (pipeline_eval.json) reproduces the 2026-12-07 run.",
     )
+    parser.add_argument(
+        "--task-models", type=lambda v: [x for x in v.split(",") if x], default=[],
+        help="Comma-separated model-name prefixes for the task suites (default: all). "
+             "The end-to-end benchmark always runs for every model.",
+    )
     args = parser.parse_args()
     if args.concurrency < 1:
         parser.error("--concurrency must be positive")
@@ -328,6 +341,8 @@ def main() -> None:
     fixture = json.loads(args.pipeline_fixture.read_bytes())
     print(json.dumps({
         "execute": args.execute, "models": list(models),
+        "task_suite_models": [m for m in models if not args.task_models
+                              or any(m.startswith(p) for p in args.task_models)],
         "task_suites": {name: len(rows) for name, rows in suites.items()},
         "pipeline_passages": len(fixture["cases"]),
     }, indent=2), flush=True)

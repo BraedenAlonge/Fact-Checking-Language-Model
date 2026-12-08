@@ -1,0 +1,894 @@
+{
+  "summary": {
+    "passages": 18,
+    "extraction_errors": 10,
+    "counts": {
+      "gold_claims": 38,
+      "emitted_claims": 11,
+      "gold_supported": 20,
+      "exact_matches": 10,
+      "claim_processing_error": 11,
+      "fuzzy_matches": 1,
+      "matched_claims": 11,
+      "missed_claims": 27,
+      "truncated_outputs": 0,
+      "negative_cases": 3,
+      "correct_empty_cases": 3,
+      "gold_contradicted": 9,
+      "gold_insufficient_evidence": 9
+    },
+    "end_to_end_f1": 0.0,
+    "end_to_end_precision": 0.0,
+    "end_to_end_recall": 0.0,
+    "claim_recall": 0.2894736842105263,
+    "claim_precision": 1.0,
+    "claim_f1": 0.4489795918367347,
+    "non_claim_outputs": 0,
+    "unmatched_outputs": 0,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "resolved_by_gold_label": {
+      "contradicted": 0.0,
+      "insufficient_evidence": 0.0,
+      "supported": 0.0
+    },
+    "no_claim_accuracy": 1.0
+  },
+  "records": [
+    {
+      "id": "library",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:33:45.830577+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats.",
+        "claim_extraction": {
+          "total_generated": 2,
+          "processed": 2,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Alder Library opened on May 6, 2014.",
+              "context": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence selection keys mismatch; missing=['claim_id', 'needs_refinement', 'refinement_reason'], extra=['claim', 'query_refinement_needed']; final response='{\"claim\":{\"claim_id\":\"c1\",\"claim_text\":\"Alder Library opened on May 6, 2014.\"},\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library opening notice\",\"url\":\"https://benchmark.example/alder-opening\",\"source_type\":\"web\",\"excerpt\":\"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\",\"stance\":\"supports\",\"quality\":\"high\"},{\"source_id\":\"s2\",\"title\":\"Alder Bridge history\",\"url\":\"https://benchmark.example/alder-bridge\",\"source_type\":\"web\",\"excerpt\":\"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\",\"stance\":\"neutral\",\"quality\":\"high\"},{\"source_id\":\"s3\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"source_type\":\"web\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\",\"stance\":\"neutral\",\"quality\":\"high\"},{\"source_id\":\"s4\",\"title\":\"Brindle ferry annual report\",\"url\":\"https://benchmark.example/brindle-ferry\",\"source_type\":\"web\",\"excerpt\":\"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\",\"stance\":\"neutral\",\"quality\":\"high\"}],\"query_refinement_needed\":false}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "The main reading room of Alder Library has 42 seats.",
+              "context": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"c2\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Alder Library opening notice\", \"url\": \"https://benchmark.example/alder-opening\", \"source_type\": \"web\", \"excerpt\": \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "c1",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence selection keys mismatch; missing=['claim_id', 'needs_refinement', 'refinement_reason'], extra=['claim', 'query_refinement_needed']; final response='{\"claim\":{\"claim_id\":\"c1\",\"claim_text\":\"Alder Library opened on May 6, 2014.\"},\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library opening notice\",\"url\":\"https://benchmark.example/alder-opening\",\"source_type\":\"web\",\"excerpt\":\"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\",\"stance\":\"supports\",\"quality\":\"high\"},{\"source_id\":\"s2\",\"title\":\"Alder Bridge history\",\"url\":\"https://benchmark.example/alder-bridge\",\"source_type\":\"web\",\"excerpt\":\"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\",\"stance\":\"neutral\",\"quality\":\"high\"},{\"source_id\":\"s3\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"source_type\":\"web\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\",\"stance\":\"neutral\",\"quality\":\"high\"},{\"source_id\":\"s4\",\"title\":\"Brindle ferry annual report\",\"url\":\"https://benchmark.example/brindle-ferry\",\"source_type\":\"web\",\"excerpt\":\"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\",\"stance\":\"neutral\",\"quality\":\"high\"}],\"query_refinement_needed\":false}'"
+          },
+          {
+            "claim_id": "c2",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"c2\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Alder Library opening notice\", \"url\": \"https://benchmark.example/alder-opening\", \"source_type\": \"web\", \"excerpt\": \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'"
+          }
+        ]
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 2,
+          "gold_supported": 2,
+          "exact_matches": 1,
+          "claim_processing_error": 2,
+          "fuzzy_matches": 1,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Alder Library opened on May 6, 2014.",
+            "gold_index": 0,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "The main reading room of Alder Library has 42 seats.",
+            "gold_index": 1,
+            "match": "fuzzy",
+            "outcome": "claim_processing_error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transit",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['checkable']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"The Brindle tram carried 1,200,000 riders in 2023.\", \"context\": \"The Brindle tram carried 1,200,000 riders in 2023. The Brindle tram\\'s eastern extension opened in October 2022. Double-check the totals before you publish.\", \"checkable\": true}, {\"claim_id\": \"c2\", \"claim_text\": \"The Brindle tram\\'s eastern extension opened in October 2022.\", \"context\": \"The Brindle tram carried 1,200,000 riders in 2023. The Brindle tram\\'s eastern extension opened in October 2022. Double-check the totals before you publish.\", \"checkable\": true}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Brindle tram carried 1,200,000 riders in 2023.",
+          "The Brindle tram's eastern extension opened in October 2022."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "gallery",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['confidence', 'source']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Mira Vale curated the Orchard Gallery\\'s 2019 exhibition.\", \"context\": \"1. Please look up the Orchard Gallery exhibition. 2. Mira Vale curated the Orchard Gallery\\'s 2019 exhibition. The Orchard Gallery\\'s 2019 exhibition featured 28 works. I think the display looked wonderful.\", \"confidence\": 0.9, \"source\": \"user\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The Orchard Gallery\\'s 2019 exhibition featured 28 works.\", \"context\": \"1. Please look up the Orchard Gallery exhibition. 2. Mira Vale curated the Orchard Gallery\\'s 2019 exhibition. The Orchard Gallery\\'s 2019 exhibition featured 28 works. I think the display looked wonderful.\", \"confidence\": 0.9, \"source\": \"user\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+          "The Orchard Gallery's 2019 exhibition featured 28 works."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "survey",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['confidence', 'source']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Researchers surveyed the eastern half of North Fen in April 2021.\", \"context\": \"Researchers surveyed the eastern half of North Fen in April 2021. The western half of North Fen had 76 nesting pairs in April 2021. Please send me the report.\", \"confidence\": 0.95, \"source\": \"unknown\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The western half of North Fen had 76 nesting pairs in April 2021.\", \"context\": \"Researchers surveyed the eastern half of North Fen in April 2021. The western half of North Fen had 76 nesting pairs in April 2021. Please send me the report.\", \"confidence\": 0.95, \"source\": \"unknown\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Researchers surveyed the eastern half of North Fen in April 2021.",
+          "The western half of North Fen had 76 nesting pairs in April 2021."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "renovation",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['source']; final response='{\"claims\": [{\"claim_id\": \"1\", \"claim_text\": \"The Morrow Museum announced a planned roof renovation in 2020.\", \"context\": \"The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.\", \"source\": \"The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.\"}, {\"claim_id\": \"2\", \"claim_text\": \"The Morrow Museum completed its roof renovation in 2020.\", \"context\": \"The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.\", \"source\": \"The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Morrow Museum announced a planned roof renovation in 2020.",
+          "The Morrow Museum completed its roof renovation in 2020."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "hours",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:33:45.861548+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays.",
+        "claim_extraction": {
+          "total_generated": 2,
+          "processed": 2,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Alder Library's north entrance is step-free.",
+              "context": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence selection keys mismatch; missing=['refinement_reason'], extra=[]; final response='{\"claim_id\":\"c1\",\"needs_refinement\":false,\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"source_type\":\"web\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"}]}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "Alder Library closes at 8 p.m. on Saturdays.",
+              "context": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"},{\"source_id\":\"s2\",\"title\":\"Alder Library opening notice\",\"url\":\"https://benchmark.example/alder-opening\",\"excerpt\":\"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"},{\"source_id\":\"s3\",\"title\":\"Alder Bridge history\",\"url\":\"https://benchmark.example/alder-bridge\",\"excerpt\":\"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "c1",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence selection keys mismatch; missing=['refinement_reason'], extra=[]; final response='{\"claim_id\":\"c1\",\"needs_refinement\":false,\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"source_type\":\"web\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"}]}'"
+          },
+          {
+            "claim_id": "c2",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Alder Library visitor guide\",\"url\":\"https://benchmark.example/alder-hours\",\"excerpt\":\"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"},{\"source_id\":\"s2\",\"title\":\"Alder Library opening notice\",\"url\":\"https://benchmark.example/alder-opening\",\"excerpt\":\"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"},{\"source_id\":\"s3\",\"title\":\"Alder Bridge history\",\"url\":\"https://benchmark.example/alder-bridge\",\"excerpt\":\"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'"
+          }
+        ]
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 2,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "exact_matches": 2,
+          "claim_processing_error": 2,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Alder Library's north entrance is step-free.",
+            "gold_index": 0,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "Alder Library closes at 8 p.m. on Saturdays.",
+            "gold_index": 1,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seat-count",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=['claim_id', 'claim_text', 'context'], extra=['claim', 'source']; final response='{\"claims\": [{\"claim\": \"Vale Theater has 310 seats.\", \"source\": \"Vale Theater has 310 seats.\"}, {\"claim\": \"Vale Theater\\'s balcony has 54 seats.\", \"source\": \"Vale Theater\\'s balcony has 54 seats.\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Vale Theater has 310 seats.",
+          "Vale Theater's balcony has 54 seats."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:52.692967+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    },
+    {
+      "id": "list",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:52.707922+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    },
+    {
+      "id": "harbour",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\"claims\": [\"The town\\'s lighthouse was built in 1871 and automated in 1989.\", \"Its harbour was dredged in 2016 to a depth of 15 metres, and it handled 3.4 million tonnes of cargo in 2022.\", \"The council approved a new ferry terminal in March 2023, and construction began that summer.\"]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 6,
+          "emitted_claims": 0,
+          "gold_supported": 4,
+          "gold_contradicted": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 6,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The town's lighthouse was built in 1871.",
+          "The lighthouse was automated in 1989.",
+          "Its harbour was dredged in 2016 to a depth of 15 metres.",
+          "It handled 3.4 million tonnes of cargo in 2022.",
+          "The council approved a new ferry terminal in March 2023.",
+          "Construction began that summer."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "rainfall",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['checkable']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018.\", \"context\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley\\'s farmers\\' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.\", \"checkable\": true}, {\"claim_id\": \"c2\", \"claim_text\": \"The study examined data from 40 weather stations.\", \"context\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley\\'s farmers\\' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.\", \"checkable\": true}, {\"claim_id\": \"c3\", \"claim_text\": \"The valley\\'s farmers\\' cooperative has 230 member farms.\", \"context\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley\\'s farmers\\' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.\", \"checkable\": true}, {\"claim_id\": \"c4\", \"claim_text\": \"Most of the valley\\'s farmers\\' cooperative member farms grow barley.\", \"context\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley\\'s farmers\\' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.\", \"checkable\": true}, {\"claim_id\": \"c5\", \"claim_text\": \"Farmers in the Teral Valley are switching to drought-resistant wheat.\", \"context\": \"According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley\\'s farmers\\' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.\", \"checkable\": true}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 5,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 3,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 5,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018.",
+          "The study examined data from 40 weather stations.",
+          "The valley's farmers' cooperative has 230 member farms.",
+          "Most of the cooperative's member farms grow barley.",
+          "Farmers there are switching to drought-resistant wheat."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "tram-compound",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:33:46.977458+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "The Brindle tram carried 820,000 riders in 2023, and its eastern extension opened in October 2021.",
+        "claim_extraction": {
+          "total_generated": 2,
+          "processed": 2,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "The Brindle tram carried 820,000 riders in 2023.",
+              "context": "The Brindle tram carried 820,000 riders in 2023, and its eastern extension opened in October 2021."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Brindle tram annual report\", \"url\": \"https://benchmark.example/brindle-tram\", \"source_type\": \"web\", \"excerpt\": \"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"}, {\"source_id\": \"s3\", \"title\": \"Brindle ferry annual report\", \"url\": \"https://benchmark.example/brindle-ferry\", \"source_type\": \"web\", \"excerpt\": \"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "The Brindle tram's eastern extension opened in October 2021.",
+              "context": "The Brindle tram carried 820,000 riders in 2023, and its eastern extension opened in October 2021."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Brindle tram annual report\",\"url\":\"https://benchmark.example/brindle-tram\",\"excerpt\":\"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"},{\"source_id\":\"s2\",\"title\":\"Brindle ferry annual report\",\"url\":\"https://benchmark.example/brindle-ferry\",\"excerpt\":\"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states the Brindle tram\\'s eastern extension opened in October 2021, but the evidence from s1 indicates it opened in October 2022. The evidence from s2 refers to a ferry, not a tram, so it is not relevant to the claim. Therefore, the query needs refinement to clarify the distinction between the tram and ferry.\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "c1",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"c1\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Brindle tram annual report\", \"url\": \"https://benchmark.example/brindle-tram\", \"source_type\": \"web\", \"excerpt\": \"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"}, {\"source_id\": \"s3\", \"title\": \"Brindle ferry annual report\", \"url\": \"https://benchmark.example/brindle-ferry\", \"source_type\": \"web\", \"excerpt\": \"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'"
+          },
+          {
+            "claim_id": "c2",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Brindle tram annual report\",\"url\":\"https://benchmark.example/brindle-tram\",\"excerpt\":\"The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022.\"},{\"source_id\":\"s2\",\"title\":\"Brindle ferry annual report\",\"url\":\"https://benchmark.example/brindle-ferry\",\"excerpt\":\"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states the Brindle tram\\'s eastern extension opened in October 2021, but the evidence from s1 indicates it opened in October 2022. The evidence from s2 refers to a ferry, not a tram, so it is not relevant to the claim. Therefore, the query needs refinement to clarify the distinction between the tram and ferry.\"}'"
+          }
+        ]
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 2,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "exact_matches": 2,
+          "claim_processing_error": 2,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "The Brindle tram carried 820,000 riders in 2023.",
+            "gold_index": 0,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "The Brindle tram's eastern extension opened in October 2021.",
+            "gold_index": 1,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery-scope",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:33:46.977458+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "The Orchard Gallery's 2019 exhibition featured 28 works. Alder Library opened on May 6, 2004.",
+        "claim_extraction": {
+          "total_generated": 2,
+          "processed": 2,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "1",
+              "claim_text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+              "context": ""
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): invalid evidence stance: 'neutral'; final response='{\"claim_id\":\"1\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Orchard Gallery 2021 exhibition\",\"url\":\"https://benchmark.example/orchard-2021\",\"excerpt\":\"Mira Vale curated the Orchard Gallery\\'s 2021 exhibition, which featured 28 works.\",\"quality\":\"low\",\"stance\":\"neutral\"},{\"source_id\":\"s2\",\"title\":\"Orchard Gallery exhibition archive\",\"url\":\"https://benchmark.example/orchard-gallery\",\"excerpt\":\"Mira Vale curated the Orchard Gallery\\'s 2019 exhibition. The exhibition featured 18 works.\",\"quality\":\"low\",\"stance\":\"neutral\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states the 2019 exhibition featured 28 works, but the search results indicate it featured 18 works. The query should be refined to verify the exact number of works in the 2019 exhibition.\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "2",
+              "claim_text": "Alder Library opened on May 6, 2004.",
+              "context": ""
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"2\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Alder Bridge history\", \"url\": \"https://benchmark.example/alder-bridge\", \"source_type\": \"web\", \"excerpt\": \"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\"}, {\"source_id\": \"s2\", \"title\": \"Alder Library opening notice\", \"url\": \"https://benchmark.example/alder-opening\", \"source_type\": \"web\", \"excerpt\": \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"}, {\"source_id\": \"s3\", \"title\": \"Alder Library visitor guide\", \"url\": \"https://benchmark.example/alder-hours\", \"source_type\": \"web\", \"excerpt\": \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"}, {\"source_id\": \"s4\", \"title\": \"Brindle ferry annual report\", \"url\": \"https://benchmark.example/brindle-ferry\", \"source_type\": \"web\", \"excerpt\": \"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "1",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): invalid evidence stance: 'neutral'; final response='{\"claim_id\":\"1\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Orchard Gallery 2021 exhibition\",\"url\":\"https://benchmark.example/orchard-2021\",\"excerpt\":\"Mira Vale curated the Orchard Gallery\\'s 2021 exhibition, which featured 28 works.\",\"quality\":\"low\",\"stance\":\"neutral\"},{\"source_id\":\"s2\",\"title\":\"Orchard Gallery exhibition archive\",\"url\":\"https://benchmark.example/orchard-gallery\",\"excerpt\":\"Mira Vale curated the Orchard Gallery\\'s 2019 exhibition. The exhibition featured 18 works.\",\"quality\":\"low\",\"stance\":\"neutral\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states the 2019 exhibition featured 28 works, but the search results indicate it featured 18 works. The query should be refined to verify the exact number of works in the 2019 exhibition.\"}'"
+          },
+          {
+            "claim_id": "2",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\": \"2\", \"evidence\": [{\"source_id\": \"s1\", \"title\": \"Alder Bridge history\", \"url\": \"https://benchmark.example/alder-bridge\", \"source_type\": \"web\", \"excerpt\": \"Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath.\"}, {\"source_id\": \"s2\", \"title\": \"Alder Library opening notice\", \"url\": \"https://benchmark.example/alder-opening\", \"source_type\": \"web\", \"excerpt\": \"Alder Library opened on May 6, 2014. Its main reading room has 42 seats.\"}, {\"source_id\": \"s3\", \"title\": \"Alder Library visitor guide\", \"url\": \"https://benchmark.example/alder-hours\", \"source_type\": \"web\", \"excerpt\": \"Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free.\"}, {\"source_id\": \"s4\", \"title\": \"Brindle ferry annual report\", \"url\": \"https://benchmark.example/brindle-ferry\", \"source_type\": \"web\", \"excerpt\": \"The Brindle ferry carried 820,000 riders in 2021. The ferry\\'s eastern route opened in October 2021.\"}], \"needs_refinement\": false, \"refinement_reason\": \"\"}'"
+          }
+        ]
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 2,
+          "gold_contradicted": 2,
+          "exact_matches": 2,
+          "claim_processing_error": 2,
+          "matched_claims": 2,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+            "gold_index": 0,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "Alder Library opened on May 6, 2004.",
+            "gold_index": 1,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "park",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:33:54.841505+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Kestrel Park covers 1,150 hectares. In 2022, 64 percent of all Kestrel Park visitors arrived by car. The park opened a new visitor centre in 2023. I can't wait to go back in the spring.",
+        "claim_extraction": {
+          "total_generated": 3,
+          "processed": 3,
+          "truncated": false
+        },
+        "claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "claim_text": "Kestrel Park covers 1,150 hectares.",
+              "context": "Kestrel Park covers 1,150 hectares. In 2022, 64 percent of all Kestrel Park visitors arrived by car. The park opened a new visitor centre in 2023. I can't wait to go back in the spring."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\":\"c1\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park management plan\",\"url\":\"https://benchmark.example/kestrel-plan\",\"source_type\":\"web\",\"excerpt\":\"Kestrel Park covers 1,150 hectares. The park\\'s management plan proposes a new visitor centre.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "c2",
+              "claim_text": "In 2022, 64 percent of all Kestrel Park visitors arrived by car.",
+              "context": "Kestrel Park covers 1,150 hectares. In 2022, 64 percent of all Kestrel Park visitors arrived by car. The park opened a new visitor centre in 2023. I can't wait to go back in the spring."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park visitor survey 2022\",\"url\":\"https://benchmark.example/kestrel-survey\",\"excerpt\":\"A survey of weekend visitors to Kestrel Park in 2022 found that 64 percent arrived by car. Weekday visitors were not surveyed.\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states \\'all Kestrel Park visitors\\' but the evidence only covers weekend visitors, so the claim cannot be fully supported.\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          },
+          {
+            "claim": {
+              "claim_id": "c3",
+              "claim_text": "The park opened a new visitor centre in 2023.",
+              "context": "Kestrel Park covers 1,150 hectares. In 2022, 64 percent of all Kestrel Park visitors arrived by car. The park opened a new visitor centre in 2023. I can't wait to go back in the spring."
+            },
+            "status": "error",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\":\"c3\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park management plan\",\"url\":\"https://benchmark.example/kestrel-plan\",\"source_type\":\"web\",\"excerpt\":\"Kestrel Park covers 1,150 hectares. The park\\'s management plan proposes a new visitor centre.\"},{\"source_id\":\"s2\",\"title\":\"Kestrel Park visitor survey 2022\",\"url\":\"https://benchmark.example/kestrel-survey\",\"source_type\":\"web\",\"excerpt\":\"A survey of weekend visitors to Kestrel Park in 2022 found that 64 percent arrived by car. Weekday visitors were not surveyed.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'",
+            "search_attempts": [],
+            "retrieved_sources": [],
+            "evidence_selection": null,
+            "evaluation": null,
+            "citations": []
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "c1",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\":\"c1\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park management plan\",\"url\":\"https://benchmark.example/kestrel-plan\",\"source_type\":\"web\",\"excerpt\":\"Kestrel Park covers 1,150 hectares. The park\\'s management plan proposes a new visitor centre.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'"
+          },
+          {
+            "claim_id": "c2",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=[]; final response='{\"claim_id\":\"c2\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park visitor survey 2022\",\"url\":\"https://benchmark.example/kestrel-survey\",\"excerpt\":\"A survey of weekend visitors to Kestrel Park in 2022 found that 64 percent arrived by car. Weekday visitors were not surveyed.\"}],\"needs_refinement\":true,\"refinement_reason\":\"The claim states \\'all Kestrel Park visitors\\' but the evidence only covers weekend visitors, so the claim cannot be fully supported.\"}'"
+          },
+          {
+            "claim_id": "c3",
+            "error": "ModelResponseError: evidence_selection failed schema validation after 2 response(s): evidence[0] keys mismatch; missing=['quality', 'stance'], extra=['source_type']; final response='{\"claim_id\":\"c3\",\"evidence\":[{\"source_id\":\"s1\",\"title\":\"Kestrel Park management plan\",\"url\":\"https://benchmark.example/kestrel-plan\",\"source_type\":\"web\",\"excerpt\":\"Kestrel Park covers 1,150 hectares. The park\\'s management plan proposes a new visitor centre.\"},{\"source_id\":\"s2\",\"title\":\"Kestrel Park visitor survey 2022\",\"url\":\"https://benchmark.example/kestrel-survey\",\"source_type\":\"web\",\"excerpt\":\"A survey of weekend visitors to Kestrel Park in 2022 found that 64 percent arrived by car. Weekday visitors were not surveyed.\"}],\"needs_refinement\":false,\"refinement_reason\":\"\"}'"
+          }
+        ]
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 3,
+          "emitted_claims": 3,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 2,
+          "exact_matches": 3,
+          "claim_processing_error": 3,
+          "matched_claims": 3,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [],
+        "outputs": [
+          {
+            "text": "Kestrel Park covers 1,150 hectares.",
+            "gold_index": 0,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "In 2022, 64 percent of all Kestrel Park visitors arrived by car.",
+            "gold_index": 1,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          },
+          {
+            "text": "The park opened a new visitor centre in 2023.",
+            "gold_index": 2,
+            "match": "exact",
+            "outcome": "claim_processing_error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "attribution",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['source']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Calloway Hall was designed by Edwin Rook.\", \"context\": \"\", \"source\": \"\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Calloway Hall was completed in 1912.\", \"context\": \"\", \"source\": \"\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_insufficient_evidence": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Calloway Hall was designed by Edwin Rook.",
+          "It was completed in 1912."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "conflict",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['source']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Harlow Mill was built in 1832.\", \"context\": \"\", \"source\": \"\"}, {\"claim_id\": \"c2\", \"claim_text\": \"Harlow Mill is the oldest working mill in the county.\", \"context\": \"\", \"source\": \"\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_insufficient_evidence": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Harlow Mill was built in 1832.",
+          "It is the oldest working mill in the county."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "negation",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] keys mismatch; missing=[], extra=['source']; final response='{\"claims\": [{\"claim_id\": \"c1\", \"claim_text\": \"Alder Library\\'s north entrance is not step-free.\", \"context\": \"\", \"source\": \"\"}, {\"claim_id\": \"c2\", \"claim_text\": \"The library closes at 6 p.m. on Saturdays.\", \"context\": \"\", \"source\": \"\"}]}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library's north entrance is not step-free.",
+          "The library closes at 6 p.m. on Saturdays."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "creative-request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:52.692967+00:00",
+        "model_checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "tinker://025f612e-7bd8-5fdf-900c-7052a74c08b0:train:0/sampler_weights/final",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Here is a short poem about autumn: leaves drift down like sleepy embers, and the hills wear amber coats. Could you suggest a title? Please keep it under five words, and tell me what you think.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    }
+  ]
+}

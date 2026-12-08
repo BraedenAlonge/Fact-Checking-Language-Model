@@ -52,8 +52,10 @@ The default DDGS search provider needs no key. To use Brave Search instead, set 
 For a point-and-click version, start the local page. `--demo` is free and offline; `--execute` uses the model and live search and is paid:
 
 ```powershell
-.\.venv\Scripts\python.exe scriptsun_ui.py --demo --open
-.\.venv\Scripts\python.exe scriptsun_ui.py --execute --open
+.\.venv\Scripts\python.exe scripts
+un_ui.py --demo --open
+.\.venv\Scripts\python.exe scripts
+un_ui.py --execute --open
 ```
 
 See `Documentation/LOCAL_UI.md`.
@@ -74,6 +76,8 @@ Each JSONL line is a complete chat-style training record. The assistant response
 Public datasets have been converted into the four tasks. Training and evaluation JSONL files are in `data/processed/`. Counts and the mapping rules are in `Documentation/DATA_BUILD.txt`.
 
 The research prototype is now complete through human-reviewed evaluation. The selected `Qwen/Qwen3.5-4B` LoRA checkpoint is step 400 of the human-review-guided repair run. It has been evaluated once on a frozen 96-example suite (24 examples per task), with no training overlap. The strongest measured behaviors are search planning and evidence fidelity; the main remaining model weaknesses are exact claim boundaries and overconfident verdicts when the correct label is `Insufficient Evidence`. See `Documentation/FINAL_PROTOTYPE_EVALUATION.md` for the results and `Documentation/PROJECT_PROGRESS.md` for the current handoff and next work.
+
+**Update (2026-12-07):** a label-balanced candidate trained with new sentence-decomposition and mixed-passage extraction data is now the runtime default (balanced-candidate step 200). It scored best on end-to-end benchmark v2: 0.62 F1, 24 of 38 claims resolved, against 0.51 for step 400. The exact-text extraction F1 above greatly understates extraction quality; content-based matching gives about 0.82–0.86. See `Documentation/BALANCED_MODEL_PLAN.md`.
 
 The end-to-end benchmark starts from raw passages and measures how many gold claims receive a correct verdict with an accepted citation. Step 400 and a step-200 extraction-only swap both scored 12/14 on nine synthetic passages with a fixed evidence corpus. Step 400 remains the runtime default. The next evaluation milestone is an independently labeled set of longer, realistic passages. See [the benchmark configuration and results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation).
 

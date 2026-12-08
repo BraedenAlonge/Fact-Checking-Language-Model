@@ -20,9 +20,12 @@ from .schemas import (
 )
 
 
+# Balanced-candidate run, step 200: best end-to-end F1 on benchmark v2.
+# The previous default was human-review repair step 400
+# (tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400).
 DEFAULT_CHECKPOINT = (
-    "tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/"
-    "sampler_weights/000400"
+    "tinker://af4f51e4-dc1c-5ba4-9291-9b82cf05a4cd:train:0/"
+    "sampler_weights/000200"
 )
 
 SYSTEM_PROMPTS = {

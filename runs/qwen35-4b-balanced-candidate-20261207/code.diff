@@ -1,0 +1,798 @@
+### repo: D:\Fact-Checking-Language-Model @ c6f22ad178705f7f7aeeebca721c290e2ff13aca
+modules: tinker_cookbook
+-- repo-wide (vs HEAD, staged+unstaged) --
+diff --git a/Documentation/PROJECT_PROGRESS.md b/Documentation/PROJECT_PROGRESS.md
+index 17e9074..56fd1df 100644
+--- a/Documentation/PROJECT_PROGRESS.md
++++ b/Documentation/PROJECT_PROGRESS.md
+@@ -59,6 +59,14 @@ The cross-checkpoint evaluator in `scripts/evaluate_all_models.py` inventories t
+ 
+ The 2026-12-07 comparison completed all five evaluations for 18 available variants. Six first-repair periodic checkpoints were absent from the service inventory. Archived predictions cover the original benchmark for two of those checkpoints and 73 human-reviewed cases for one. On the full human-reviewed suite with the original prompt, the first pilot led extraction F1 at 0.4638 but failed all six no-claim cases. Human-review repair step 300 reached 0.3303 versus step 400's 0.2911, with the same search, evidence and verdict headline scores. Step 300 handled five of six no-claim cases, and step 400 handled six. Both scored 12/14 correct cited verdicts with four unmatched outputs in the synthetic end-to-end benchmark. Step 400 remains the runtime default. See [the complete comparison](../runs/eval-all-models-20261207/comparison.csv).
+ 
++### Benchmark v2 and balanced candidate (2026-12-07, later)
++
++The exact-text extraction F1 of 0.2911 substantially understates step 400. The reviewed gold rewords claims, so a content-based rescore of the saved predictions gives 0.823 F1 with 0.968 precision on the rubric-consistent frozen cases. Its remaining weakness is copying dense sentences whole instead of splitting their separately checkable claims.
++
++The v1 end-to-end headline ignored extracted non-claims. Benchmark v2 adds precision, labelled non-claims, decoy documents, harder passages and more Insufficient Evidence gold.
++
++New WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data feed an audited, label-balanced candidate pilot that excludes frozen IDs. It has not been trained; the expected cost is about $3.6â€“3.8. Step 400 remains the runtime default. See `Documentation/BALANCED_MODEL_PLAN.md`.
++
+ ## Current status
+ 
+ | Area | Status | Notes |
+@@ -369,6 +377,11 @@ Once these items are complete, the project can reasonably claim that the full pr
+ - [x] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
+ - [x] Prepare a non-frozen claim-extraction repair candidate with source-preserving long-form targets and dedicated development holdouts.
+ - [x] Train and evaluate a claim-extraction-repair candidate. Retain the existing runtime default after reviewing the results.
++- [x] Rescore saved extraction predictions with boundary-tolerant content matching (`scripts/rescore_extraction.py`).
++- [x] Build end-to-end benchmark v2 with precision-aware scoring and labelled non-claims.
++- [x] Add WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data; prepare and audit the balanced candidate pilot.
++- [ ] Decide whether to train the balanced candidate, then evaluate it and step 400 on benchmark v2.
++- [ ] Human spot-check a sample of `wice_decomposition` and `claimbuster_passage` targets.
+ - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
+ - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
+ - [ ] Decide whether to set checkpoint TTLs or delete obsolete smoke artifacts.
+diff --git a/Documentation/PROTOTYPE_RUNTIME.md b/Documentation/PROTOTYPE_RUNTIME.md
+index 42debf2..67441bc 100644
+--- a/Documentation/PROTOTYPE_RUNTIME.md
++++ b/Documentation/PROTOTYPE_RUNTIME.md
+@@ -144,6 +144,10 @@ The primary score divides claims with the expected verdict and at least one prea
+ 
+ All configurations passed both no-claim cases. The stricter prompt omitted a pronoun-linked claim and attached a list marker to another claim, causing an exact-match miss despite the correct verdict and citation. Every configuration cited a bus report for a tram-ridership verdict and treated evidence from the wrong half of a survey area as a contradiction. The extraction-only adapter reduced unmatched outputs by one overall and tied the baseline for correct cited verdicts. The runtime default remains step 400. The [fixture](../tests/fixtures/pipeline_eval.json), [machine-readable summary](../prototype_outputs/pipeline-eval-v1/summary.json), and three per-passage reports under `prototype_outputs/pipeline-eval-v1/` are versioned because this run uses only synthetic inputs and sources.
+ 
++### Benchmark v2
++
++The v1 headline counted only correctly cited gold claims, so a model that extracted every sentence, including commands and opinions, tied the best checkpoint. `scripts/evaluate_pipeline.py` now defaults to `tests/fixtures/pipeline_eval_v2.json`. It has 18 passages and 38 gold claims, with decoy documents, compound and long mixed passages, and nine Insufficient Evidence claims. The headline is `end_to_end_f1`, whose precision term counts every emitted claim. v1 results above remain reproducible with `--suite testsixtures\pipeline_eval.json`. Details and rescored v1 results are in [BALANCED_MODEL_PLAN.md](BALANCED_MODEL_PLAN.md).
++
+ ### All-checkpoint comparison
+ 
+ The 2026-12-07 run evaluated 18 available model variants on five configurations. These were the 96-case original benchmark, 96-case matched development benchmark, 96-case frozen human review suite, 24-case extraction prompt diagnostic, and nine-passage synthetic end-to-end benchmark. Each model ran all four stages in the end-to-end comparison. The standalone task runs used temperature 0 and a 1,024-token generation cap. The pipeline used its normal schema correction retry, fixed-corpus search, and no live page fetching.
+diff --git a/README.md b/README.md
+index e8bd05e..6788ad4 100644
+--- a/README.md
++++ b/README.md
+@@ -82,6 +82,7 @@ Use this table as the starting point:
+ | Run the complete fact-checking demo | `scripts/run_prototype.py` and `Documentation/PROTOTYPE_RUNTIME.md` |
+ | Compare full-pipeline performance | `scripts/evaluate_pipeline.py` and [end-to-end results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation) |
+ | Compare every saved model across suites | [Cross-checkpoint comparison CSV](runs/eval-all-models-20261207/comparison.csv) and `scripts/evaluate_all_models.py` |
++| See content-based extraction scores, benchmark v2 and the next training candidate | `Documentation/BALANCED_MODEL_PLAN.md` |
+ | Understand what the selected checkpoint can do | `Documentation/MODEL_CAPABILITIES.md` |
+ | See completed work and the current TODO list | `Documentation/PROJECT_PROGRESS.md` |
+ | Inspect the runtime implementation | `background_checkers/pipeline.py`, then `model.py`, `search.py`, and `retrieval.py` |
+diff --git a/scripts/audit_tinker_pilot.py b/scripts/audit_tinker_pilot.py
+index 316929a..e1f691d 100644
+--- a/scripts/audit_tinker_pilot.py
++++ b/scripts/audit_tinker_pilot.py
+@@ -25,6 +25,13 @@ def ratio(count: int, total: int) -> float:
+ 
+ 
+ def main() -> None:
++    import argparse
++
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--dir", type=Path, default=ROOT / "data/tinker",
++                        help="Directory holding pilot_train.jsonl and pilot_eval.jsonl.")
++    args = parser.parse_args()
++    FILES.update(train=args.dir / "pilot_train.jsonl", eval=args.dir / "pilot_eval.jsonl")
+     report: dict = {"files": {}, "cross_split": {}}
+     fingerprints: dict[str, set[str]] = {}
+     ids: dict[str, set[tuple[str, str, str, str]]] = {}
+diff --git a/scripts/build_factcheck_data.py b/scripts/build_factcheck_data.py
+index b57bf90..e065e79 100644
+--- a/scripts/build_factcheck_data.py
++++ b/scripts/build_factcheck_data.py
+@@ -158,13 +158,18 @@ def quote_explanation(label: str, evidence: list[dict]) -> str:
+ 
+ 
+ class Store:
+-    def __init__(self) -> None:
++    def __init__(self, tasks: set[str] | None = None) -> None:
++        # When tasks is set, records for other tasks are dropped and their
++        # output files are never opened, so existing files stay untouched.
++        self.tasks = tasks
+         self.handles: dict[tuple[str, str], object] = {}
+         self.counts: Counter = Counter()
+         self.verdicts: Counter = Counter()
+         self.seen: set[str] = set()
+ 
+     def add(self, bucket: str, record: dict) -> None:
++        if self.tasks is not None and record["task"] not in self.tasks:
++            return
+         key = record["example_id"]
+         if key in self.seen:
+             record["example_id"] = f"{key}-{self.counts[(bucket, record['task'])]}"
+@@ -1165,6 +1170,163 @@ def convert_claimbuster(store: Store) -> None:
+     )
+ 
+ 
++REPLACEMENT_CHARACTER = re.compile("\ufffd+")
++GENERIC_CAPITALS = {"The", "He", "She", "It", "They", "In", "His", "Her", "Its", "Their", "This", "A", "An"}
++
++
++def clean_wice_text(text: str) -> str:
++    """Repair WiCE's mojibake (e.g. "50\ufffdm") and collapse whitespace."""
++    return re.sub(r"\s+", " ", REPLACEMENT_CHARACTER.sub(" ", text)).strip()
++
++
++def introduces_new_names(sentence: str, pieces: list[str]) -> bool:
++    """True when a decomposition names something the sentence never mentions."""
++    names = lambda text: set(re.findall(r"\b[A-Z][a-zA-Z]+\b", text))
++    allowed = names(sentence) | GENERIC_CAPITALS
++    return any(names(piece) - allowed for piece in pieces)
++
++
++def wice_decomposition_examples() -> list[dict]:
++    """Pair each WiCE training sentence with its annotated subclaims.
++
++    WiCE was removed as passage-level extraction gold because its subclaims
++    cover one target sentence, not the whole passage. Used with that single
++    sentence as the input, the subclaims are exhaustive and teach the rubric's
++    "separate assertions that could receive different verdicts" behaviour that
++    sentence-level sources never show. Only the official train split is used;
++    the frozen suite's WiCE cases come from dev and test.
++    """
++
++    subclaims: dict[str, list[tuple[int, str]]] = defaultdict(list)
++    for row in iter_jsonl(RAW / "wice" / "subclaim" / "train.jsonl"):
++        parent, _, index = str(row["meta"]["id"]).rpartition("-")
++        subclaims[parent].append((int(index), clean_wice_text(row.get("claim") or "")))
++    examples = []
++    for row in iter_jsonl(RAW / "wice" / "claim" / "train.jsonl"):
++        meta = row.get("meta") or {}
++        parent = str(meta.get("id") or "")
++        sentence = clean_wice_text(row.get("claim") or "")
++        pieces = [text for _, text in sorted(subclaims.get(parent, [])) if text]
++        if not sentence or len(pieces) < 2 or len(set(pieces)) != len(pieces):
++            continue
++        if introduces_new_names(sentence, pieces):
++            continue
++        examples.append({
++            "id": parent,
++            "sentence": sentence,
++            "title": clean_wice_text(meta.get("claim_title") or ""),
++            "pieces": pieces,
++        })
++    return examples
++
++
++def convert_wice_decomposition(store: Store) -> None:
++    kept = 0
++    for example in wice_decomposition_examples():
++        held_out = stable_hash_eval(example["sentence"])
++        context = f"From the Wikipedia article {example['title']}." if example["title"] else ""
++        record(
++            store,
++            bucket="eval" if held_out else "train",
++            task="claim_extraction",
++            dataset="wice_decomposition",
++            split="train_hash_eval" if held_out else "train_hash_train",
++            source_id=example["id"],
++            license_name="ODC-BY",
++            user=example["sentence"],
++            assistant={"claims": [
++                {"claim_id": f"c{index + 1}", "claim_text": piece, "context": context}
++                for index, piece in enumerate(example["pieces"])
++            ]},
++            tags=["wice", "decomposition"],
++        )
++        kept += 1
++    NOTES.append(
++        f"WiCE train sentences were added as single-sentence decomposition examples ({kept} kept). "
++        "Decompositions that introduce names absent from the sentence were dropped."
++    )
++
++
++# ClaimBuster marks some campaign promises as check-worthy ("I will veto...").
++# Promises are predictions, which the extraction rubric excludes, so those
++# sentences are kept out of composed passages entirely.
++FIRST_PERSON_PROMISE = re.compile(
++    r"\b(?:I|we)(?:'ll| will| would| am going to| are going to| intend to| plan to)\b", re.IGNORECASE
++)
++
++
++def claimbuster_passages(
++    rows: list[dict], *, seed: str, min_sentences: int = 3, max_sentences: int = 6
++) -> list[tuple[str, list[str]]]:
++    """Compose passages mixing check-worthy claims with non-factual sentences.
++
++    Uses ClaimBuster label 1 (check-worthy factual) as claims, except
++    first-person promises, and label 2 (non-factual) as distractors. Label 0 ("unimportant factual") is left out
++    because it mixes anecdotes, fragments and weak facts. Every sentence is
++    used at most once. Claims are listed verbatim in passage order.
++    """
++
++    import random
++
++    facts = sorted({
++        row["text"] for row in rows
++        if row["label"] == 1 and not FIRST_PERSON_PROMISE.search(row["text"])
++    })
++    others = sorted({row["text"] for row in rows if row["label"] == 2} - set(facts))
++    rng = random.Random(seed)
++    rng.shuffle(facts)
++    rng.shuffle(others)
++    passages = []
++    while facts:
++        size = rng.randint(min_sentences, max_sentences)
++        n_facts = min(rng.randint(0, size), len(facts))
++        if size - n_facts > len(others):
++            break
++        chosen = [(text, True) for text in facts[:n_facts]]
++        chosen += [(text, False) for text in others[:size - n_facts]]
++        del facts[:n_facts]
++        del others[:size - n_facts]
++        rng.shuffle(chosen)
++        passages.append((" ".join(text for text, _ in chosen), [text for text, is_fact in chosen if is_fact]))
++    return passages
++
++
++def convert_claimbuster_passages(store: Store) -> None:
++    try:
++        import pyarrow.parquet as parquet
++    except ImportError as exc:  # pragma: no cover - environment-dependent
++        raise RuntimeError("ClaimBuster passages require pyarrow; use the project .venv") from exc
++    path = RAW / "claimbuster" / "train.parquet"
++    if not path.exists():
++        return
++    by_split: dict[str, list[dict]] = defaultdict(list)
++    for row in parquet.read_table(path, columns=["text", "checkworthiness"]).to_pylist():
++        text = re.sub(r"\s+", " ", (row.get("text") or "")).strip()
++        if row.get("checkworthiness") not in (1, 2) or len(text.split()) < 4:
++            continue
++        # Same stable hash as single-sentence ClaimBuster, so no sentence crosses splits.
++        split = "hash_eval" if stable_hash_eval(text) else "hash_train"
++        by_split[split].append({"text": text, "label": row["checkworthiness"]})
++    for split, rows in sorted(by_split.items()):
++        for index, (passage, claims) in enumerate(claimbuster_passages(rows, seed=f"5870:{split}")):
++            record(
++                store,
++                bucket="eval" if split == "hash_eval" else "train",
++                task="claim_extraction",
++                dataset="claimbuster_passage",
++                split=split,
++                source_id=str(index),
++                license_name="CC BY-SA 4.0 (mirror metadata)",
++                user=passage,
++                assistant={"claims": [
++                    {"claim_id": f"c{i + 1}", "claim_text": text,
++                     "context": "Statement from a U.S. presidential debate."}
++                    for i, text in enumerate(claims)
++                ]},
++                tags=["claimbuster", "mixed_passage", "empty" if not claims else "claims"],
++            )
++
++
+ def convert_factcheck_bench(store: Store) -> set[str]:
+     prompts = set()
+     for index, row in enumerate(iter_jsonl(RAW / "factcheck_bench" / "Factbench.jsonl")):
+@@ -1437,6 +1599,27 @@ def write_report(store: Store) -> None:
+ 
+ 
+ def main() -> None:
++    import argparse
++
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument(
++        "--extraction-only", action="store_true",
++        help="Rebuild only the claim_extraction files; other task files and stats are left untouched.",
++    )
++    args = parser.parse_args()
++    if args.extraction_only:
++        store = Store(tasks={"claim_extraction"})
++        held_out = convert_factcheck_bench(store)
++        convert_felm(store, held_out)
++        convert_factscore(store)
++        convert_claimbuster(store)
++        convert_claimbuster_passages(store)
++        convert_wice_decomposition(store)
++        convert_ragtruth(store)
++        store.close()
++        counts = {f"{bucket}/{task}": count for (bucket, task), count in sorted(store.counts.items())}
++        print(json.dumps({"counts": counts, "notes": NOTES}, indent=2))
++        return
+     NOTES.append(
+         "LLM-AggreFact was not downloaded because the Hugging Face dataset is gated."
+     )
+@@ -1449,6 +1632,9 @@ def main() -> None:
+     convert_factscore(store)
+     print("ClaimBuster", flush=True)
+     convert_claimbuster(store)
++    convert_claimbuster_passages(store)
++    print("WiCE decomposition", flush=True)
++    convert_wice_decomposition(store)
+     print("AVeriTeC", flush=True)
+     convert_averitec(store)
+     print("SciFact", flush=True)
+diff --git a/scripts/evaluate_all_models.py b/scripts/evaluate_all_models.py
+index 1aba1fe..c95c9db 100644
+--- a/scripts/evaluate_all_models.py
++++ b/scripts/evaluate_all_models.py
+@@ -130,7 +130,8 @@ def write_matrix(output: Path) -> None:
+         "model", "suite", "status", "cases", "extraction_f1", "no_claim_accuracy",
+         "search_f1", "evidence_f1", "verdict_accuracy", "pipeline_gold_claims",
+         "pipeline_matched_claims", "pipeline_unmatched_outputs", "pipeline_correct_cited",
+-        "pipeline_correct_cited_rate", "sampling_errors",
++        "pipeline_correct_cited_rate", "pipeline_f1", "pipeline_precision",
++        "pipeline_non_claim_outputs", "sampling_errors",
+     )
+     with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
+         writer = csv.DictWriter(handle, fieldnames=fields)
+@@ -166,6 +167,9 @@ def write_matrix(output: Path) -> None:
+                     "pipeline_unmatched_outputs": counts.get("unmatched_output", 0) if counts else None,
+                     "pipeline_correct_cited": counts.get("correct_cited", 0) if counts else None,
+                     "pipeline_correct_cited_rate": result.get("correct_cited_verdict_rate"),
++                    "pipeline_f1": result.get("end_to_end_f1"),
++                    "pipeline_precision": result.get("end_to_end_precision"),
++                    "pipeline_non_claim_outputs": result.get("non_claim_outputs"),
+                     "sampling_errors": result.get("sampling_errors"),
+                 })
+ 
+@@ -309,6 +313,10 @@ def main() -> None:
+     mode.add_argument("--report-only", action="store_true")
+     parser.add_argument("--output", required=True, type=Path)
+     parser.add_argument("--concurrency", type=int, default=32)
++    parser.add_argument(
++        "--pipeline-fixture", type=Path, default=ROOT / "tests/fixtures/pipeline_eval_v2.json",
++        help="End-to-end fixture. v1 (pipeline_eval.json) reproduces the 2026-12-07 run.",
++    )
+     args = parser.parse_args()
+     if args.concurrency < 1:
+         parser.error("--concurrency must be positive")
+@@ -317,7 +325,7 @@ def main() -> None:
+         return
+     models = checkpoints()
+     suites = task_suites()
+-    fixture = json.loads((ROOT / "tests/fixtures/pipeline_eval.json").read_bytes())
++    fixture = json.loads(args.pipeline_fixture.read_bytes())
+     print(json.dumps({
+         "execute": args.execute, "models": list(models),
+         "task_suites": {name: len(rows) for name, rows in suites.items()},
+diff --git a/scripts/evaluate_pipeline.py b/scripts/evaluate_pipeline.py
+index 133a741..fc60103 100644
+--- a/scripts/evaluate_pipeline.py
++++ b/scripts/evaluate_pipeline.py
+@@ -20,6 +20,7 @@ from background_checkers.pipeline import PipelineConfig, PrototypePipeline
+ from background_checkers.retrieval import PageRetriever
+ from background_checkers.search import SearchResult, canonicalize_url
+ from scripts.build_factcheck_data import PROMPTS
++from scripts.claim_matching import content_tokens, numbers
+ 
+ 
+ CANDIDATE = (
+@@ -38,6 +39,9 @@ def normalize_claim(text: str) -> str:
+     return " ".join(text.casefold().split()).rstrip(".")
+ 
+ 
++FUZZY_MATCH = 0.75  # content-token F1 needed to credit a reworded claim
++
++
+ def claim_lookup(case: dict) -> dict[str, int]:
+     lookup = {}
+     for index, claim in enumerate(case["claims"]):
+@@ -46,9 +50,49 @@ def claim_lookup(case: dict) -> dict[str, int]:
+             if not key or (key in lookup and lookup[key] != index):
+                 raise ValueError(f"Invalid or ambiguous claim alias in {case['id']}: {text!r}")
+             lookup[key] = index
++    for text in case.get("non_claims", []):
++        if normalize_claim(text) in lookup:
++            raise ValueError(f"Non-claim also listed as a claim in {case['id']}: {text!r}")
+     return lookup
+ 
+ 
++def _token_f1(a: frozenset[str], b: frozenset[str]) -> float:
++    shared = len(a & b)
++    return 2 * shared / (len(a) + len(b)) if shared else 0.0
++
++
++def match_output(text: str, case: dict, lookup: dict[str, int]) -> tuple[str, int | None]:
++    """Classify one extracted claim as exact, fuzzy, non-claim or unmatched.
++
++    Fuzzy matches must share most content words with the gold claim or one of
++    its aliases and state exactly the same numbers, so "820,000 riders" never
++    matches "1,200,000 riders". A tie between two gold claims is unmatched.
++    """
++
++    key = normalize_claim(text)
++    if key in lookup:
++        return "exact", lookup[key]
++    tokens, values = content_tokens(text), numbers(text)
++    for non_claim in case.get("non_claims", []):
++        if key == normalize_claim(non_claim) or _token_f1(tokens, content_tokens(non_claim)) >= FUZZY_MATCH:
++            return "non_claim", None
++    best, best_index, tied = 0.0, None, False
++    for index, claim in enumerate(case["claims"]):
++        score = max(
++            (_token_f1(tokens, content_tokens(option))
++             for option in [claim["text"], *claim.get("aliases", [])]
++             if numbers(option) == values),
++            default=0.0,
++        )
++        if score > best:
++            best, best_index, tied = score, index, False
++        elif score == best and score:
++            tied = True
++    if best >= FUZZY_MATCH and not tied:
++        return "fuzzy", best_index
++    return "unmatched", None
++
++
+ class CorpusSearch:
+     name = "fixed-corpus"
+ 
+@@ -72,6 +116,10 @@ class CorpusSearch:
+         return [result for score, result in ranked if score][:limit]
+ 
+ 
++def label_key(label: str) -> str:
++    return label.casefold().replace(" ", "_")
++
++
+ def score_case(case: dict, report: dict | None) -> dict:
+     lookup = claim_lookup(case)
+     gold = case["claims"]
+@@ -79,15 +127,20 @@ def score_case(case: dict, report: dict | None) -> dict:
+     seen = set()
+     outcomes = []
+     counts = Counter(gold_claims=len(gold), emitted_claims=len(rows))
++    for claim in gold:
++        counts[f"gold_{label_key(claim['label'])}"] += 1
+     for row in rows:
+         text = row["claim"]["claim_text"]
+-        index = lookup.get(normalize_claim(text))
+-        if index is None:
++        match_type, index = match_output(text, case, lookup)
++        if match_type == "non_claim":
++            outcome = "non_claim_output"
++        elif index is None:
+             outcome = "unmatched_output"
+         elif index in seen:
+             outcome = "duplicate_output"
+         else:
+             seen.add(index)
++            counts[f"{match_type}_matches"] += 1
+             target = gold[index]
+             verdict = (row.get("evaluation") or {}).get("label")
+             cited = {canonicalize_url(item["url"]) for item in row["citations"]} - {""}
+@@ -103,8 +156,10 @@ def score_case(case: dict, report: dict | None) -> dict:
+                 outcome = "claim_processing_error" if had_search_error else "correct_abstention"
+             else:
+                 outcome = "missing_accepted_citation"
++            if outcome in ("correct_cited", "correct_abstention"):
++                counts[f"resolved_{label_key(target['label'])}"] += 1
+         counts[outcome] += 1
+-        outcomes.append({"text": text, "gold_index": index, "outcome": outcome})
++        outcomes.append({"text": text, "gold_index": index, "match": match_type, "outcome": outcome})
+     counts["matched_claims"] = len(seen)
+     counts["missed_claims"] = len(gold) - len(seen)
+     counts["truncated_outputs"] = (
+@@ -119,7 +174,22 @@ def score_case(case: dict, report: dict | None) -> dict:
+     }
+ 
+ 
++def _f1(precision: float | None, recall: float | None) -> float | None:
++    if precision is None or recall is None:
++        return None
++    return 2 * precision * recall / (precision + recall) if precision + recall else 0.0
++
++
+ def summarize(records: list[dict]) -> dict:
++    """Aggregate case scores.
++
++    The headline is ``end_to_end_f1``. Its recall is the share of gold claims
++    that were extracted, labelled correctly and cited (or correctly abstained
++    with no source in the corpus). Its precision divides the same count by
++    every claim the pipeline emitted, so extracted opinions, commands,
++    hallucinated claims and duplicates all lower the score.
++    """
++
+     total: Counter = Counter()
+     for record in records:
+         total.update(record["score"]["counts"])
+@@ -127,16 +197,29 @@ def summarize(records: list[dict]) -> dict:
+     def ratio(numerator: int, denominator: int) -> float | None:
+         return numerator / denominator if denominator else None
+ 
++    resolved = total["correct_cited"] + total["correct_abstention"]
++    claim_precision = ratio(total["matched_claims"], total["emitted_claims"])
++    claim_recall = ratio(total["matched_claims"], total["gold_claims"])
++    e2e_precision = ratio(resolved, total["emitted_claims"])
++    e2e_recall = ratio(resolved, total["gold_claims"])
++    labels = sorted({key[5:] for key in total if key.startswith("gold_") and key != "gold_claims"})
+     return {
+         "passages": len(records),
+         "extraction_errors": sum(bool(row["extraction_error"]) for row in records),
+         "counts": dict(total),
+-        "claim_recall": ratio(total["matched_claims"], total["gold_claims"]),
+-        "claim_precision": ratio(total["matched_claims"], total["emitted_claims"]),
++        "end_to_end_f1": _f1(e2e_precision, e2e_recall),
++        "end_to_end_precision": e2e_precision,
++        "end_to_end_recall": e2e_recall,
++        "claim_recall": claim_recall,
++        "claim_precision": claim_precision,
++        "claim_f1": _f1(claim_precision, claim_recall),
++        "non_claim_outputs": total["non_claim_output"],
++        "unmatched_outputs": total["unmatched_output"],
+         "correct_cited_verdict_rate": ratio(total["correct_cited"], total["gold_claims"]),
+-        "correct_resolution_rate": ratio(
+-            total["correct_cited"] + total["correct_abstention"], total["gold_claims"]
+-        ),
++        "correct_resolution_rate": e2e_recall,
++        "resolved_by_gold_label": {
++            label: ratio(total[f"resolved_{label}"], total[f"gold_{label}"]) for label in labels
++        },
+         "no_claim_accuracy": ratio(total["correct_empty_cases"], total["negative_cases"]),
+     }
+ 
+@@ -177,7 +260,7 @@ async def compare(args, suite: dict, plan: dict) -> None:
+ 
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--suite", type=Path, default=ROOT / "tests/fixtures/pipeline_eval.json")
++    parser.add_argument("--suite", type=Path, default=ROOT / "tests/fixtures/pipeline_eval_v2.json")
+     parser.add_argument("--output", type=Path, required=True)
+     parser.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
+     parser.add_argument("--extraction-checkpoint", default=CANDIDATE)
+diff --git a/scripts/prepare_tinker_data.py b/scripts/prepare_tinker_data.py
+index c8f8de3..10a05ad 100644
+--- a/scripts/prepare_tinker_data.py
++++ b/scripts/prepare_tinker_data.py
+@@ -14,10 +14,13 @@ import json
+ import random
+ from collections import Counter
+ from hashlib import sha256
++import sys
+ from pathlib import Path
+ 
+ 
+ ROOT = Path(__file__).resolve().parents[1]
++if str(ROOT) not in sys.path:
++    sys.path.insert(0, str(ROOT))
+ PROCESSED = ROOT / "data" / "processed"
+ DEFAULT_OUT = ROOT / "data" / "tinker"
+ TASKS = (
+@@ -28,7 +31,19 @@ TASKS = (
+ )
+ 
+ 
+-def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict], int]:
++def source_key(row: dict) -> str:
++    return row.get("source_dataset", "unknown")
++
++
++def source_label_key(row: dict) -> str:
++    """Stratum for claim evaluation: source plus gold verdict."""
++    label = json.loads(row["messages"][-1]["content"]).get("label", "unknown")
++    return f"{source_key(row)}|{label}"
++
++
++def source_balanced_sample(
++    path: Path, size: int, seed: str, *, key=source_key, exclude: frozenset[str] = frozenset(),
++) -> tuple[list[dict], int]:
+     """Sample a task without allowing its largest source to dominate.
+ 
+     Each source gets an independent reservoir of at most ``size`` rows. The
+@@ -46,7 +61,9 @@ def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict]
+             if not line.strip():
+                 continue
+             row = json.loads(line)
+-            source = row.get("source_dataset", "unknown")
++            if row.get("example_id") in exclude:
++                continue
++            source = key(row)
+             if source not in source_rngs:
+                 source_rngs[source] = random.Random(f"{seed}:{source}")
+             seen += 1
+@@ -88,6 +105,23 @@ def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict]
+     return rows, seen
+ 
+ 
++def mix_runtime_prompt(rows: list[dict], share: float) -> None:
++    """Swap in the deployed runtime prompt for a stable share of rows.
++
++    Training only on a revised prompt made the extraction-repair checkpoint
++    emit the wrong schema under the runtime prompt. Mixing both prompts keeps
++    the adapter usable whichever prompt the pipeline sends.
++    """
++
++    from background_checkers.model import SYSTEM_PROMPTS
++
++    for row in rows:
++        bucket = int(sha256(row["example_id"].encode("utf-8")).hexdigest()[:8], 16) / 0xFFFFFFFF
++        if bucket < share:
++            row["messages"][0]["content"] = SYSTEM_PROMPTS["claim_extraction"]
++            row.setdefault("tags", []).append("runtime_prompt")
++
++
+ def summarize(rows: list[dict]) -> dict:
+     by_task = Counter(row["task"] for row in rows)
+     by_source = Counter(row.get("source_dataset", "unknown") for row in rows)
+@@ -120,7 +154,26 @@ def main() -> None:
+     parser.add_argument("--eval-per-task", type=int, default=250)
+     parser.add_argument("--seed", type=int, default=5870)
+     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
++    parser.add_argument(
++        "--exclude-ids", type=Path, action="append", default=[],
++        help="JSONL whose example_id values are kept out of both pilot splits (e.g. the frozen suite).",
++    )
++    parser.add_argument(
++        "--stratify-verdicts", action="store_true",
++        help="Balance claim evaluation across source and gold label instead of source only.",
++    )
++    parser.add_argument(
++        "--runtime-prompt-share", type=float, default=0.0,
++        help="Share of claim-extraction rows whose system prompt is replaced by the runtime prompt.",
++    )
+     args = parser.parse_args()
++    if not 0.0 <= args.runtime_prompt_share <= 1.0:
++        parser.error("--runtime-prompt-share must be between 0 and 1")
++    exclude = frozenset(
++        json.loads(line)["example_id"]
++        for path in args.exclude_ids
++        for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
++    )
+ 
+     if args.train_per_task < 1 or args.eval_per_task < 1:
+         parser.error("sample sizes must be positive")
+@@ -133,9 +186,12 @@ def main() -> None:
+         rows: list[dict] = []
+         for task in TASKS:
+             path = PROCESSED / split / f"{task}.jsonl"
++            key = source_label_key if (task == "claim_evaluation" and args.stratify_verdicts) else source_key
+             selected, seen = source_balanced_sample(
+-                path, per_task, seed=f"{args.seed}:{split}:{task}"
++                path, per_task, seed=f"{args.seed}:{split}:{task}", key=key, exclude=exclude,
+             )
++            if task == "claim_extraction" and args.runtime_prompt_share:
++                mix_runtime_prompt(selected, args.runtime_prompt_share)
+             rows.extend(selected)
+             source_sizes[f"{split}/{task}"] = seen
+ 
+@@ -143,14 +199,18 @@ def main() -> None:
+         output = args.out_dir / f"pilot_{split}.jsonl"
+         digest = write_jsonl(output, rows)
+         outputs[split] = {
+-            "path": str(output.relative_to(ROOT)),
++            "path": str(output.resolve().relative_to(ROOT)),
+             "sha256": digest,
+             **summarize(rows),
+         }
+ 
+     manifest = {
+         "seed": args.seed,
+-        "sampling_strategy": "equal round-robin across source_dataset within each task",
++        "excluded_ids": len(exclude),
++        "excluded_id_sources": [str(path) for path in args.exclude_ids],
++        "stratify_verdicts": args.stratify_verdicts,
++        "runtime_prompt_share": args.runtime_prompt_share,
++        "sampling_strategy": "equal round-robin across source_dataset within each task" + (" (claim evaluation: source and label)" if args.stratify_verdicts else ""),
+         "requested_per_task": {
+             "train": args.train_per_task,
+             "eval": args.eval_per_task,
+diff --git a/tests/test_data_repairs.py b/tests/test_data_repairs.py
+index 6b084d8..553b73b 100644
+--- a/tests/test_data_repairs.py
++++ b/tests/test_data_repairs.py
+@@ -49,3 +49,44 @@ class DataRepairTests(unittest.TestCase):
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++class ExtractionCurationTests(unittest.TestCase):
++    def test_claimbuster_passages_mix_and_preserve_claims_in_order(self) -> None:
++        from scripts.build_factcheck_data import claimbuster_passages
++
++        rows = [{"text": f"The deficit was {i} billion dollars.", "label": 1} for i in range(20)]
++        rows += [{"text": f"I think answer {i} was unclear.", "label": 2} for i in range(60)]
++        passages = claimbuster_passages(rows, seed="test")
++        used = [claim for _, claims in passages for claim in claims]
++        self.assertEqual(len(used), len(set(used)))
++        self.assertEqual(len(used), 20)
++        for passage, claims in passages:
++            self.assertGreaterEqual(passage.count("."), 3)
++            positions = [passage.index(claim) for claim in claims]
++            self.assertEqual(positions, sorted(positions))
++            self.assertNotIn("I think", " ".join(claims))
++
++    def test_claimbuster_passages_ignore_unimportant_factual_label(self) -> None:
++        from scripts.build_factcheck_data import claimbuster_passages
++
++        rows = [{"text": "You know, I saw a movie.", "label": 0}]
++        rows += [{"text": f"Remark number {i} here.", "label": 2} for i in range(10)]
++        self.assertEqual(claimbuster_passages(rows, seed="x"), [])
++
++    def test_wice_cleaning_and_name_filter(self) -> None:
++        from scripts.build_factcheck_data import clean_wice_text, introduces_new_names
++
++        self.assertEqual(clean_wice_text("range is 50\ufffdm  (55\ufffdyd)"), "range is 50 m (55 yd)")
++        sentence = "He founded the label in 1983."
++        self.assertFalse(introduces_new_names(sentence, ["He founded the label.", "The label was founded in 1983."]))
++        self.assertTrue(introduces_new_names(sentence, ["Jon Van Caneghem founded the label."]))
++
++    def test_claimbuster_passages_drop_first_person_promises(self) -> None:
++        from scripts.build_factcheck_data import claimbuster_passages
++
++        rows = [{"text": "I will veto any cut to Social Security.", "label": 1},
++                {"text": "Unemployment fell to 5 percent last year.", "label": 1}]
++        rows += [{"text": f"Remark number {i} here.", "label": 2} for i in range(20)]
++        claims = [c for _, cs in claimbuster_passages(rows, seed="p") for c in cs]
++        self.assertEqual(claims, ["Unemployment fell to 5 percent last year."])
+diff --git a/tests/test_pipeline_evaluation.py b/tests/test_pipeline_evaluation.py
+index 146cc37..108fca5 100644
+--- a/tests/test_pipeline_evaluation.py
++++ b/tests/test_pipeline_evaluation.py
+@@ -54,3 +54,74 @@ class PipelineEvaluationTests(unittest.TestCase):
+     def test_extraction_failure_is_not_a_correct_empty_result(self):
+         score = score_case({"id": "request", "claims": []}, None)
+         self.assertEqual(score["counts"]["correct_empty_cases"], 0)
++
++
++class PipelineBenchmarkV2Tests(unittest.TestCase):
++    URL = "https://benchmark.example/calder-harbour"
++
++    def case(self):
++        return {"id": "harbour", "claims": [
++            {"text": "Its harbour was dredged in 2016 to a depth of 15 metres.",
++             "label": "Contradicted", "source_urls": [self.URL]},
++            {"text": "It handled 3.4 million tonnes of cargo in 2022.",
++             "label": "Supported", "source_urls": [self.URL]},
++        ], "non_claims": ["Visitors should book ferry tickets early."]}
++
++    def test_reworded_claim_with_same_numbers_gets_fuzzy_credit(self):
++        report = {"claims": [
++            result("Port Calder's harbour was dredged in 2016 to a depth of 15 metres",
++                   "Contradicted", [self.URL]),
++        ], "claim_extraction": {"total_generated": 1}}
++        score = score_case(self.case(), report)
++        self.assertEqual(score["outputs"][0]["match"], "fuzzy")
++        self.assertEqual(score["counts"]["correct_cited"], 1)
++
++    def test_changed_number_never_fuzzy_matches(self):
++        report = {"claims": [
++            result("Its harbour was dredged in 2016 to a depth of 12 metres.", "Supported", [self.URL]),
++        ], "claim_extraction": {"total_generated": 1}}
++        self.assertEqual(score_case(self.case(), report)["outputs"][0]["outcome"], "unmatched_output")
++
++    def test_extracted_non_claims_lower_end_to_end_precision(self):
++        clean = {"claims": [
++            result("Its harbour was dredged in 2016 to a depth of 15 metres.", "Contradicted", [self.URL]),
++            result("It handled 3.4 million tonnes of cargo in 2022.", "Supported", [self.URL]),
++        ], "claim_extraction": {"total_generated": 2}}
++        noisy = {"claims": clean["claims"] + [
++            result("Visitors should book ferry tickets early.", "Insufficient Evidence"),
++        ], "claim_extraction": {"total_generated": 3}}
++        clean_summary = summarize([{"score": score_case(self.case(), clean), "extraction_error": None}])
++        noisy_summary = summarize([{"score": score_case(self.case(), noisy), "extraction_error": None}])
++        self.assertEqual(clean_summary["end_to_end_f1"], 1.0)
++        self.assertEqual(noisy_summary["non_claim_outputs"], 1)
++        self.assertEqual(noisy_summary["end_to_end_recall"], 1.0)
++        self.assertAlmostEqual(noisy_summary["end_to_end_precision"], 2 / 3)
++        self.assertLess(noisy_summary["end_to_end_f1"], clean_summary["end_to_end_f1"])
++
++    def test_label_breakdown_counts_resolved_claims(self):
++        report = {"claims": [
++            result("Its harbour was dredged in 2016 to a depth of 15 metres.", "Supported", [self.URL]),
++            result("It handled 3.4 million tonnes of cargo in 2022.", "Supported", [self.URL]),
++        ], "claim_extraction": {"total_generated": 2}}
++        metrics = summarize([{"score": score_case(self.case(), report), "extraction_error": None}])
++        self.assertEqual(metrics["resolved_by_gold_label"], {"contradicted": 0.0, "supported": 1.0})
++
++    def test_v2_fixture_is_valid_and_every_cited_source_is_retrievable(self):
++        import asyncio
++        import json
++        from pathlib import Path
++
++        from scripts.evaluate_pipeline import CorpusSearch, claim_lookup
++
++        path = Path(__file__).parent / "fixtures" / "pipeline_eval_v2.json"
++        suite = json.loads(path.read_text(encoding="utf-8"))
++        urls = {doc["url"] for doc in suite["documents"]}
++        search = CorpusSearch(suite["documents"])
++        for case in suite["cases"]:
++            claim_lookup(case)
++            for claim in case["claims"]:
++                self.assertIn(claim["label"], {"Supported", "Contradicted", "Insufficient Evidence"})
++                self.assertTrue(set(claim["source_urls"]) <= urls, claim["text"])
++                if claim["source_urls"]:
++                    found = {r.url for r in asyncio.run(search.search(claim["text"], 4))}
++                    self.assertTrue(found & set(claim["source_urls"]), claim["text"])

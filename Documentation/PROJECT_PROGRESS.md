@@ -65,7 +65,7 @@ The exact-text extraction F1 of 0.2911 substantially understates step 400. The r
 
 The v1 end-to-end headline ignored extracted non-claims. Benchmark v2 adds precision, labelled non-claims, decoy documents, harder passages and more Insufficient Evidence gold.
 
-New WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data feed an audited, label-balanced candidate pilot that excludes frozen IDs. It has not been trained; the expected cost is about $3.6–3.8. Step 400 remains the runtime default. See `Documentation/BALANCED_MODEL_PLAN.md`.
+New WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data feed an audited, label-balanced candidate pilot that excludes frozen IDs. The candidate was trained in Tinker session `af4f51e4-dc1c-5ba4-9291-9b82cf05a4cd`, and all 25 available models were evaluated on benchmark v2. **Balanced-candidate step 200 is now the runtime default**: it had the best v2 end-to-end F1, 0.62 against 0.51 for step 400. Insufficient Evidence handling and long mixed passages remain the main weaknesses. See `Documentation/BALANCED_MODEL_PLAN.md`.
 
 ## Current status
 
@@ -380,7 +380,8 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Rescore saved extraction predictions with boundary-tolerant content matching (`scripts/rescore_extraction.py`).
 - [x] Build end-to-end benchmark v2 with precision-aware scoring and labelled non-claims.
 - [x] Add WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data; prepare and audit the balanced candidate pilot.
-- [ ] Decide whether to train the balanced candidate, then evaluate it and step 400 on benchmark v2.
+- [x] Train the balanced candidate and evaluate all models on benchmark v2; set balanced step 200 as the runtime default.
+- [ ] Build training data for scope, attribution and conflicting-source Insufficient Evidence cases, and for long passages that mix claims with opinions.
 - [ ] Human spot-check a sample of `wice_decomposition` and `claimbuster_passage` targets.
 - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
 - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
