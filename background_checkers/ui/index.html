@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Checkers</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>Background Checkers</h1>
+      <p class="tagline">Paste text. Each factual claim is searched, matched to evidence and given a cited verdict.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="mode-banner" class="banner" hidden></div>
+
+    <section class="panel" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="visually-hidden">Text to check</h2>
+      <label for="input-text" class="field-label">Text to check</label>
+      <textarea id="input-text" rows="8" spellcheck="true"
+        placeholder="Paste a paragraph, an answer from a chatbot, or an article excerpt…"></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 characters</span>
+        <span class="input-actions">
+          <button type="button" id="sample-button" class="link-button">Use sample text</button>
+          <label class="link-button file-label">Open .txt file<input type="file" id="file-input" accept=".txt,text/plain"></label>
+        </span>
+      </div>
+
+      <div class="controls">
+        <label class="control">Search
+          <select id="provider"></select>
+        </label>
+        <label class="control checkbox" id="fetch-control">
+          <input type="checkbox" id="fetch-pages" checked> Read full pages (slower, better excerpts)
+        </label>
+        <div class="buttons">
+          <button type="button" id="clear-button" class="secondary">Clear</button>
+          <button type="button" id="cancel-button" class="secondary" hidden>Cancel</button>
+          <button type="button" id="check-button" class="primary">Check claims</button>
+        </div>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="results-head">
+        <div>
+          <h2>Results</h2>
+          <p id="status-line" class="status-line"></p>
+        </div>
+        <a id="download-link" class="secondary button-link" hidden download>Download JSON report</a>
+      </div>
+      <div id="summary" class="summary"></div>
+      <ol id="claim-list" class="claim-list"></ol>
+    </section>
+
+    <footer class="footnote">
+      Verdicts describe what the retrieved sources say, not guaranteed truth. Open the sources before relying on a result.
+      <span id="checkpoint-note"></span>
+    </footer>
+  </main>
+</body>
+</html>

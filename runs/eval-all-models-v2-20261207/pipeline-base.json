@@ -1,0 +1,507 @@
+{
+  "summary": {
+    "passages": 18,
+    "extraction_errors": 15,
+    "counts": {
+      "gold_claims": 38,
+      "emitted_claims": 0,
+      "gold_supported": 20,
+      "matched_claims": 0,
+      "missed_claims": 38,
+      "truncated_outputs": 0,
+      "negative_cases": 3,
+      "correct_empty_cases": 3,
+      "gold_contradicted": 9,
+      "gold_insufficient_evidence": 9
+    },
+    "end_to_end_f1": null,
+    "end_to_end_precision": null,
+    "end_to_end_recall": 0.0,
+    "claim_recall": 0.0,
+    "claim_precision": null,
+    "claim_f1": null,
+    "non_claim_outputs": 0,
+    "unmatched_outputs": 0,
+    "correct_cited_verdict_rate": 0.0,
+    "correct_resolution_rate": 0.0,
+    "resolved_by_gold_label": {
+      "contradicted": 0.0,
+      "insufficient_evidence": 0.0,
+      "supported": 0.0
+    },
+    "no_claim_accuracy": 1.0
+  },
+  "records": [
+    {
+      "id": "library",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The user expresses a positive opinion about the place.\",\\n    \"Alder Library opened on May 6, 2014.\",\\n    \"The south door is the recommended entrance to Alder Library.\",\\n    \"The main reading room of Alder Library has 42 seats.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library opened on May 6, 2014.",
+          "Its main reading room has 42 seats."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "transit",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The Brindle tram carried 1,200,000 riders in 2023.\",\\n    \"The Brindle tram\\'s eastern extension opened in October 2022.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Brindle tram carried 1,200,000 riders in 2023.",
+          "The Brindle tram's eastern extension opened in October 2022."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "gallery",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"Mira Vale curated the Orchard Gallery\\'s 2019 exhibition.\",\\n  \"claim\": \"The Orchard Gallery\\'s 2019 exhibition featured 28 works.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+          "The Orchard Gallery's 2019 exhibition featured 28 works."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "survey",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Researchers surveyed the eastern half of North Fen in April 2021.\",\\n    \"The western half of North Fen had 76 nesting pairs in April 2021.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Researchers surveyed the eastern half of North Fen in April 2021.",
+          "The western half of North Fen had 76 nesting pairs in April 2021."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "renovation",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"The Morrow Museum announced a planned roof renovation in 2020.\",\\n    \"The Morrow Museum completed its roof renovation in 2020.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Morrow Museum announced a planned roof renovation in 2020.",
+          "The Morrow Museum completed its roof renovation in 2020."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "hours",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Alder Library\\'s north entrance is step-free.\",\\n    \"Alder Library closes at 8 p.m. on Saturdays.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library's north entrance is step-free.",
+          "Alder Library closes at 8 p.m. on Saturdays."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "seat-count",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Vale Theater has 310 seats.\",\\n    \"Vale Theater\\'s balcony has 54 seats.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Vale Theater has 310 seats.",
+          "Vale Theater's balcony has 54 seats."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:54.058446+00:00",
+        "model_checkpoint": "Qwen/Qwen3.5-4B",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "Qwen/Qwen3.5-4B",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    },
+    {
+      "id": "list",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:54.058446+00:00",
+        "model_checkpoint": "Qwen/Qwen3.5-4B",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "Qwen/Qwen3.5-4B",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    },
+    {
+      "id": "harbour",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Port Calder\\'s lighthouse was built in 1871.\",\\n    \"Port Calder\\'s lighthouse was automated in 1989.\",\\n    \"Port Calder\\'s harbour was dredged in 2016 to a depth of 15 metres.\",\\n    \"Port Calder handled 3.4 million tonnes of cargo in 2022.\",\\n    \"The council approved a new ferry terminal in March 2023.\",\\n    \"Construction of the new ferry terminal began in the summer following March 2023.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 6,
+          "emitted_claims": 0,
+          "gold_supported": 4,
+          "gold_contradicted": 1,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 6,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The town's lighthouse was built in 1871.",
+          "The lighthouse was automated in 1989.",
+          "Its harbour was dredged in 2016 to a depth of 15 metres.",
+          "It handled 3.4 million tonnes of cargo in 2022.",
+          "The council approved a new ferry terminal in March 2023.",
+          "Construction began that summer."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "rainfall",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['action', 'alternative_crop', 'change', 'cooperative_name', 'data_source_count', 'member_farm_count', 'primary_crop', 'source', 'subject', 'time_period']; final response='{\\n  \"source\": \"2019 Hollis Institute study\",\\n  \"subject\": \"average spring rainfall in the Teral Valley\",\\n  \"change\": \"fell by 18 percent\",\\n  \"time_period\": \"between 1990 and 2018\",\\n  \"data_source_count\": \"40 weather stations\",\\n  \"cooperative_name\": \"valley\\'s farmers\\' cooperative\",\\n  \"member_farm_count\": \"230\",\\n  \"primary_crop\": \"barley\",\\n  \"alternative_crop\": \"drought-resistant wheat\",\\n  \"action\": \"switching to drought-resistant wheat\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 5,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 3,
+          "gold_insufficient_evidence": 1,
+          "matched_claims": 0,
+          "missed_claims": 5,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018.",
+          "The study examined data from 40 weather stations.",
+          "The valley's farmers' cooperative has 230 member farms.",
+          "Most of the cooperative's member farms grow barley.",
+          "Farmers there are switching to drought-resistant wheat."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "tram-compound",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"The Brindle tram carried 820,000 riders in 2023.\",\\n  \"claim\": \"The Brindle tram\\'s eastern extension opened in October 2021.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_contradicted": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Brindle tram carried 820,000 riders in 2023",
+          "Its eastern extension opened in October 2021."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "gallery-scope",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"The Orchard Gallery\\'s 2019 exhibition featured 28 works.\",\\n  \"claim\": \"Alder Library opened on May 6, 2004.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_contradicted": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "The Orchard Gallery's 2019 exhibition featured 28 works.",
+          "Alder Library opened on May 6, 2004."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "park",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Kestrel Park covers 1,150 hectares.\",\\n    \"In 2022, 64 percent of all Kestrel Park visitors arrived by car.\",\\n    \"Kestrel Park opened a new visitor centre in 2023.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 3,
+          "emitted_claims": 0,
+          "gold_supported": 1,
+          "gold_insufficient_evidence": 2,
+          "matched_claims": 0,
+          "missed_claims": 3,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Kestrel Park covers 1,150 hectares.",
+          "In 2022, 64 percent of all Kestrel Park visitors arrived by car.",
+          "The park opened a new visitor centre in 2023."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "attribution",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claims[0] must be an object; final response='{\\n  \"claims\": [\\n    \"Calloway Hall was designed by Edwin Rook.\",\\n    \"Calloway Hall was completed in 1912.\"\\n  ]\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_insufficient_evidence": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Calloway Hall was designed by Edwin Rook.",
+          "It was completed in 1912."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "conflict",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"Harlow Mill was built in 1832.\",\\n  \"claim\": \"Harlow Mill is the oldest working mill in the county.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_insufficient_evidence": 2,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Harlow Mill was built in 1832.",
+          "It is the oldest working mill in the county."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "negation",
+      "extraction_error": "claim_extraction failed schema validation after 2 response(s): claim extraction keys mismatch; missing=['claims'], extra=['claim']; final response='{\\n  \"claim\": \"Alder Library\\'s north entrance is not step-free.\",\\n  \"claim\": \"Alder Library closes at 6 p.m. on Saturdays.\"\\n}'",
+      "report": null,
+      "score": {
+        "counts": {
+          "gold_claims": 2,
+          "emitted_claims": 0,
+          "gold_contradicted": 1,
+          "gold_supported": 1,
+          "matched_claims": 0,
+          "missed_claims": 2,
+          "truncated_outputs": 0,
+          "negative_cases": 0,
+          "correct_empty_cases": 0
+        },
+        "missed": [
+          "Alder Library's north entrance is not step-free.",
+          "The library closes at 6 p.m. on Saturdays."
+        ],
+        "outputs": []
+      }
+    },
+    {
+      "id": "creative-request",
+      "extraction_error": null,
+      "report": {
+        "schema_version": "background-checkers-prototype-v1",
+        "generated_at": "2026-12-08T05:31:54.069252+00:00",
+        "model_checkpoint": "Qwen/Qwen3.5-4B",
+        "search_provider": "fixed-corpus",
+        "configuration": {
+          "checkpoint": "Qwen/Qwen3.5-4B",
+          "max_claims": 12,
+          "search_results_per_attempt": 4,
+          "max_refinements": 1,
+          "max_total_results_per_claim": 12,
+          "max_evidence_per_claim": 3,
+          "fetch_pages": false
+        },
+        "input_text": "Here is a short poem about autumn: leaves drift down like sleepy embers, and the hills wear amber coats. Could you suggest a title? Please keep it under five words, and tell me what you think.",
+        "claim_extraction": {
+          "total_generated": 0,
+          "processed": 0,
+          "truncated": false
+        },
+        "claims": [],
+        "errors": []
+      },
+      "score": {
+        "counts": {
+          "gold_claims": 0,
+          "emitted_claims": 0,
+          "matched_claims": 0,
+          "missed_claims": 0,
+          "truncated_outputs": 0,
+          "negative_cases": 1,
+          "correct_empty_cases": 1
+        },
+        "missed": [],
+        "outputs": []
+      }
+    }
+  ]
+}

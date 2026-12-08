@@ -7,10 +7,16 @@ Last updated: 2026-12-07
 The current candidate is a LoRA adaptation of `Qwen/Qwen3.5-4B`, trained with the non-thinking renderer for direct structured outputs.
 
 ```text
+tinker://af4f51e4-dc1c-5ba4-9291-9b82cf05a4cd:train:0/sampler_weights/000200
+```
+
+As of 2026-12-07 the runtime default is step 200 of the balanced-candidate run. It was chosen for the best end-to-end F1 on benchmark v2; see `Documentation/BALANCED_MODEL_PLAN.md`. The measurements below describe the previous default:
+
+```text
 tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400
 ```
 
-This step-400 checkpoint was selected from the human-review-guided repair run because it had the best held-out NLL (`0.06355`). Later checkpoints regressed to about `0.0737`. It was evaluated once on the frozen 96-example human-reviewed suite.
+That step-400 checkpoint was selected from the human-review-guided repair run because it had the best held-out NLL (`0.06355`). Later checkpoints regressed to about `0.0737`. It was evaluated once on the frozen 96-example human-reviewed suite.
 
 ## Scope
 

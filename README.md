@@ -47,6 +47,19 @@ For a longer input, use `--file` and optionally choose the output path:
 
 The default DDGS search provider needs no key. To use Brave Search instead, set `BRAVE_SEARCH_API_KEY` in the current shell and add `--provider brave`. Prototype reports are written under `prototype_outputs/` by default. See `Documentation/PROTOTYPE_RUNTIME.md` for every runtime option, safety rule, and limitation.
 
+### Local web UI
+
+For a point-and-click version, start the local page. `--demo` is free and offline; `--execute` uses the model and live search and is paid:
+
+```powershell
+.\.venv\Scripts\python.exe scripts
+un_ui.py --demo --open
+.\.venv\Scripts\python.exe scripts
+un_ui.py --execute --open
+```
+
+See `Documentation/LOCAL_UI.md`.
+
 ## Dataset scope
 
 The planned dataset is a multi-task JSONL collection covering four stages of the proposed fact-checking pipeline:
@@ -64,6 +77,8 @@ Public datasets have been converted into the four tasks. Training and evaluation
 
 The research prototype is now complete through human-reviewed evaluation. The selected `Qwen/Qwen3.5-4B` LoRA checkpoint is step 400 of the human-review-guided repair run. It has been evaluated once on a frozen 96-example suite (24 examples per task), with no training overlap. The strongest measured behaviors are search planning and evidence fidelity; the main remaining model weaknesses are exact claim boundaries and overconfident verdicts when the correct label is `Insufficient Evidence`. See `Documentation/FINAL_PROTOTYPE_EVALUATION.md` for the results and `Documentation/PROJECT_PROGRESS.md` for the current handoff and next work.
 
+**Update (2026-12-07):** a label-balanced candidate trained with new sentence-decomposition and mixed-passage extraction data is now the runtime default (balanced-candidate step 200). It scored best on end-to-end benchmark v2: 0.62 F1, 24 of 38 claims resolved, against 0.51 for step 400. The exact-text extraction F1 above greatly understates extraction quality; content-based matching gives about 0.82–0.86. See `Documentation/BALANCED_MODEL_PLAN.md`.
+
 The end-to-end benchmark starts from raw passages and measures how many gold claims receive a correct verdict with an accepted citation. Step 400 and a step-200 extraction-only swap both scored 12/14 on nine synthetic passages with a fixed evidence corpus. Step 400 remains the runtime default. The next evaluation milestone is an independently labeled set of longer, realistic passages. See [the benchmark configuration and results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation).
 
 | Split | Claim extraction | Search planning | Evidence selection | Claim evaluation |
@@ -79,9 +94,11 @@ Use this table as the starting point:
 
 | If you want to... | Start here |
 | --- | --- |
+| Use the local web page | `scripts/run_ui.py` and `Documentation/LOCAL_UI.md` |
 | Run the complete fact-checking demo | `scripts/run_prototype.py` and `Documentation/PROTOTYPE_RUNTIME.md` |
 | Compare full-pipeline performance | `scripts/evaluate_pipeline.py` and [end-to-end results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation) |
 | Compare every saved model across suites | [Cross-checkpoint comparison CSV](runs/eval-all-models-20261207/comparison.csv) and `scripts/evaluate_all_models.py` |
+| See content-based extraction scores, benchmark v2 and the next training candidate | `Documentation/BALANCED_MODEL_PLAN.md` |
 | Understand what the selected checkpoint can do | `Documentation/MODEL_CAPABILITIES.md` |
 | See completed work and the current TODO list | `Documentation/PROJECT_PROGRESS.md` |
 | Inspect the runtime implementation | `background_checkers/pipeline.py`, then `model.py`, `search.py`, and `retrieval.py` |

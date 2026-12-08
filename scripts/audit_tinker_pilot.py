@@ -25,6 +25,13 @@ def ratio(count: int, total: int) -> float:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dir", type=Path, default=ROOT / "data/tinker",
+                        help="Directory holding pilot_train.jsonl and pilot_eval.jsonl.")
+    args = parser.parse_args()
+    FILES.update(train=args.dir / "pilot_train.jsonl", eval=args.dir / "pilot_eval.jsonl")
     report: dict = {"files": {}, "cross_split": {}}
     fingerprints: dict[str, set[str]] = {}
     ids: dict[str, set[tuple[str, str, str, str]]] = {}

@@ -16,10 +16,10 @@ input text
   -> cited JSON report
 ```
 
-The four model stages use the selected repaired checkpoint:
+The four model stages use the selected checkpoint, balanced-candidate step 200 (see `BALANCED_MODEL_PLAN.md`):
 
 ```text
-tinker://fc30f84f-8c0f-5eaa-9929-0c466f9eff93:train:0/sampler_weights/000400
+tinker://af4f51e4-dc1c-5ba4-9291-9b82cf05a4cd:train:0/sampler_weights/000200
 ```
 
 This is a controlled research prototype, not a production fact-checking service. Its output is a preliminary evidence-consistency check and always needs source inspection for consequential use.
@@ -126,6 +126,10 @@ The first live end-to-end smoke test processed “The Eiffel Tower was completed
 
 The next application layer can wrap `PrototypePipeline` in a small local API/UI without changing the task schemas or report format.
 
+## Local web UI
+
+`scripts/run_ui.py` serves the same pipeline as a local web page. Its `--execute` flag works like the CLI's: without it, use `--demo`, which makes no paid calls. See [LOCAL_UI.md](LOCAL_UI.md).
+
 ## End-to-end evaluation
 
 `scripts/evaluate_pipeline.py` sends nine synthetic passages through the runtime using a shared searchable corpus. It compares the current pipeline, a stricter extraction prompt with the same checkpoint, and an extraction-only adapter paired with the current downstream checkpoint. The same corpus and retrieval limits apply to all variants. Run the command below in plan mode first. Add `--execute` to allow paid Tinker inference. Use a new output directory for each run.
@@ -143,6 +147,12 @@ The primary score divides claims with the expected verdict and at least one prea
 | Step 200 for extraction, step 400 downstream | 14/14 | 3 | 12/14 |
 
 All configurations passed both no-claim cases. The stricter prompt omitted a pronoun-linked claim and attached a list marker to another claim, causing an exact-match miss despite the correct verdict and citation. Every configuration cited a bus report for a tram-ridership verdict and treated evidence from the wrong half of a survey area as a contradiction. The extraction-only adapter reduced unmatched outputs by one overall and tied the baseline for correct cited verdicts. The runtime default remains step 400. The [fixture](../tests/fixtures/pipeline_eval.json), [machine-readable summary](../prototype_outputs/pipeline-eval-v1/summary.json), and three per-passage reports under `prototype_outputs/pipeline-eval-v1/` are versioned because this run uses only synthetic inputs and sources.
+
+### Benchmark v2
+
+The v1 headline counted only correctly cited gold claims, so a model that extracted every sentence, including commands and opinions, tied the best checkpoint. `scripts/evaluate_pipeline.py` now defaults to `tests/fixtures/pipeline_eval_v2.json`. It has 18 passages and 38 gold claims, with decoy documents, compound and long mixed passages, and nine Insufficient Evidence claims. The headline is `end_to_end_f1`, whose precision term counts every emitted claim. v1 results above remain reproducible with `--suite testsixtures\pipeline_eval.json`. Details and rescored v1 results are in [BALANCED_MODEL_PLAN.md](BALANCED_MODEL_PLAN.md).
+
+The 2026-12-07 v2 run covered all 25 available models. Balanced-candidate step 200 scored highest, with 0.62 end-to-end F1 and 24 of 38 claims resolved, and became the runtime default. The previous step-400 default scored 0.51 (20/38). No model resolves more than 4 of the 9 Insufficient Evidence claims.
 
 ### All-checkpoint comparison
 

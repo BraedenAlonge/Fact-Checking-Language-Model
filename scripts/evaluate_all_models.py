@@ -36,13 +36,17 @@ RUNS = {
     "first_repair": "qwen35-4b-repaired-pilot-20261109-125133",
     "human_review_repair": "qwen35-4b-smoke-20261206-232043",
     "extraction_repair": "qwen35-4b-extraction-repair-20261207",
+    "balanced_candidate": "qwen35-4b-balanced-candidate-20261207",
 }
 
 
 def checkpoints() -> dict[str, str | None]:
     result = {"base": None}
     for label, directory in RUNS.items():
-        for row in load_rows(ROOT / "runs" / directory / "checkpoints.jsonl"):
+        path = ROOT / "runs" / directory / "checkpoints.jsonl"
+        if not path.exists():
+            continue
+        for row in load_rows(path):
             result[f"{label}_{row['name']}"] = row["sampler_path"]
     return result
 
@@ -130,7 +134,8 @@ def write_matrix(output: Path) -> None:
         "model", "suite", "status", "cases", "extraction_f1", "no_claim_accuracy",
         "search_f1", "evidence_f1", "verdict_accuracy", "pipeline_gold_claims",
         "pipeline_matched_claims", "pipeline_unmatched_outputs", "pipeline_correct_cited",
-        "pipeline_correct_cited_rate", "sampling_errors",
+        "pipeline_correct_cited_rate", "pipeline_f1", "pipeline_precision",
+        "pipeline_non_claim_outputs", "sampling_errors",
     )
     with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -166,6 +171,9 @@ def write_matrix(output: Path) -> None:
                     "pipeline_unmatched_outputs": counts.get("unmatched_output", 0) if counts else None,
                     "pipeline_correct_cited": counts.get("correct_cited", 0) if counts else None,
                     "pipeline_correct_cited_rate": result.get("correct_cited_verdict_rate"),
+                    "pipeline_f1": result.get("end_to_end_f1"),
+                    "pipeline_precision": result.get("end_to_end_precision"),
+                    "pipeline_non_claim_outputs": result.get("non_claim_outputs"),
                     "sampling_errors": result.get("sampling_errors"),
                 })
 
@@ -294,8 +302,12 @@ async def execute(args, all_models, suites, fixture) -> None:
     print(f"{len(models)} available variants and {len(missing)} absent checkpoints", flush=True)
     archive_results(args.output, suites)
     semaphore = asyncio.Semaphore(args.concurrency)
+    task_models = {
+        name: cp for name, cp in models.items()
+        if not args.task_models or any(name.startswith(prefix) for prefix in args.task_models)
+    }
     await asyncio.gather(
-        task_results(args, models, suites, semaphore, {}),
+        task_results(args, task_models, suites, semaphore, {}),
         pipeline_results(args, models, fixture, semaphore, {}),
     )
     write_matrix(args.output)
@@ -309,6 +321,15 @@ def main() -> None:
     mode.add_argument("--report-only", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--concurrency", type=int, default=32)
+    parser.add_argument(
+        "--pipeline-fixture", type=Path, default=ROOT / "tests/fixtures/pipeline_eval_v2.json",
+        help="End-to-end fixture. v1 (pipeline_eval.json) reproduces the 2026-12-07 run.",
+    )
+    parser.add_argument(
+        "--task-models", type=lambda v: [x for x in v.split(",") if x], default=[],
+        help="Comma-separated model-name prefixes for the task suites (default: all). "
+             "The end-to-end benchmark always runs for every model.",
+    )
     args = parser.parse_args()
     if args.concurrency < 1:
         parser.error("--concurrency must be positive")
@@ -317,9 +338,11 @@ def main() -> None:
         return
     models = checkpoints()
     suites = task_suites()
-    fixture = json.loads((ROOT / "tests/fixtures/pipeline_eval.json").read_bytes())
+    fixture = json.loads(args.pipeline_fixture.read_bytes())
     print(json.dumps({
         "execute": args.execute, "models": list(models),
+        "task_suite_models": [m for m in models if not args.task_models
+                              or any(m.startswith(p) for p in args.task_models)],
         "task_suites": {name: len(rows) for name, rows in suites.items()},
         "pipeline_passages": len(fixture["cases"]),
     }, indent=2), flush=True)

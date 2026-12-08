@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Callable
+
+ProgressCallback = Callable[[str, dict[str, Any]], None]
 
 from .model import DEFAULT_CHECKPOINT, TaskModel
 from .retrieval import PageRetriever, RetrievedSource, domain_for_url
@@ -252,15 +254,24 @@ class PrototypePipeline:
             "citations": citations,
         }
 
-    async def run(self, text: str) -> dict[str, Any]:
+    async def run(self, text: str, progress: ProgressCallback | None = None) -> dict[str, Any]:
+        """Check ``text`` end to end.
+
+        ``progress`` is called with ``("claims", {"claims": [...], "total_generated": n})``
+        after extraction and ``("claim", {"index": i, "result": {...}})`` after each
+        claim, so interactive callers can show results as they arrive.
+        """
+
         normalized = text.strip()
         if not normalized:
             raise ValueError("input text cannot be empty")
         extraction = await self.model.extract_claims(normalized)
         claims = extraction["claims"][: self.config.max_claims]
+        if progress:
+            progress("claims", {"claims": claims, "total_generated": len(extraction["claims"])})
         results = []
         pipeline_errors = []
-        for claim in claims:
+        for index, claim in enumerate(claims):
             try:
                 results.append(await self._process_claim(claim))
             except Exception as exc:
@@ -280,6 +291,8 @@ class PrototypePipeline:
                         "citations": [],
                     }
                 )
+            if progress:
+                progress("claim", {"index": index, "result": results[-1]})
         return {
             "schema_version": "background-checkers-prototype-v1",
             "generated_at": datetime.now(timezone.utc).isoformat(),
