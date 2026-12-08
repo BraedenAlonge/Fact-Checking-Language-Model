@@ -47,6 +47,17 @@ For a longer input, use `--file` and optionally choose the output path:
 
 The default DDGS search provider needs no key. To use Brave Search instead, set `BRAVE_SEARCH_API_KEY` in the current shell and add `--provider brave`. Prototype reports are written under `prototype_outputs/` by default. See `Documentation/PROTOTYPE_RUNTIME.md` for every runtime option, safety rule, and limitation.
 
+### Local web UI
+
+For a point-and-click version, start the local page. `--demo` is free and offline; `--execute` uses the model and live search and is paid:
+
+```powershell
+.\.venv\Scripts\python.exe scriptsun_ui.py --demo --open
+.\.venv\Scripts\python.exe scriptsun_ui.py --execute --open
+```
+
+See `Documentation/LOCAL_UI.md`.
+
 ## Dataset scope
 
 The planned dataset is a multi-task JSONL collection covering four stages of the proposed fact-checking pipeline:
@@ -79,6 +90,7 @@ Use this table as the starting point:
 
 | If you want to... | Start here |
 | --- | --- |
+| Use the local web page | `scripts/run_ui.py` and `Documentation/LOCAL_UI.md` |
 | Run the complete fact-checking demo | `scripts/run_prototype.py` and `Documentation/PROTOTYPE_RUNTIME.md` |
 | Compare full-pipeline performance | `scripts/evaluate_pipeline.py` and [end-to-end results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation) |
 | Compare every saved model across suites | [Cross-checkpoint comparison CSV](runs/eval-all-models-20261207/comparison.csv) and `scripts/evaluate_all_models.py` |

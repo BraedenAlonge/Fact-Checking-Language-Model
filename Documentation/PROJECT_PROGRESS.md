@@ -400,7 +400,7 @@ The completed 96-example review identified systematic source-label problems rath
 - [x] Build and live-smoke-test the end-to-end text-to-cited-results pipeline.
 - [ ] Add explicit retrieved-page prompt-injection defenses and a robots/publisher policy.
 - [ ] Add robust PDF and JavaScript-rendered page extraction.
-- [ ] Wrap the pipeline in a small local API/web UI for group demonstrations.
+- [x] Wrap the pipeline in a small local API/web UI for group demonstrations (`scripts/run_ui.py`, `Documentation/LOCAL_UI.md`).
 - [ ] Build the browser extension after the local application workflow is stable.
 
 ## Reproduction commands

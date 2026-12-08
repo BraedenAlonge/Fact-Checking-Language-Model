@@ -126,6 +126,10 @@ The first live end-to-end smoke test processed “The Eiffel Tower was completed
 
 The next application layer can wrap `PrototypePipeline` in a small local API/UI without changing the task schemas or report format.
 
+## Local web UI
+
+`scripts/run_ui.py` serves the same pipeline as a local web page. Its `--execute` flag works like the CLI's: without it, use `--demo`, which makes no paid calls. See [LOCAL_UI.md](LOCAL_UI.md).
+
 ## End-to-end evaluation
 
 `scripts/evaluate_pipeline.py` sends nine synthetic passages through the runtime using a shared searchable corpus. It compares the current pipeline, a stricter extraction prompt with the same checkpoint, and an extraction-only adapter paired with the current downstream checkpoint. The same corpus and retrieval limits apply to all variants. Run the command below in plan mode first. Add `--execute` to allow paid Tinker inference. Use a new output directory for each run.
