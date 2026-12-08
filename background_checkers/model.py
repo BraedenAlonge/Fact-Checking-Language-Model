@@ -85,7 +85,7 @@ class TinkerTaskModel:
         *,
         base_model: str = "Qwen/Qwen3.5-4B",
         renderer_name: str = "qwen3_5_disable_thinking",
-        max_tokens: int = 1024,
+        max_tokens: int = 2048,
         correction_attempts: int = 1,
         extraction_checkpoint: str | None = None,
         extraction_prompt: str | None = None,

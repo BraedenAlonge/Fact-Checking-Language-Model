@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import random
 from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -169,29 +170,60 @@ class DDGSSearchProvider:
                 "or select --provider brave"
             ) from exc
 
-        def run_search() -> list[dict[str, Any]]:
+        engines = ddgs_engine_order() if self.backend == "auto" else [self.backend]
+
+        def run_search(engine: str) -> list[dict[str, Any]]:
             return DDGS(timeout=self.timeout).text(
                 query,
                 region=self.region,
                 safesearch=self.safesearch,
                 max_results=limit,
-                backend=self.backend,
+                backend=engine,
             )
 
-        try:
-            rows = await asyncio.to_thread(run_search)
-        except Exception as exc:
-            raise SearchError(f"DDGS search failed: {exc}") from exc
-        results = [
-            SearchResult(
-                title=str(row.get("title") or "Untitled result"),
-                url=str(row.get("href") or row.get("url") or ""),
-                snippet=str(row.get("body") or row.get("snippet") or ""),
-                provider=self.name,
-            )
-            for row in rows
-        ]
-        return deduplicate_results(results, limit)
+        # Query one engine at a time, so an engine that fails or returns
+        # unusable links (some return relative "/go/v1/..." redirects) is
+        # skipped instead of ending the search with nothing.
+        failures: list[str] = []
+        for engine in engines:
+            try:
+                rows = await asyncio.to_thread(run_search, engine)
+            except Exception as exc:
+                failures.append(f"{engine}: {exc}")
+                continue
+            results = [
+                SearchResult(
+                    title=str(row.get("title") or "Untitled result"),
+                    url=str(row.get("href") or row.get("url") or ""),
+                    snippet=str(row.get("body") or row.get("snippet") or ""),
+                    provider=self.name,
+                )
+                for row in rows
+            ]
+            selected = deduplicate_results(results, limit)
+            if selected:
+                return selected
+            if results:
+                failures.append(
+                    f"{engine}: results without usable http(s) links "
+                    f"(for example {results[0].url[:60]!r})"
+                )
+            else:
+                failures.append(f"{engine}: no results")
+        raise SearchError("DDGS search failed: " + "; ".join(failures))
+
+
+def ddgs_engine_order() -> list[str]:
+    """Text engines in the order DDGS's "auto" backend uses.
+
+    That order puts the encyclopedia engines first and shuffles the rest.
+    """
+    from ddgs.engines import ENGINES
+
+    keys = list(ENGINES["text"])
+    random.shuffle(keys)
+    first = [key for key in ("wikipedia", "grokipedia") if key in keys]
+    return first + [key for key in keys if key not in first]
 
 
 class StaticSearchProvider:

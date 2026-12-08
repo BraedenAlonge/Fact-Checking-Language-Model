@@ -104,7 +104,7 @@ def main() -> None:
     parser.add_argument("--max-total-results", type=int, default=12)
     parser.add_argument("--max-refinements", type=int, default=1)
     parser.add_argument("--max-evidence", type=int, default=3)
-    parser.add_argument("--max-model-tokens", type=int, default=1024)
+    parser.add_argument("--max-model-tokens", type=int, default=2048)
     parser.add_argument("--correction-attempts", type=int, default=1)
     parser.add_argument("--fetch-timeout", type=float, default=12.0)
     parser.add_argument("--fetch-concurrency", type=int, default=4)

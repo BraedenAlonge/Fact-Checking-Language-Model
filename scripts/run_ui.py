@@ -1,4 +1,4 @@
-"""Start the local Background Checkers web UI.
+r"""Start the local Background Checkers web UI.
 
 Choose one mode explicitly:
 

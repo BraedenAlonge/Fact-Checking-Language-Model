@@ -222,7 +222,15 @@ function renderClaim(claim, result, stopped = false) {
 
   if (!result) return item;
   if (result.status === "error" || !result.evaluation) {
-    item.appendChild(el("p", "error-text", result.error || "No verdict was produced."));
+    const message = result.error || "No verdict was produced.";
+    const short = message.split(/[;:]\s/)[0];
+    item.appendChild(el("p", "error-text", `This claim could not be checked (${short}).`));
+    if (message.length > short.length) {
+      const details = el("details", "trace");
+      details.appendChild(el("summary", null, "Error details"));
+      details.appendChild(el("pre", "error-detail", message));
+      item.appendChild(details);
+    }
     return item;
   }
   item.appendChild(el("p", "explanation", result.evaluation.explanation));
