@@ -144,6 +144,10 @@ The primary score divides claims with the expected verdict and at least one prea
 
 All configurations passed both no-claim cases. The stricter prompt omitted a pronoun-linked claim and attached a list marker to another claim, causing an exact-match miss despite the correct verdict and citation. Every configuration cited a bus report for a tram-ridership verdict and treated evidence from the wrong half of a survey area as a contradiction. The extraction-only adapter reduced unmatched outputs by one overall and tied the baseline for correct cited verdicts. The runtime default remains step 400. The [fixture](../tests/fixtures/pipeline_eval.json), [machine-readable summary](../prototype_outputs/pipeline-eval-v1/summary.json), and three per-passage reports under `prototype_outputs/pipeline-eval-v1/` are versioned because this run uses only synthetic inputs and sources.
 
+### Benchmark v2
+
+The v1 headline counted only correctly cited gold claims, so a model that extracted every sentence, including commands and opinions, tied the best checkpoint. `scripts/evaluate_pipeline.py` now defaults to `tests/fixtures/pipeline_eval_v2.json`. It has 18 passages and 38 gold claims, with decoy documents, compound and long mixed passages, and nine Insufficient Evidence claims. The headline is `end_to_end_f1`, whose precision term counts every emitted claim. v1 results above remain reproducible with `--suite testsixtures\pipeline_eval.json`. Details and rescored v1 results are in [BALANCED_MODEL_PLAN.md](BALANCED_MODEL_PLAN.md).
+
 ### All-checkpoint comparison
 
 The 2026-12-07 run evaluated 18 available model variants on five configurations. These were the 96-case original benchmark, 96-case matched development benchmark, 96-case frozen human review suite, 24-case extraction prompt diagnostic, and nine-passage synthetic end-to-end benchmark. Each model ran all four stages in the end-to-end comparison. The standalone task runs used temperature 0 and a 1,024-token generation cap. The pipeline used its normal schema correction retry, fixed-corpus search, and no live page fetching.

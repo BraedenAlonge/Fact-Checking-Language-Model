@@ -82,6 +82,7 @@ Use this table as the starting point:
 | Run the complete fact-checking demo | `scripts/run_prototype.py` and `Documentation/PROTOTYPE_RUNTIME.md` |
 | Compare full-pipeline performance | `scripts/evaluate_pipeline.py` and [end-to-end results](Documentation/PROTOTYPE_RUNTIME.md#end-to-end-evaluation) |
 | Compare every saved model across suites | [Cross-checkpoint comparison CSV](runs/eval-all-models-20261207/comparison.csv) and `scripts/evaluate_all_models.py` |
+| See content-based extraction scores, benchmark v2 and the next training candidate | `Documentation/BALANCED_MODEL_PLAN.md` |
 | Understand what the selected checkpoint can do | `Documentation/MODEL_CAPABILITIES.md` |
 | See completed work and the current TODO list | `Documentation/PROJECT_PROGRESS.md` |
 | Inspect the runtime implementation | `background_checkers/pipeline.py`, then `model.py`, `search.py`, and `retrieval.py` |

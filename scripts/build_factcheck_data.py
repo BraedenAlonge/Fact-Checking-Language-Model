@@ -158,13 +158,18 @@ def quote_explanation(label: str, evidence: list[dict]) -> str:
 
 
 class Store:
-    def __init__(self) -> None:
+    def __init__(self, tasks: set[str] | None = None) -> None:
+        # When tasks is set, records for other tasks are dropped and their
+        # output files are never opened, so existing files stay untouched.
+        self.tasks = tasks
         self.handles: dict[tuple[str, str], object] = {}
         self.counts: Counter = Counter()
         self.verdicts: Counter = Counter()
         self.seen: set[str] = set()
 
     def add(self, bucket: str, record: dict) -> None:
+        if self.tasks is not None and record["task"] not in self.tasks:
+            return
         key = record["example_id"]
         if key in self.seen:
             record["example_id"] = f"{key}-{self.counts[(bucket, record['task'])]}"
@@ -1165,6 +1170,163 @@ def convert_claimbuster(store: Store) -> None:
     )
 
 
+REPLACEMENT_CHARACTER = re.compile("\ufffd+")
+GENERIC_CAPITALS = {"The", "He", "She", "It", "They", "In", "His", "Her", "Its", "Their", "This", "A", "An"}
+
+
+def clean_wice_text(text: str) -> str:
+    """Repair WiCE's mojibake (e.g. "50\ufffdm") and collapse whitespace."""
+    return re.sub(r"\s+", " ", REPLACEMENT_CHARACTER.sub(" ", text)).strip()
+
+
+def introduces_new_names(sentence: str, pieces: list[str]) -> bool:
+    """True when a decomposition names something the sentence never mentions."""
+    names = lambda text: set(re.findall(r"\b[A-Z][a-zA-Z]+\b", text))
+    allowed = names(sentence) | GENERIC_CAPITALS
+    return any(names(piece) - allowed for piece in pieces)
+
+
+def wice_decomposition_examples() -> list[dict]:
+    """Pair each WiCE training sentence with its annotated subclaims.
+
+    WiCE was removed as passage-level extraction gold because its subclaims
+    cover one target sentence, not the whole passage. Used with that single
+    sentence as the input, the subclaims are exhaustive and teach the rubric's
+    "separate assertions that could receive different verdicts" behaviour that
+    sentence-level sources never show. Only the official train split is used;
+    the frozen suite's WiCE cases come from dev and test.
+    """
+
+    subclaims: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for row in iter_jsonl(RAW / "wice" / "subclaim" / "train.jsonl"):
+        parent, _, index = str(row["meta"]["id"]).rpartition("-")
+        subclaims[parent].append((int(index), clean_wice_text(row.get("claim") or "")))
+    examples = []
+    for row in iter_jsonl(RAW / "wice" / "claim" / "train.jsonl"):
+        meta = row.get("meta") or {}
+        parent = str(meta.get("id") or "")
+        sentence = clean_wice_text(row.get("claim") or "")
+        pieces = [text for _, text in sorted(subclaims.get(parent, [])) if text]
+        if not sentence or len(pieces) < 2 or len(set(pieces)) != len(pieces):
+            continue
+        if introduces_new_names(sentence, pieces):
+            continue
+        examples.append({
+            "id": parent,
+            "sentence": sentence,
+            "title": clean_wice_text(meta.get("claim_title") or ""),
+            "pieces": pieces,
+        })
+    return examples
+
+
+def convert_wice_decomposition(store: Store) -> None:
+    kept = 0
+    for example in wice_decomposition_examples():
+        held_out = stable_hash_eval(example["sentence"])
+        context = f"From the Wikipedia article {example['title']}." if example["title"] else ""
+        record(
+            store,
+            bucket="eval" if held_out else "train",
+            task="claim_extraction",
+            dataset="wice_decomposition",
+            split="train_hash_eval" if held_out else "train_hash_train",
+            source_id=example["id"],
+            license_name="ODC-BY",
+            user=example["sentence"],
+            assistant={"claims": [
+                {"claim_id": f"c{index + 1}", "claim_text": piece, "context": context}
+                for index, piece in enumerate(example["pieces"])
+            ]},
+            tags=["wice", "decomposition"],
+        )
+        kept += 1
+    NOTES.append(
+        f"WiCE train sentences were added as single-sentence decomposition examples ({kept} kept). "
+        "Decompositions that introduce names absent from the sentence were dropped."
+    )
+
+
+# ClaimBuster marks some campaign promises as check-worthy ("I will veto...").
+# Promises are predictions, which the extraction rubric excludes, so those
+# sentences are kept out of composed passages entirely.
+FIRST_PERSON_PROMISE = re.compile(
+    r"\b(?:I|we)(?:'ll| will| would| am going to| are going to| intend to| plan to)\b", re.IGNORECASE
+)
+
+
+def claimbuster_passages(
+    rows: list[dict], *, seed: str, min_sentences: int = 3, max_sentences: int = 6
+) -> list[tuple[str, list[str]]]:
+    """Compose passages mixing check-worthy claims with non-factual sentences.
+
+    Uses ClaimBuster label 1 (check-worthy factual) as claims, except
+    first-person promises, and label 2 (non-factual) as distractors. Label 0 ("unimportant factual") is left out
+    because it mixes anecdotes, fragments and weak facts. Every sentence is
+    used at most once. Claims are listed verbatim in passage order.
+    """
+
+    import random
+
+    facts = sorted({
+        row["text"] for row in rows
+        if row["label"] == 1 and not FIRST_PERSON_PROMISE.search(row["text"])
+    })
+    others = sorted({row["text"] for row in rows if row["label"] == 2} - set(facts))
+    rng = random.Random(seed)
+    rng.shuffle(facts)
+    rng.shuffle(others)
+    passages = []
+    while facts:
+        size = rng.randint(min_sentences, max_sentences)
+        n_facts = min(rng.randint(0, size), len(facts))
+        if size - n_facts > len(others):
+            break
+        chosen = [(text, True) for text in facts[:n_facts]]
+        chosen += [(text, False) for text in others[:size - n_facts]]
+        del facts[:n_facts]
+        del others[:size - n_facts]
+        rng.shuffle(chosen)
+        passages.append((" ".join(text for text, _ in chosen), [text for text, is_fact in chosen if is_fact]))
+    return passages
+
+
+def convert_claimbuster_passages(store: Store) -> None:
+    try:
+        import pyarrow.parquet as parquet
+    except ImportError as exc:  # pragma: no cover - environment-dependent
+        raise RuntimeError("ClaimBuster passages require pyarrow; use the project .venv") from exc
+    path = RAW / "claimbuster" / "train.parquet"
+    if not path.exists():
+        return
+    by_split: dict[str, list[dict]] = defaultdict(list)
+    for row in parquet.read_table(path, columns=["text", "checkworthiness"]).to_pylist():
+        text = re.sub(r"\s+", " ", (row.get("text") or "")).strip()
+        if row.get("checkworthiness") not in (1, 2) or len(text.split()) < 4:
+            continue
+        # Same stable hash as single-sentence ClaimBuster, so no sentence crosses splits.
+        split = "hash_eval" if stable_hash_eval(text) else "hash_train"
+        by_split[split].append({"text": text, "label": row["checkworthiness"]})
+    for split, rows in sorted(by_split.items()):
+        for index, (passage, claims) in enumerate(claimbuster_passages(rows, seed=f"5870:{split}")):
+            record(
+                store,
+                bucket="eval" if split == "hash_eval" else "train",
+                task="claim_extraction",
+                dataset="claimbuster_passage",
+                split=split,
+                source_id=str(index),
+                license_name="CC BY-SA 4.0 (mirror metadata)",
+                user=passage,
+                assistant={"claims": [
+                    {"claim_id": f"c{i + 1}", "claim_text": text,
+                     "context": "Statement from a U.S. presidential debate."}
+                    for i, text in enumerate(claims)
+                ]},
+                tags=["claimbuster", "mixed_passage", "empty" if not claims else "claims"],
+            )
+
+
 def convert_factcheck_bench(store: Store) -> set[str]:
     prompts = set()
     for index, row in enumerate(iter_jsonl(RAW / "factcheck_bench" / "Factbench.jsonl")):
@@ -1437,6 +1599,27 @@ def write_report(store: Store) -> None:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--extraction-only", action="store_true",
+        help="Rebuild only the claim_extraction files; other task files and stats are left untouched.",
+    )
+    args = parser.parse_args()
+    if args.extraction_only:
+        store = Store(tasks={"claim_extraction"})
+        held_out = convert_factcheck_bench(store)
+        convert_felm(store, held_out)
+        convert_factscore(store)
+        convert_claimbuster(store)
+        convert_claimbuster_passages(store)
+        convert_wice_decomposition(store)
+        convert_ragtruth(store)
+        store.close()
+        counts = {f"{bucket}/{task}": count for (bucket, task), count in sorted(store.counts.items())}
+        print(json.dumps({"counts": counts, "notes": NOTES}, indent=2))
+        return
     NOTES.append(
         "LLM-AggreFact was not downloaded because the Hugging Face dataset is gated."
     )
@@ -1449,6 +1632,9 @@ def main() -> None:
     convert_factscore(store)
     print("ClaimBuster", flush=True)
     convert_claimbuster(store)
+    convert_claimbuster_passages(store)
+    print("WiCE decomposition", flush=True)
+    convert_wice_decomposition(store)
     print("AVeriTeC", flush=True)
     convert_averitec(store)
     print("SciFact", flush=True)

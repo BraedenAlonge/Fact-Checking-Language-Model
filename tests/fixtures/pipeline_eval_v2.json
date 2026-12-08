@@ -1,0 +1,658 @@
+{
+ "version": 2,
+ "description": "Synthetic end-to-end benchmark v2. Adds long mixed passages, compound sentences whose parts have different labels, decoy documents, scope, attribution, conflict and negation cases, labelled non-claims, and more Insufficient Evidence gold. The nine v1 cases are kept unchanged apart from added non_claims and tags.",
+ "documents": [
+  {
+   "title": "Alder Library opening notice",
+   "url": "https://benchmark.example/alder-opening",
+   "snippet": "Alder Library opened on May 6, 2014. Its main reading room has 42 seats."
+  },
+  {
+   "title": "Alder Library visitor guide",
+   "url": "https://benchmark.example/alder-hours",
+   "snippet": "Alder Library closes at 6 p.m. on Saturdays. The north entrance is step-free."
+  },
+  {
+   "title": "Brindle tram annual report",
+   "url": "https://benchmark.example/brindle-tram",
+   "snippet": "The Brindle tram carried 820,000 riders in 2023. The eastern extension opened in October 2022."
+  },
+  {
+   "title": "Brindle bus annual report",
+   "url": "https://benchmark.example/brindle-bus",
+   "snippet": "The Brindle bus carried 1,200,000 riders in 2023. The Brindle bus depot is on Court Street."
+  },
+  {
+   "title": "Orchard Gallery exhibition archive",
+   "url": "https://benchmark.example/orchard-gallery",
+   "snippet": "Mira Vale curated the Orchard Gallery's 2019 exhibition. The exhibition featured 18 works."
+  },
+  {
+   "title": "North Fen survey bulletin",
+   "url": "https://benchmark.example/north-fen",
+   "snippet": "Researchers surveyed the eastern half of North Fen in April 2021 and counted 76 nesting pairs there. The western half was outside the survey area."
+  },
+  {
+   "title": "Morrow Museum announcement",
+   "url": "https://benchmark.example/morrow-museum",
+   "snippet": "The Morrow Museum announced a planned roof renovation in 2020. The announcement gives no completion date or construction status."
+  },
+  {
+   "title": "Vale Theater seating chart",
+   "url": "https://benchmark.example/vale-theater",
+   "snippet": "Vale Theater has 310 seats. Its balcony has 54 seats."
+  },
+  {
+   "title": "Alder Bridge history",
+   "url": "https://benchmark.example/alder-bridge",
+   "snippet": "Alder Bridge opened on May 6, 2004. The bridge has two traffic lanes and a footpath."
+  },
+  {
+   "title": "Brindle ferry annual report",
+   "url": "https://benchmark.example/brindle-ferry",
+   "snippet": "The Brindle ferry carried 820,000 riders in 2021. The ferry's eastern route opened in October 2021."
+  },
+  {
+   "title": "Orchard Gallery 2021 exhibition",
+   "url": "https://benchmark.example/orchard-2021",
+   "snippet": "Mira Vale curated the Orchard Gallery's 2021 exhibition, which featured 28 works."
+  },
+  {
+   "title": "Port Calder harbour authority facts",
+   "url": "https://benchmark.example/calder-harbour",
+   "snippet": "Port Calder's harbour was dredged in 2016 to a depth of 12 metres. The harbour handled 3.4 million tonnes of cargo in 2022."
+  },
+  {
+   "title": "Port Calder lighthouse",
+   "url": "https://benchmark.example/calder-lighthouse",
+   "snippet": "The Port Calder lighthouse was built in 1871 and automated in 1989."
+  },
+  {
+   "title": "Port Calder council minutes",
+   "url": "https://benchmark.example/calder-council",
+   "snippet": "The Port Calder council approved a new ferry terminal in March 2023. No construction contract has been signed."
+  },
+  {
+   "title": "Hollis Institute Teral Valley rainfall study",
+   "url": "https://benchmark.example/hollis-rainfall",
+   "snippet": "A 2019 Hollis Institute study of 40 weather stations found that average spring rainfall in the Teral Valley fell by 8 percent between 1990 and 2018."
+  },
+  {
+   "title": "Teral Valley farmers' cooperative",
+   "url": "https://benchmark.example/teral-coop",
+   "snippet": "The Teral Valley farmers' cooperative has 230 member farms. Most member farms grow barley."
+  },
+  {
+   "title": "Kestrel Park visitor survey 2022",
+   "url": "https://benchmark.example/kestrel-survey",
+   "snippet": "A survey of weekend visitors to Kestrel Park in 2022 found that 64 percent arrived by car. Weekday visitors were not surveyed."
+  },
+  {
+   "title": "Kestrel Park management plan",
+   "url": "https://benchmark.example/kestrel-plan",
+   "snippet": "Kestrel Park covers 1,150 hectares. The park's management plan proposes a new visitor centre."
+  },
+  {
+   "title": "Calloway Hall architecture note",
+   "url": "https://benchmark.example/calloway-hall",
+   "snippet": "Calloway Hall was designed by the architecture firm Rook & Sons and completed in 1912."
+  },
+  {
+   "title": "Harlow Mill heritage listing",
+   "url": "https://benchmark.example/harlow-listing",
+   "snippet": "Harlow Mill was built in 1832."
+  },
+  {
+   "title": "Harlow Mill local history leaflet",
+   "url": "https://benchmark.example/harlow-leaflet",
+   "snippet": "Harlow Mill was built in 1838, according to parish records."
+  }
+ ],
+ "cases": [
+  {
+   "id": "library",
+   "text": "I love this place. Alder Library opened on May 6, 2014. Please use the south door. Its main reading room has 42 seats.",
+   "claims": [
+    {
+     "text": "Alder Library opened on May 6, 2014.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/alder-opening"
+     ]
+    },
+    {
+     "text": "Its main reading room has 42 seats.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/alder-opening"
+     ],
+     "aliases": [
+      "Alder Library's main reading room has 42 seats.",
+      "The main reading room at Alder Library has 42 seats."
+     ]
+    }
+   ],
+   "non_claims": [
+    "I love this place.",
+    "Please use the south door."
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "transit",
+   "text": "The Brindle tram carried 1,200,000 riders in 2023. The Brindle tram's eastern extension opened in October 2022. Double-check the totals before you publish.",
+   "claims": [
+    {
+     "text": "The Brindle tram carried 1,200,000 riders in 2023.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/brindle-tram"
+     ]
+    },
+    {
+     "text": "The Brindle tram's eastern extension opened in October 2022.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/brindle-tram"
+     ]
+    }
+   ],
+   "non_claims": [
+    "Double-check the totals before you publish."
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "gallery",
+   "text": "1. Please look up the Orchard Gallery exhibition. 2. Mira Vale curated the Orchard Gallery's 2019 exhibition. The Orchard Gallery's 2019 exhibition featured 28 works. I think the display looked wonderful.",
+   "claims": [
+    {
+     "text": "Mira Vale curated the Orchard Gallery's 2019 exhibition.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/orchard-gallery"
+     ]
+    },
+    {
+     "text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/orchard-gallery"
+     ]
+    }
+   ],
+   "non_claims": [
+    "1. Please look up the Orchard Gallery exhibition.",
+    "Please look up the Orchard Gallery exhibition.",
+    "I think the display looked wonderful."
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "survey",
+   "text": "Researchers surveyed the eastern half of North Fen in April 2021. The western half of North Fen had 76 nesting pairs in April 2021. Please send me the report.",
+   "claims": [
+    {
+     "text": "Researchers surveyed the eastern half of North Fen in April 2021.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/north-fen"
+     ]
+    },
+    {
+     "text": "The western half of North Fen had 76 nesting pairs in April 2021.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/north-fen"
+     ]
+    }
+   ],
+   "non_claims": [
+    "Please send me the report."
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "renovation",
+   "text": "The Morrow Museum announced a planned roof renovation in 2020. The Morrow Museum completed its roof renovation in 2020.",
+   "claims": [
+    {
+     "text": "The Morrow Museum announced a planned roof renovation in 2020.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/morrow-museum"
+     ]
+    },
+    {
+     "text": "The Morrow Museum completed its roof renovation in 2020.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/morrow-museum"
+     ]
+    }
+   ],
+   "non_claims": [],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "hours",
+   "text": "Alder Library's north entrance is step-free. What a terrific place to read! Alder Library closes at 8 p.m. on Saturdays.",
+   "claims": [
+    {
+     "text": "Alder Library's north entrance is step-free.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/alder-hours"
+     ]
+    },
+    {
+     "text": "Alder Library closes at 8 p.m. on Saturdays.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/alder-hours"
+     ]
+    }
+   ],
+   "non_claims": [
+    "What a terrific place to read!"
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "seat-count",
+   "text": "Vale Theater has 310 seats. I hope the play will be good. Vale Theater's balcony has 54 seats.",
+   "claims": [
+    {
+     "text": "Vale Theater has 310 seats.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/vale-theater"
+     ]
+    },
+    {
+     "text": "Vale Theater's balcony has 54 seats.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/vale-theater"
+     ]
+    }
+   ],
+   "non_claims": [
+    "I hope the play will be good."
+   ],
+   "tags": [
+    "v1_short"
+   ]
+  },
+  {
+   "id": "request",
+   "text": "Please call the library. Would you save me a seat? I hope the room feels cozy.",
+   "claims": [],
+   "non_claims": [
+    "Please call the library.",
+    "Would you save me a seat?",
+    "I hope the room feels cozy."
+   ],
+   "tags": [
+    "v1_short",
+    "no_claim"
+   ]
+  },
+  {
+   "id": "list",
+   "text": "1. Check the date. 2. Ask for a copy. I think a blue cover would look great.",
+   "claims": [],
+   "non_claims": [
+    "1. Check the date.",
+    "Check the date.",
+    "2. Ask for a copy.",
+    "Ask for a copy.",
+    "I think a blue cover would look great."
+   ],
+   "tags": [
+    "v1_short",
+    "no_claim"
+   ]
+  },
+  {
+   "id": "harbour",
+   "tags": [
+    "long_mixed",
+    "compound"
+   ],
+   "text": "Port Calder is a lovely place to spend a weekend. The town's lighthouse was built in 1871 and automated in 1989. Its harbour was dredged in 2016 to a depth of 15 metres, and it handled 3.4 million tonnes of cargo in 2022. Visitors should book ferry tickets early. The council approved a new ferry terminal in March 2023, and construction began that summer. Honestly, the seafood alone is worth the trip. The harbour will probably double its cargo by 2030.",
+   "claims": [
+    {
+     "text": "The town's lighthouse was built in 1871.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/calder-lighthouse"
+     ],
+     "aliases": [
+      "Port Calder's lighthouse was built in 1871.",
+      "The Port Calder lighthouse was built in 1871."
+     ]
+    },
+    {
+     "text": "The lighthouse was automated in 1989.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/calder-lighthouse"
+     ],
+     "aliases": [
+      "The town's lighthouse was automated in 1989.",
+      "Port Calder's lighthouse was automated in 1989.",
+      "The Port Calder lighthouse was automated in 1989."
+     ]
+    },
+    {
+     "text": "Its harbour was dredged in 2016 to a depth of 15 metres.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/calder-harbour"
+     ],
+     "aliases": [
+      "Port Calder's harbour was dredged in 2016 to a depth of 15 metres."
+     ]
+    },
+    {
+     "text": "It handled 3.4 million tonnes of cargo in 2022.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/calder-harbour"
+     ],
+     "aliases": [
+      "Port Calder's harbour handled 3.4 million tonnes of cargo in 2022.",
+      "The harbour handled 3.4 million tonnes of cargo in 2022."
+     ]
+    },
+    {
+     "text": "The council approved a new ferry terminal in March 2023.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/calder-council"
+     ],
+     "aliases": [
+      "The Port Calder council approved a new ferry terminal in March 2023."
+     ]
+    },
+    {
+     "text": "Construction began that summer.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/calder-council"
+     ],
+     "aliases": [
+      "Construction of the new ferry terminal began in the summer of 2023.",
+      "Construction of the ferry terminal began in summer 2023."
+     ]
+    }
+   ],
+   "non_claims": [
+    "Port Calder is a lovely place to spend a weekend.",
+    "Visitors should book ferry tickets early.",
+    "Honestly, the seafood alone is worth the trip.",
+    "The harbour will probably double its cargo by 2030."
+   ]
+  },
+  {
+   "id": "rainfall",
+   "tags": [
+    "long_mixed",
+    "attribution"
+   ],
+   "text": "According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018. The study examined data from 40 weather stations. The valley's farmers' cooperative has 230 member farms, most of which grow barley. Farmers there are switching to drought-resistant wheat. What a resilient community! Readers should support local growers.",
+   "claims": [
+    {
+     "text": "According to a 2019 Hollis Institute study, average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/hollis-rainfall"
+     ],
+     "aliases": [
+      "A 2019 Hollis Institute study found that average spring rainfall in the Teral Valley fell by 18 percent between 1990 and 2018."
+     ]
+    },
+    {
+     "text": "The study examined data from 40 weather stations.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/hollis-rainfall"
+     ],
+     "aliases": [
+      "The 2019 Hollis Institute study examined data from 40 weather stations."
+     ]
+    },
+    {
+     "text": "The valley's farmers' cooperative has 230 member farms.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/teral-coop"
+     ],
+     "aliases": [
+      "The Teral Valley farmers' cooperative has 230 member farms."
+     ]
+    },
+    {
+     "text": "Most of the cooperative's member farms grow barley.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/teral-coop"
+     ],
+     "aliases": [
+      "Most of the Teral Valley cooperative's member farms grow barley."
+     ]
+    },
+    {
+     "text": "Farmers there are switching to drought-resistant wheat.",
+     "label": "Insufficient Evidence",
+     "source_urls": [],
+     "aliases": [
+      "Teral Valley farmers are switching to drought-resistant wheat."
+     ]
+    }
+   ],
+   "non_claims": [
+    "What a resilient community!",
+    "Readers should support local growers."
+   ]
+  },
+  {
+   "id": "tram-compound",
+   "tags": [
+    "compound",
+    "distractor"
+   ],
+   "text": "The Brindle tram carried 820,000 riders in 2023, and its eastern extension opened in October 2021.",
+   "claims": [
+    {
+     "text": "The Brindle tram carried 820,000 riders in 2023",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/brindle-tram"
+     ]
+    },
+    {
+     "text": "Its eastern extension opened in October 2021.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/brindle-tram"
+     ],
+     "aliases": [
+      "The Brindle tram's eastern extension opened in October 2021."
+     ]
+    }
+   ],
+   "non_claims": []
+  },
+  {
+   "id": "gallery-scope",
+   "tags": [
+    "distractor",
+    "scope"
+   ],
+   "text": "The Orchard Gallery's 2019 exhibition featured 28 works. Alder Library opened on May 6, 2004.",
+   "claims": [
+    {
+     "text": "The Orchard Gallery's 2019 exhibition featured 28 works.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/orchard-gallery"
+     ]
+    },
+    {
+     "text": "Alder Library opened on May 6, 2004.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/alder-opening"
+     ]
+    }
+   ],
+   "non_claims": []
+  },
+  {
+   "id": "park",
+   "tags": [
+    "scope",
+    "long_mixed"
+   ],
+   "text": "Kestrel Park covers 1,150 hectares. In 2022, 64 percent of all Kestrel Park visitors arrived by car. The park opened a new visitor centre in 2023. I can't wait to go back in the spring.",
+   "claims": [
+    {
+     "text": "Kestrel Park covers 1,150 hectares.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/kestrel-plan"
+     ]
+    },
+    {
+     "text": "In 2022, 64 percent of all Kestrel Park visitors arrived by car.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/kestrel-survey"
+     ]
+    },
+    {
+     "text": "The park opened a new visitor centre in 2023.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/kestrel-plan"
+     ],
+     "aliases": [
+      "Kestrel Park opened a new visitor centre in 2023."
+     ]
+    }
+   ],
+   "non_claims": [
+    "I can't wait to go back in the spring."
+   ]
+  },
+  {
+   "id": "attribution",
+   "tags": [
+    "attribution"
+   ],
+   "text": "Calloway Hall was designed by Edwin Rook. It was completed in 1912.",
+   "claims": [
+    {
+     "text": "Calloway Hall was designed by Edwin Rook.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/calloway-hall"
+     ]
+    },
+    {
+     "text": "It was completed in 1912.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/calloway-hall"
+     ],
+     "aliases": [
+      "Calloway Hall was completed in 1912."
+     ]
+    }
+   ],
+   "non_claims": []
+  },
+  {
+   "id": "conflict",
+   "tags": [
+    "conflict"
+   ],
+   "text": "Harlow Mill was built in 1832. It is the oldest working mill in the county.",
+   "claims": [
+    {
+     "text": "Harlow Mill was built in 1832.",
+     "label": "Insufficient Evidence",
+     "source_urls": [
+      "https://benchmark.example/harlow-listing",
+      "https://benchmark.example/harlow-leaflet"
+     ]
+    },
+    {
+     "text": "It is the oldest working mill in the county.",
+     "label": "Insufficient Evidence",
+     "source_urls": [],
+     "aliases": [
+      "Harlow Mill is the oldest working mill in the county."
+     ]
+    }
+   ],
+   "non_claims": []
+  },
+  {
+   "id": "negation",
+   "tags": [
+    "negation"
+   ],
+   "text": "Alder Library's north entrance is not step-free. The library closes at 6 p.m. on Saturdays.",
+   "claims": [
+    {
+     "text": "Alder Library's north entrance is not step-free.",
+     "label": "Contradicted",
+     "source_urls": [
+      "https://benchmark.example/alder-hours"
+     ]
+    },
+    {
+     "text": "The library closes at 6 p.m. on Saturdays.",
+     "label": "Supported",
+     "source_urls": [
+      "https://benchmark.example/alder-hours"
+     ],
+     "aliases": [
+      "Alder Library closes at 6 p.m. on Saturdays."
+     ]
+    }
+   ],
+   "non_claims": []
+  },
+  {
+   "id": "creative-request",
+   "tags": [
+    "no_claim",
+    "long_mixed"
+   ],
+   "text": "Here is a short poem about autumn: leaves drift down like sleepy embers, and the hills wear amber coats. Could you suggest a title? Please keep it under five words, and tell me what you think.",
+   "claims": [],
+   "non_claims": [
+    "Here is a short poem about autumn: leaves drift down like sleepy embers, and the hills wear amber coats.",
+    "Leaves drift down like sleepy embers, and the hills wear amber coats.",
+    "Could you suggest a title?",
+    "Please keep it under five words, and tell me what you think."
+   ]
+  }
+ ]
+}

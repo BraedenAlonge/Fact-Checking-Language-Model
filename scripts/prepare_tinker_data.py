@@ -14,10 +14,13 @@ import json
 import random
 from collections import Counter
 from hashlib import sha256
+import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 PROCESSED = ROOT / "data" / "processed"
 DEFAULT_OUT = ROOT / "data" / "tinker"
 TASKS = (
@@ -28,7 +31,19 @@ TASKS = (
 )
 
 
-def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict], int]:
+def source_key(row: dict) -> str:
+    return row.get("source_dataset", "unknown")
+
+
+def source_label_key(row: dict) -> str:
+    """Stratum for claim evaluation: source plus gold verdict."""
+    label = json.loads(row["messages"][-1]["content"]).get("label", "unknown")
+    return f"{source_key(row)}|{label}"
+
+
+def source_balanced_sample(
+    path: Path, size: int, seed: str, *, key=source_key, exclude: frozenset[str] = frozenset(),
+) -> tuple[list[dict], int]:
     """Sample a task without allowing its largest source to dominate.
 
     Each source gets an independent reservoir of at most ``size`` rows. The
@@ -46,7 +61,9 @@ def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict]
             if not line.strip():
                 continue
             row = json.loads(line)
-            source = row.get("source_dataset", "unknown")
+            if row.get("example_id") in exclude:
+                continue
+            source = key(row)
             if source not in source_rngs:
                 source_rngs[source] = random.Random(f"{seed}:{source}")
             seen += 1
@@ -88,6 +105,23 @@ def source_balanced_sample(path: Path, size: int, seed: str) -> tuple[list[dict]
     return rows, seen
 
 
+def mix_runtime_prompt(rows: list[dict], share: float) -> None:
+    """Swap in the deployed runtime prompt for a stable share of rows.
+
+    Training only on a revised prompt made the extraction-repair checkpoint
+    emit the wrong schema under the runtime prompt. Mixing both prompts keeps
+    the adapter usable whichever prompt the pipeline sends.
+    """
+
+    from background_checkers.model import SYSTEM_PROMPTS
+
+    for row in rows:
+        bucket = int(sha256(row["example_id"].encode("utf-8")).hexdigest()[:8], 16) / 0xFFFFFFFF
+        if bucket < share:
+            row["messages"][0]["content"] = SYSTEM_PROMPTS["claim_extraction"]
+            row.setdefault("tags", []).append("runtime_prompt")
+
+
 def summarize(rows: list[dict]) -> dict:
     by_task = Counter(row["task"] for row in rows)
     by_source = Counter(row.get("source_dataset", "unknown") for row in rows)
@@ -120,7 +154,26 @@ def main() -> None:
     parser.add_argument("--eval-per-task", type=int, default=250)
     parser.add_argument("--seed", type=int, default=5870)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument(
+        "--exclude-ids", type=Path, action="append", default=[],
+        help="JSONL whose example_id values are kept out of both pilot splits (e.g. the frozen suite).",
+    )
+    parser.add_argument(
+        "--stratify-verdicts", action="store_true",
+        help="Balance claim evaluation across source and gold label instead of source only.",
+    )
+    parser.add_argument(
+        "--runtime-prompt-share", type=float, default=0.0,
+        help="Share of claim-extraction rows whose system prompt is replaced by the runtime prompt.",
+    )
     args = parser.parse_args()
+    if not 0.0 <= args.runtime_prompt_share <= 1.0:
+        parser.error("--runtime-prompt-share must be between 0 and 1")
+    exclude = frozenset(
+        json.loads(line)["example_id"]
+        for path in args.exclude_ids
+        for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    )
 
     if args.train_per_task < 1 or args.eval_per_task < 1:
         parser.error("sample sizes must be positive")
@@ -133,9 +186,12 @@ def main() -> None:
         rows: list[dict] = []
         for task in TASKS:
             path = PROCESSED / split / f"{task}.jsonl"
+            key = source_label_key if (task == "claim_evaluation" and args.stratify_verdicts) else source_key
             selected, seen = source_balanced_sample(
-                path, per_task, seed=f"{args.seed}:{split}:{task}"
+                path, per_task, seed=f"{args.seed}:{split}:{task}", key=key, exclude=exclude,
             )
+            if task == "claim_extraction" and args.runtime_prompt_share:
+                mix_runtime_prompt(selected, args.runtime_prompt_share)
             rows.extend(selected)
             source_sizes[f"{split}/{task}"] = seen
 
@@ -143,14 +199,18 @@ def main() -> None:
         output = args.out_dir / f"pilot_{split}.jsonl"
         digest = write_jsonl(output, rows)
         outputs[split] = {
-            "path": str(output.relative_to(ROOT)),
+            "path": str(output.resolve().relative_to(ROOT)),
             "sha256": digest,
             **summarize(rows),
         }
 
     manifest = {
         "seed": args.seed,
-        "sampling_strategy": "equal round-robin across source_dataset within each task",
+        "excluded_ids": len(exclude),
+        "excluded_id_sources": [str(path) for path in args.exclude_ids],
+        "stratify_verdicts": args.stratify_verdicts,
+        "runtime_prompt_share": args.runtime_prompt_share,
+        "sampling_strategy": "equal round-robin across source_dataset within each task" + (" (claim evaluation: source and label)" if args.stratify_verdicts else ""),
         "requested_per_task": {
             "train": args.train_per_task,
             "eval": args.eval_per_task,

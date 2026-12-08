@@ -130,7 +130,8 @@ def write_matrix(output: Path) -> None:
         "model", "suite", "status", "cases", "extraction_f1", "no_claim_accuracy",
         "search_f1", "evidence_f1", "verdict_accuracy", "pipeline_gold_claims",
         "pipeline_matched_claims", "pipeline_unmatched_outputs", "pipeline_correct_cited",
-        "pipeline_correct_cited_rate", "sampling_errors",
+        "pipeline_correct_cited_rate", "pipeline_f1", "pipeline_precision",
+        "pipeline_non_claim_outputs", "sampling_errors",
     )
     with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -166,6 +167,9 @@ def write_matrix(output: Path) -> None:
                     "pipeline_unmatched_outputs": counts.get("unmatched_output", 0) if counts else None,
                     "pipeline_correct_cited": counts.get("correct_cited", 0) if counts else None,
                     "pipeline_correct_cited_rate": result.get("correct_cited_verdict_rate"),
+                    "pipeline_f1": result.get("end_to_end_f1"),
+                    "pipeline_precision": result.get("end_to_end_precision"),
+                    "pipeline_non_claim_outputs": result.get("non_claim_outputs"),
                     "sampling_errors": result.get("sampling_errors"),
                 })
 
@@ -309,6 +313,10 @@ def main() -> None:
     mode.add_argument("--report-only", action="store_true")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--concurrency", type=int, default=32)
+    parser.add_argument(
+        "--pipeline-fixture", type=Path, default=ROOT / "tests/fixtures/pipeline_eval_v2.json",
+        help="End-to-end fixture. v1 (pipeline_eval.json) reproduces the 2026-12-07 run.",
+    )
     args = parser.parse_args()
     if args.concurrency < 1:
         parser.error("--concurrency must be positive")
@@ -317,7 +325,7 @@ def main() -> None:
         return
     models = checkpoints()
     suites = task_suites()
-    fixture = json.loads((ROOT / "tests/fixtures/pipeline_eval.json").read_bytes())
+    fixture = json.loads(args.pipeline_fixture.read_bytes())
     print(json.dumps({
         "execute": args.execute, "models": list(models),
         "task_suites": {name: len(rows) for name, rows in suites.items()},

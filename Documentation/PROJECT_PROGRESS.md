@@ -59,6 +59,14 @@ The cross-checkpoint evaluator in `scripts/evaluate_all_models.py` inventories t
 
 The 2026-12-07 comparison completed all five evaluations for 18 available variants. Six first-repair periodic checkpoints were absent from the service inventory. Archived predictions cover the original benchmark for two of those checkpoints and 73 human-reviewed cases for one. On the full human-reviewed suite with the original prompt, the first pilot led extraction F1 at 0.4638 but failed all six no-claim cases. Human-review repair step 300 reached 0.3303 versus step 400's 0.2911, with the same search, evidence and verdict headline scores. Step 300 handled five of six no-claim cases, and step 400 handled six. Both scored 12/14 correct cited verdicts with four unmatched outputs in the synthetic end-to-end benchmark. Step 400 remains the runtime default. See [the complete comparison](../runs/eval-all-models-20261207/comparison.csv).
 
+### Benchmark v2 and balanced candidate (2026-12-07, later)
+
+The exact-text extraction F1 of 0.2911 substantially understates step 400. The reviewed gold rewords claims, so a content-based rescore of the saved predictions gives 0.823 F1 with 0.968 precision on the rubric-consistent frozen cases. Its remaining weakness is copying dense sentences whole instead of splitting their separately checkable claims.
+
+The v1 end-to-end headline ignored extracted non-claims. Benchmark v2 adds precision, labelled non-claims, decoy documents, harder passages and more Insufficient Evidence gold.
+
+New WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data feed an audited, label-balanced candidate pilot that excludes frozen IDs. It has not been trained; the expected cost is about $3.6–3.8. Step 400 remains the runtime default. See `Documentation/BALANCED_MODEL_PLAN.md`.
+
 ## Current status
 
 | Area | Status | Notes |
@@ -369,6 +377,11 @@ Once these items are complete, the project can reasonably claim that the full pr
 - [x] Review every error in the 96-example suite, especially verdict confusion and claim-boundary mismatches.
 - [x] Prepare a non-frozen claim-extraction repair candidate with source-preserving long-form targets and dedicated development holdouts.
 - [x] Train and evaluate a claim-extraction-repair candidate. Retain the existing runtime default after reviewing the results.
+- [x] Rescore saved extraction predictions with boundary-tolerant content matching (`scripts/rescore_extraction.py`).
+- [x] Build end-to-end benchmark v2 with precision-aware scoring and labelled non-claims.
+- [x] Add WiCE sentence-decomposition and ClaimBuster mixed-passage extraction data; prepare and audit the balanced candidate pilot.
+- [ ] Decide whether to train the balanced candidate, then evaluate it and step 400 on benchmark v2.
+- [ ] Human spot-check a sample of `wice_decomposition` and `claimbuster_passage` targets.
 - [ ] Compare LoRA rank 16 versus 32 only after data and evaluation are stable.
 - [ ] Record actual billed usage after Tinker's billing endpoint catches up.
 - [ ] Decide whether to set checkpoint TTLs or delete obsolete smoke artifacts.
