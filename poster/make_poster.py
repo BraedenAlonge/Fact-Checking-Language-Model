@@ -175,7 +175,7 @@ bullet(X2 + 0.49, 11.64,
 bullet(X2 + 0.49, 10.05,
        "URL deduplication, a three-source cap, bounded query refinement, and claim-level error handling limit failures.",
        width=45, size=17.4)
-wrapped(X2 + 0.51, 8.23,
+wrapped(X2 + 0.51, 8.43,
         "Output: claim-level labels, explanations, citations, search history, and errors in a JSON audit report.",
         51, size=16.5, color=MUTED)
 
@@ -233,7 +233,7 @@ for i, (stage, metric, value) in enumerate(result_rows):
     txt(X3 + 5.23, y + 0.05, metric, size=15.2, color=MUTED)
     txt(X3 + CW - 0.73, y + 0.05, value, size=16.5,
         color=TEAL, weight="bold", ha="right")
-wrapped(X3 + 0.53, 14.49,
+wrapped(X3 + 0.53, 14.85,
         "One case changes a per-task rate by 4.17 percentage points; the suite is too small for broad reliability claims.",
         56, size=14.8, line=1.12, color=MUTED)
 
